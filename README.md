@@ -18,6 +18,18 @@
    
 1. Mention who the leader is.
 1. Mention your group name for Assignment-1 and Assignment-2
+
+| Name | Assignment1 | Assignment2 |
+| --------------- | --------------- | --------------- | 
+|  |  |  |  
+|  |  |  |  
+|  |  |  |  
+| LEONG JING YUN | Webboys | Webboys2 |
+|  |  |  |  
+|  |  |  |  
+|  |  |  |  
+|  |  |  |  
+
 1. Other related info (if any)
 
 ## Title of your application (a unique title)
