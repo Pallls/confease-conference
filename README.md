@@ -11,7 +11,7 @@
 |  |  |  |  |
 |  |  |  |  |
 | <img src="https://github.com/user-attachments/assets/d07aa1c9-d0a0-4689-b786-3d7a9f735a14" width="120" height="170"> | LEONG JING YUN | 298804 | 0102943918 |
-|  |  |  |  |
+|  <img src="https://github.com/user-attachments/assets/d07aa1c9-d0a0-4689-b786-3d7a9f735a14" width="120" height="170">| NUR ATIRAH BINTI MOHD RIDZUAN  | 300697 | 01164489554 |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |
@@ -28,7 +28,7 @@
 |  |  |  |  
 |  |  |  |  
 |  |  |  |  
-|  |  |  |  
+| NUR ATIRAH BINTI MOHD RIDZUAN | WEBCRAFTERS_  | WEBCRAFTERS_  |  
 
 1. Other related info (if any)
 
