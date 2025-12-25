@@ -1,0 +1,111 @@
+<div class="review-page">
+
+  <!-- ===== Page Header ===== -->
+  <div class="page-header">
+    <h1>Review Submission</h1>
+    <p class="subtitle">
+      Assignment #{{ review.assignment_id }}
+    </p>
+  </div>
+
+  <!-- ===== Card ===== -->
+  <div class="card">
+
+    <!-- Error -->
+    <div *ngIf="error" class="error-box">
+      {{ error }}
+    </div>
+
+    <form (ngSubmit)="submit()" #f="ngForm" class="web-form">
+
+      <!-- ===== Overall Score ===== -->
+      <div class="form-row">
+        <label class="form-label">
+          Overall Score
+          <span class="hint">(1 – 10)</span>
+        </label>
+
+        <div class="form-control">
+          <input
+            type="number"
+            min="1"
+            max="10"
+            name="overall_score"
+            [(ngModel)]="review.overall_score"
+            required
+          />
+        </div>
+      </div>
+
+      <!-- ===== Recommendation ===== -->
+      <div class="form-row">
+        <label class="form-label">
+          Recommendation
+        </label>
+
+        <div class="form-control">
+          <select
+            name="recommendation"
+            [(ngModel)]="review.recommendation"
+          >
+            <option value="accept">Accept</option>
+            <option value="minor_revision">Minor Revision</option>
+            <option value="major_revision">Major Revision</option>
+            <option value="reject">Reject</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- ===== Comments to Author ===== -->
+      <div class="form-row align-top">
+        <label class="form-label">
+          Comments to Author
+        </label>
+
+        <div class="form-control">
+          <textarea
+            name="comments_to_author"
+            rows="5"
+            placeholder="Visible to the author"
+            [(ngModel)]="review.comments_to_author">
+          </textarea>
+        </div>
+      </div>
+
+      <!-- ===== Comments to Chair ===== -->
+      <div class="form-row align-top">
+        <label class="form-label">
+          Comments to Chair
+          <span class="hint">(Confidential)</span>
+        </label>
+
+        <div class="form-control">
+          <textarea
+            name="comments_to_chair"
+            rows="4"
+            placeholder="Only visible to the program chair"
+            [(ngModel)]="review.comments_to_chair">
+          </textarea>
+        </div>
+      </div>
+
+      <!-- ===== Actions ===== -->
+      <div class="form-actions web-actions">
+        <button
+          type="submit"
+          class="btn-primary"
+          [disabled]="submitting || !f.valid">
+          {{ submitting ? 'Submitting…' : 'Submit Review' }}
+        </button>
+
+        <button
+          type="button"
+          class="btn-secondary"
+          (click)="cancel()">
+          Cancel
+        </button>
+      </div>
+
+    </form>
+  </div>
+</div>

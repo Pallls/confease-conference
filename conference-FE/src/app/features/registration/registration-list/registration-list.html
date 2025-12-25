@@ -1,0 +1,77 @@
+<!-- Registration Form -->
+<div class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-6">
+  <h3 class="text-xl font-bold mb-4 text-red-600">Add Registration</h3>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <label>User</label>
+        <select formControlName="user_id" class="form-select w-full border rounded px-3 py-2">
+          <option *ngFor="let user of users" [value]="user.id">{{ user.name }}</option>
+        </select>
+      </div>
+      <div>
+        <label>Conference</label>
+        <select formControlName="conference_id" class="form-select w-full border rounded px-3 py-2">
+          <option *ngFor="let conf of conferences" [value]="conf.id">{{ conf.title }}</option>
+        </select>
+      </div>
+      <div>
+        <label>Type</label>
+        <select formControlName="registration_type" class="form-select w-full border rounded px-3 py-2">
+          <option value="Standard">Standard</option>
+          <option value="Student">Student</option>
+          <option value="VIP">VIP</option>
+        </select>
+      </div>
+      <div>
+        <label>Payment Status</label>
+        <div class="px-3 py-2 border rounded bg-gray-100 text-gray-700">
+          {{ form.get('payment_status')?.value }}
+        </div>
+      </div>
+    </div>
+    <div class="mt-4">
+      <label class="inline-flex items-center">
+        <input type="checkbox" formControlName="early_bird" class="form-checkbox" />
+        <span class="ml-2">Early Bird</span>
+      </label>
+    </div>
+    <div class="mt-6">
+      <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">
+        {{ editingId ? 'Update' : 'Add' }} Registration
+      </button>
+    </div>
+  </form>
+</div>
+
+<!-- Registration Table -->
+<div class="bg-white shadow-md rounded px-8 pt-6 pb-8">
+  <h3 class="text-xl font-bold mb-4 text-red-600">Registration List</h3>
+  <table class="min-w-full table-auto border border-gray-300">
+    <thead class="bg-gray-100">
+    <tr>
+      <th class="px-4 py-2 border">ID</th>
+      <th class="px-4 py-2 border">User</th>
+      <th class="px-4 py-2 border">Conference</th>
+      <th class="px-4 py-2 border">Type</th>
+      <th class="px-4 py-2 border">Early Bird</th>
+      <th class="px-4 py-2 border">Payment Status</th>
+      <th class="px-4 py-2 border">Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let reg of registrations">
+      <td class="px-4 py-2 border">{{ reg.id }}</td>
+      <td class="px-4 py-2 border">{{ reg.user?.name || reg.user_id }}</td>
+      <td class="px-4 py-2 border">{{ reg.conference?.title || reg.conference_id }}</td>
+      <td class="px-4 py-2 border">{{ reg.registration_type }}</td>
+      <td class="px-4 py-2 border">{{ reg.early_bird ? 'Yes' : 'No' }}</td>
+      <td class="px-4 py-2 border">{{ reg.payment_status }}</td>
+      <td class="px-4 py-2 border">
+        <button (click)="edit(reg)" class="text-blue-600 hover:underline mr-2">Edit</button>
+        <button (click)="delete(reg.id)" class="text-red-600 hover:underline">Delete</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,146 @@
+/* ===== Card ===== */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.5rem 1.75rem;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+}
+
+/* ===== Card header ===== */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.card-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+  margin: 0;
+}
+
+.card-subtitle {
+  margin-top: 4px;
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+/* ===== Table ===== */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed; /* ⭐ 核心：压缩列宽 */
+
+  thead {
+    background: #f8fafc;
+  }
+
+  th {
+    padding: 8px 8px;   /* ⬅ 横向缩小 */
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #64748b;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+  }
+
+  td {
+    padding: 8px 8px;   /* ⬅ 横向缩小 */
+    font-size: 0.9rem;
+    border-bottom: 1px solid #f1f5f9;
+    white-space: nowrap; /* ⭐ 防止被拉宽 */
+    color: #0f172a;
+  }
+
+  th.right,
+  td.right {
+    text-align: right;
+    width: 120px; /* ⭐ 固定 Action 列 */
+  }
+}
+
+/* ===== Column widths ===== */
+.table td:first-child {
+  width: 70px;
+}
+
+.table td:nth-child(2) {
+  width: 180px;
+}
+
+.table td:nth-child(3) {
+  width: 140px;
+}
+
+/* ===== Status ===== */
+.status {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+
+  &.pending {
+    background: #fff7ed;
+    color: #f97316;
+  }
+
+  &.submitted {
+    background: #ecfeff;
+    color: #0891b2;
+  }
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: #ffffff;
+  border: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 14px rgba(37, 99, 235, 0.25);
+  }
+}
+
+.btn-secondary {
+  padding: 6px 14px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ===== Submitted label ===== */
+.submitted-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+}
+
+/* ===== States ===== */
+.loading {
+  font-size: 0.85rem;
+  color: #64748b;
+}
+
+.empty-state {
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #64748b;
+}

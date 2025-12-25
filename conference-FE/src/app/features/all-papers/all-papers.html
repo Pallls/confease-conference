@@ -1,0 +1,135 @@
+<main class="registry-canvas">
+  <div class="app-container">
+    <header class="registry-header">
+      <div class="brand-info">
+        <h1>Manuscript Registry</h1>
+        <p>Advanced Management Portal for Academic Research</p>
+      </div>
+      <div class="quick-stats">
+        <div class="stat-card blue">
+          <div class="stat-icon-bg"><mat-icon>description</mat-icon></div>
+          <div class="stat-data">
+            <span class="val">{{totalPapersCount}}</span>
+            <span class="lbl">Submissions</span>
+          </div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-icon-bg"><mat-icon>pending_actions</mat-icon></div>
+          <div class="stat-data">
+            <span class="val">{{papersUnderReviewCount}}</span>
+            <span class="lbl">In Review</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <div class="search-engine">
+        <mat-icon>search</mat-icon>
+        <input type="text" [(ngModel)]="searchTerm" placeholder="Filter manuscripts by title or keywords...">
+      </div>
+
+      <div class="toolbar-actions">
+        <div class="filter-dropdown">
+          <label>RESEARCH FIELD</label>
+          <select [(ngModel)]="selectedTrack">
+            <option [value]="0">All Fields</option>
+            <option *ngFor="let kw of keywordsList" [value]="kw.keyword_id">{{kw.name}}</option>
+          </select>
+        </div>
+        <div class="filter-dropdown">
+          <label>STATUS</label>
+          <select [(ngModel)]="selectedStatus">
+            <option value="">Any Status</option>
+            <option value="submitted">Submitted</option>
+            <option value="under_review">Under Review</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div class="data-grid-container">
+      <table class="modern-table">
+        <thead>
+        <tr>
+          <th class="col-main">MANUSCRIPT DETAILS</th>
+          <th class="col-status">LIFECYCLE</th>
+          <th class="col-actions text-right">MANAGEMENT</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr *ngFor="let paper of filteredPapers" class="hover-row">
+          <td>
+            <div class="paper-primary-info" (click)="openDetails(paper)">
+              <span class="m-title">{{paper.title}}</span>
+              <span class="m-snippet">{{ (paper.abstractText || 'No abstract provided') | slice:0:120 }}...</span>
+            </div>
+          </td>
+          <td>
+              <span class="status-badge" [ngClass]="paper.status?.toLowerCase()">
+                {{paper.status}}
+              </span>
+          </td>
+          <td class="text-right">
+            <div class="action-buttons" style="display: flex; gap: 8px; justify-content: flex-end;">
+              <button class="btn-close-modal" style="width: 36px; height: 36px;" (click)="openDetails(paper)" title="View Details">
+                <mat-icon style="font-size: 18px;">visibility</mat-icon>
+              </button>
+              <button class="btn-close-modal" style="width: 36px; height: 36px; color: #ef4444;" (click)="viewFile(paper.paper_id || paper.id)" title="Open PDF">
+                <mat-icon style="font-size: 18px;">picture_as_pdf</mat-icon>
+              </button>
+            </div>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" *ngIf="selectedPaper" (click)="closeDetails()">
+    <div class="review-panel" (click)="$event.stopPropagation()">
+      <aside class="panel-sidebar">
+        <div class="ref-tag">#MS-{{selectedPaper.paper_id || selectedPaper.id}}</div>
+        <nav style="display: flex; flex-direction: column; gap: 10px;">
+          <button class="btn-action-primary" style="background: rgba(255,255,255,0.1); width: 100%;">
+            <mat-icon>info</mat-icon> Overview
+          </button>
+        </nav>
+      </aside>
+
+      <div class="panel-content">
+        <header class="panel-header">
+          <div class="header-titles">
+            <span class="context-tag">Manuscript Detailed Review</span>
+            <h2 style="margin: 0; color: #0f172a;">Research Assessment</h2>
+          </div>
+          <button class="btn-close-modal" (click)="closeDetails()">
+            <mat-icon>close</mat-icon>
+          </button>
+        </header>
+
+        <div class="panel-scroll-body">
+          <div class="content-group">
+            <label class="group-label">Full Research Title</label>
+            <h1 class="hero-title">{{selectedPaper.title}}</h1>
+          </div>
+
+          <div class="content-group">
+            <label class="group-label">Executive Abstract</label>
+            <div class="premium-abstract-box">
+              {{selectedPaper.abstractText || 'No abstract text available for this manuscript.'}}
+            </div>
+          </div>
+        </div>
+
+        <footer class="panel-footer">
+          <button class="btn-ghost" (click)="closeDetails()">Dismiss</button>
+          <button class="btn-action-primary" (click)="viewFile(selectedPaper.paper_id || selectedPaper.id)">
+            <mat-icon>remove_red_eye</mat-icon>
+            <span>Read Manuscript</span>
+          </button>
+        </footer>
+      </div>
+    </div>
+  </div>
+</main>

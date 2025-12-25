@@ -1,0 +1,160 @@
+<div class="score-container">
+  <!-- Header -->
+  <div class="header">
+    <div>
+      <h2>📋Review Score📊</h2>
+    </div>
+  </div>
+
+  <!-- Global Success Message -->
+  <div *ngIf="successMessage" class="success-alert">
+    ✅ {{ successMessage }}
+    <button (click)="successMessage = ''" class="close-btn">×</button>
+  </div>
+
+  <!-- Global Error Message -->
+  <div *ngIf="errorMessage" class="error-alert">
+    ⚠️ {{ errorMessage }}
+    <button (click)="errorMessage = ''" class="close-btn">×</button>
+  </div>
+
+  <div *ngIf="isDeleting" class="loading">
+    <div class="spinner"></div>
+    <span>⏱️ Loading.......</span>
+  </div>
+
+  <div *ngIf="isSubmitting && isEditing" class="loading">
+    <div class="spinner"></div>
+    <span>⏱️ Loading....... </span>
+  </div>
+
+  <!-- Statistics -->
+  <div *ngIf="scores.length > 0" class="stats">
+    <div class="stat-item">
+      <span class="stat-label">Average Score:</span>
+      <span class="stat-value">{{ getAverageScore() }}</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Highest Score:</span>
+      <span class="stat-value">{{ getHighestScore() }}</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-label">Total Scores:</span>
+      <span class="stat-value">{{ scores.length }}</span>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="isLoading && scores.length === 0" class="loading">
+    <div class="spinner"></div>
+    Loading scores from database...
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && scores.length === 0" class="empty-state">
+    <p>📭 No scores found.</p>
+  </div>
+
+  <!-- Scores Table -->
+  <table *ngIf="scores.length > 0" class="scores-table">
+    <thead>
+      <tr>
+        <th>Review ID</th>
+        <th>Criterion</th>
+        <th>Score</th>
+        <th>Rating</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Edit Form Row -->
+      <tr *ngIf="isEditing" class="editing-row">
+        <td colspan="5">
+          <div class="edit-form">
+            <h4>✏️ Edit Score</h4>
+
+            <!-- Edit Success Message -->
+            <div *ngIf="successMessage && isEditing" class="success-alert">
+              <span>✅ {{ successMessage }}</span>
+              <button class="close-btn" (click)="successMessage = ''">×</button>
+            </div>
+
+            <!-- Edit Error Message -->
+            <div *ngIf="errorMessage && isEditing" class="error-alert">
+              <span>❌ {{ errorMessage }}</span>
+              <button class="close-btn" (click)="errorMessage = ''">×</button>
+            </div>
+
+            <form *ngIf="!isSubmitting && editingScore">
+              <div class="form-row">
+                <!-- Review ID (Read-only) -->
+                <div class="form-group">
+                  <label>Review ID:</label>
+                  <input type="number" [(ngModel)]="editingScore!.review_id" name="edit_review_id" min="1" required
+                    [disabled]="true" readonly>
+                </div>
+                
+                <!-- Criterion (Read-only) -->
+                <div class="form-group">
+                  <label>Criterion:</label>
+                  <select [(ngModel)]="editingScore!.criterion_id" name="edit_criterion_id" required
+                    [disabled]="true">
+                    <option *ngFor="let criterion of criteria" [value]="criterion.criterion_id">
+                      {{ criterion.name }}
+                    </option>
+                  </select>
+                </div>
+                
+                <!-- Score (Editable) -->
+                <div class="form-group">
+                  <label>Score (0-10):</label>
+                  <input type="number" [(ngModel)]="editingScore!.score" name="edit_score" min="0" max="10" step="0.5"
+                    required [disabled]="isSubmitting">
+                </div>
+              </div>
+              <div class="form-actions">
+                <button type="button" (click)="updateScore()" class="btn btn-success"
+                  [disabled]="isSubmitting || !validateScore(editingScore!)">
+                  💾 Save Changes
+                </button>
+                <button type="button" (click)="cancelEdit()" class="btn btn-secondary" [disabled]="isSubmitting">
+                  ❌ Cancel
+                </button>
+              </div>
+            </form>
+          </div>
+        </td>
+      </tr>
+
+      <!-- Score Rows -->
+      <tr *ngFor="let score of scores">
+        <td>#{{ score.review_id }}</td>
+        <td>{{ getCriterionName(score.criterion_id) }}</td>
+        <td>
+          <div class="score-display-cell">
+            <span class="score-value" [class.high]="score.score >= 8" [class.low]="score.score < 4">
+              {{ score.score }}
+            </span>
+            <div class="score-bar">
+              <div class="score-fill" [style.width.%]="score.score * 10"></div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <span class="rating" [class.high]="score.score >= 8" [class.low]="score.score < 4">
+            {{ score.score >= 8 ? 'Excellent' : score.score >= 6 ? 'Good' : score.score >= 4 ? 'Average' : 'Poor' }}
+          </span>
+        </td>
+        <td class="actions">
+          <button (click)="editScore(score)" class="btn-edit" [disabled]="isEditing">
+            ✏️ Edit
+          </button>
+          <button (click)="deleteScore(score)" class="btn-delete" [disabled]="isEditing">
+            🗑️ Delete
+          </button>
+        </td>
+      </tr>
+
+    </tbody>
+  </table>
+</div>

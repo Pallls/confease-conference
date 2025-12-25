@@ -1,0 +1,71 @@
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Reviewer Dashboard</h2>
+      <p class="card-subtitle">
+        Assigned papers awaiting your review
+      </p>
+    </div>
+
+    <!-- ✅ My Reviews 保留 -->
+    <button class="btn-secondary" routerLink="/my-reviews">
+      📄 My Reviews
+    </button>
+  </div>
+
+  <ng-container *ngIf="assignments$ | async as assignments; else loading">
+
+    <div *ngIf="assignments.length === 0" class="empty-state">
+      No assignments found.
+    </div>
+
+    <table *ngIf="assignments.length > 0" class="table">
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Paper</th>
+        <th>Due Date</th>
+        <th>Status</th>
+        <th class="right">Action</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr *ngFor="let a of assignments">
+        <td>#{{ a.assignment_id }}</td>
+        <td>Paper {{ a.paper_id }}</td>
+        <td>{{ a.due_date }}</td>
+
+        <td>
+            <span
+              class="status"
+              [class.pending]="a.status === 'pending'"
+              [class.submitted]="a.status !== 'pending'"
+            >
+              {{ a.status }}
+            </span>
+        </td>
+
+        <td class="right">
+          <button
+            *ngIf="a.status === 'pending'"
+            class="btn-primary"
+            (click)="goReview(a.assignment_id)"
+          >
+            Review
+          </button>
+
+          <span *ngIf="a.status !== 'pending'" class="submitted-label">
+              Submitted
+            </span>
+        </td>
+      </tr>
+      </tbody>
+    </table>
+
+  </ng-container>
+
+  <ng-template #loading>
+    <p class="loading">Loading assignments...</p>
+  </ng-template>
+</div>

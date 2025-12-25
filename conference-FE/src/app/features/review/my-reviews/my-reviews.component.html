@@ -1,0 +1,108 @@
+<div class="review-page">
+
+  <div class="page-header">
+    <h1>My Reviews</h1>
+    <p class="subtitle">All reviews you have submitted</p>
+  </div>
+
+  <div class="card">
+
+    <div class="card-title">Review History</div>
+
+    <table class="review-table" *ngIf="reviews$ | async as reviews">
+
+      <thead>
+      <tr>
+        <th>ID</th>
+        <th>Assignment</th>
+        <th>Score</th>
+        <th>Recommendation</th>
+        <th>Author Comments</th>
+        <th>Chair Comments</th>
+        <th>Actions</th>
+      </tr>
+      </thead>
+
+      <tbody>
+      <tr *ngFor="let r of reviews">
+
+        <td>{{ r.review_id }}</td>
+        <td>{{ r.assignment_id }}</td>
+
+        <!-- ===== EDIT MODE ===== -->
+        <ng-container *ngIf="editingReviewId === r.review_id; else viewRow">
+
+          <td>
+            <input type="number" [(ngModel)]="editCache.overall_score">
+          </td>
+
+          <td>
+            <select [(ngModel)]="editCache.recommendation">
+              <option value="accept">Accept</option>
+              <option value="revision">Revision</option>
+              <option value="reject">Reject</option>
+            </select>
+          </td>
+
+          <td>
+            <input [(ngModel)]="editCache.comments_to_author">
+          </td>
+
+          <td>
+            <input [(ngModel)]="editCache.comments_to_chair">
+          </td>
+
+          <td class="inline-actions">
+            <button class="btn save" (click)="saveEdit()">Save</button>
+            <button class="btn cancel" (click)="cancelEdit()">Cancel</button>
+          </td>
+
+        </ng-container>
+
+        <!-- ===== VIEW MODE ===== -->
+        <ng-template #viewRow>
+
+          <td>{{ r.overall_score }}</td>
+          <td>
+              <span class="status {{ r.recommendation }}">
+                {{ r.recommendation }}
+              </span>
+          </td>
+          <td>{{ r.comments_to_author || '-' }}</td>
+          <td>{{ r.comments_to_chair || '-' }}</td>
+
+          <td class="actions-cell">
+            <button class="action-trigger"
+                    (click)="toggleActions(r.review_id)">
+              ⋯
+            </button>
+
+            <div class="actions-menu"
+                 *ngIf="openActionsId === r.review_id">
+
+              <button class="action update"
+                      (click)="startEdit(r)">
+                Update
+              </button>
+
+              <button class="action delete"
+                      (click)="delete(r.review_id)">
+                Delete
+              </button>
+
+            </div>
+          </td>
+
+        </ng-template>
+
+      </tr>
+
+      <tr *ngIf="reviews.length === 0">
+        <td colspan="7" class="empty">No reviews found.</td>
+      </tr>
+
+      </tbody>
+    </table>
+
+  </div>
+</div>

@@ -1,0 +1,91 @@
+import { Component, OnInit, ChangeDetectorRef, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router } from '@angular/router';
+import { finalize } from 'rxjs/operators';
+
+import { ReviewService } from '../../../services/review.service';
+import { ReviewAssignmentService } from '../../../services/review-assignment.service';
+import { Review } from '../../../models/review.model';
+
+@Component({
+  standalone: true,
+  selector: 'app-review-form',
+  imports: [CommonModule, FormsModule],
+  templateUrl: './review-form.component.html',
+  styleUrls: ['./review-form.components.scss']
+})
+export class ReviewFormComponent implements OnInit {
+  private cdr = inject(ChangeDetectorRef);
+
+  submitting = false;
+  error = '';
+
+  assignmentId!: number;
+
+  review: Review = {
+    assignment_id: 1,
+    overall_score: 1,
+    comments_to_author: '',
+    comments_to_chair: '',
+    recommendation: 'accept',
+  };
+
+  constructor(
+    private route: ActivatedRoute,
+    private reviewService: ReviewService,
+    private assignmentService: ReviewAssignmentService,
+    private router: Router
+  ) {}
+
+  ngOnInit(): void {
+    // ✅ 和路由统一：/review/:assignmentId
+    const id = this.route.snapshot.paramMap.get('assignmentId');
+
+    if (!id) {
+      this.error = 'Invalid assignment ID';
+      return;
+    }
+
+    this.assignmentId = Number(id);
+    this.review.assignment_id = this.assignmentId;
+  }
+
+  submit(): void {
+    if (this.submitting) return;
+
+    this.submitting = true;
+    this.error = '';
+
+    console.log('Submitting review:', this.review);
+
+    this.reviewService.create(this.review).subscribe({
+      next: () => {
+        // ✅ Review 成功后 → 更新 assignment 状态
+        this.assignmentService
+          .markAsSubmitted(this.assignmentId)
+          .pipe(finalize(() => (this.submitting = false)))
+          .subscribe({
+            next: () => {
+              alert('Review submitted successfully');
+              this.router.navigate(['/dashboard']);
+            },
+            error: (err) => {
+              console.error(err);
+              this.error =
+                'Review saved, but failed to update assignment status';
+            }
+          });
+      },
+      error: (err) => {
+        console.error(err);
+        this.error = 'Failed to submit review';
+        this.submitting = false;
+      }
+    });
+  }
+
+  cancel(): void {
+    this.router.navigate(['/dashboard']);
+  }
+}
