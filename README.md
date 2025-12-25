@@ -5,7 +5,7 @@
 ## Group Info:
 1. Matric Number & Name & Photo & Phone Number
 
-| Photo | Name | Matrix Number | Phone Number |
+| Photo | Name | Matric Number | Phone Number |
 | --------------- | --------------- | --------------- | --------------- |
 |  |  |  |  |
 |  |  |  |  |
@@ -50,6 +50,26 @@
 ## Result/Output (Screenshot of the output)
 
 ## References (Not less than 20)
-
+    1.
+    2.
+    3.
+    4.
+    5.
+    6.
+    7.
+    8.
+    9.
+    10.
+    11.
+    12.
+    13.
+    14.
+    15.
+    16.
+    17.
+    18.
+    19.
+    20.
+    
 ## Link for the YouTube Presentation
 
