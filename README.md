@@ -5,14 +5,14 @@
 ## Group Info:
 1. Matric Number & Name & Photo & Phone Number
 
-| Photo | Name | Matric Number | Phone Number |
-| --------------- | --------------- | --------------- | --------------- |
+| Photo | Name | Matric Number | Phone Number | Role | Assignment 1 & Assignment 2 | 
+| --------------- | --------------- | --------------- | --------------- | --------------- | --------------- |
 |  |  |  |  |
 |  |  |  |  |
 |  |  |  |  |
 | <img src="https://github.com/user-attachments/assets/d07aa1c9-d0a0-4689-b786-3d7a9f735a14" width="120" height="170"> | LEONG JING YUN | 298804 | 0102943918 |
 |  <img src="https://github.com/user-attachments/assets/d07aa1c9-d0a0-4689-b786-3d7a9f735a14" width="120" height="170">| NUR ATIRAH BINTI MOHD RIDZUAN  | 300697 | 01164489554 |
-|  |  |  |  |
+|  <img src="https://github.com/user-attachments/assets/e5fde15a-82d2-4dc7-ba72-7976d41e4271" width="170"/> |  NURUL AINA AFZA BINTI SOFIAN  | 298928  | 017-5044323 |  Member | SyntaxError1 & SyntaxError2 |
 |  |  |  |  |
 |  |  |  |  |
    
