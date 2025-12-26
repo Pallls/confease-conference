@@ -5,7 +5,7 @@
 ## Group Info:
 1. Matric Number & Name & Photo & Phone Number
 
-| Photo | Name | Matric Number | Phone Number | Role | Assignment 1 & Assignment 2 | 
+| Photo | Name | Matric Number | Phone Number | Role | 
 | --------------- | --------------- | --------------- | --------------- | --------------- | 
 |  |  |  |  |  |
 |  |  |  |  |  |
