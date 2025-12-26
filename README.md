@@ -9,8 +9,7 @@
 | --------------- | --------------- | --------------- | --------------- | --------------- | 
 |  |  |  |  |  |
 |  |  |  |  |  |
-| ![530221856-0aa0ed9f-fada-4cbd-a841-7d0ba2336342](https://github.com/user-attachments/assets/2011944c-d442-4de1-a184-a1d9c296ad2b)
- |  |  |  |  |
+|  |  |  |  |  |
 | <img src="https://github.com/user-attachments/assets/d07aa1c9-d0a0-4689-b786-3d7a9f735a14" width="120" height="170"> | LEONG JING YUN | 298804 | 0102943918 | Member | 
 |  | NUR ATIRAH BINTI MOHD RIDZUAN  | 300697 | 01164489554 | Member |
 |  |  NURUL AINA AFZA BINTI SOFIAN  | 298928  | 017-5044323 |  Member | 
