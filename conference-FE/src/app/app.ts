@@ -2,14 +2,14 @@ import { Component, inject, OnInit } from '@angular/core';
 import { Router, NavigationEnd, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
-import { AuthService } from './services/auth'; // Add this import
+import { AuthService } from './services/auth';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [RouterOutlet, RouterLink, RouterLinkActive, CommonModule],
   template: `
-    @if (!isAuthPage) {
+    @if (!isAuthPage && !isDashboardRoute) {
       <div class="relative min-h-screen md:flex" data-dev-hint="container">
         <nav class="md:left-0 md:block md:fixed md:top-0 md:bottom-0 md:overflow-y-auto md:flex-row md:flex-nowrap md:overflow-hidden shadow-xl bg-white flex flex-wrap items-center justify-between relative md:w-64 z-10 py-4 px-6">
           <div class="md:flex-col md:items-stretch md:min-h-full md:flex-nowrap px-0 flex flex-wrap items-center justify-between w-full mx-auto">
@@ -47,7 +47,6 @@ import { AuthService } from './services/auth'; // Add this import
           </a>
         </li>            
         <li class="items-center">
-          <!-- Sessions link - conditionally redirect -->
           <a [routerLink]="getSessionsLink()" routerLinkActive="text-red-500 hover:text-red-600"
             class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
             <i class="fas fa-tv mr-2 text-sm opacity-75"></i> Sessions
@@ -55,7 +54,6 @@ import { AuthService } from './services/auth'; // Add this import
         </li>
 
 <li class="items-center">
-  <!-- Room link - conditionally redirect -->
   <a [routerLink]="getRoomLink()" routerLinkActive="text-red-500 hover:text-red-600"
     class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
     <i class="fas fa-map-marker-alt mr-2 text-sm opacity-75"></i> 
@@ -64,7 +62,6 @@ import { AuthService } from './services/auth'; // Add this import
 </li>
 
 <li class="items-center">
-  <!-- Schedule link - conditionally redirect -->
   <a [routerLink]="getScheduleLink()" routerLinkActive="text-red-500 hover:text-red-600"
     class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
     <i class="fas fa-calendar-alt mr-2 text-sm opacity-75"></i> 
@@ -73,7 +70,6 @@ import { AuthService } from './services/auth'; // Add this import
 </li>
         
         <li class="items-center">
-          <!-- Scores link - conditionally redirect -->
           <a [routerLink]="getScoresLink()" routerLinkActive="text-red-500 hover:text-red-600"
             class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
             <i class="fas fa-chart-bar mr-2 text-sm opacity-75"></i> 
@@ -84,7 +80,6 @@ import { AuthService } from './services/auth'; // Add this import
 
 
 <li class="items-center">
-  <!-- Conferences link - conditionally redirect -->
   <a [routerLink]="getConferencesLink()" routerLinkActive="text-red-500 hover:text-red-600"
     class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
     <i class="fas fa-university mr-2 text-sm opacity-75"></i> 
@@ -94,7 +89,6 @@ import { AuthService } from './services/auth'; // Add this import
 
         
 <li class="items-center">
-  <!-- Events link - conditionally redirect -->
   <a [routerLink]="getEventsLink()" routerLinkActive="text-red-500 hover:text-red-600"
     class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
     <i class="fas fa-university mr-2 text-sm opacity-75"></i> 
@@ -135,7 +129,6 @@ import { AuthService } from './services/auth'; // Add this import
 
               <ul class="flex-col md:flex-row list-none items-center hidden md:flex">
                 <div class="items-center flex text-white text-sm font-semibold">
-                  <!-- User info with role -->
                   <div class="mr-4">
                     <div>{{ userEmail }}</div>
                   </div>
@@ -176,9 +169,10 @@ import { AuthService } from './services/auth'; // Add this import
 })
 export class App implements OnInit {
   private router = inject(Router);
-  private authService = inject(AuthService); // Inject AuthService
+  private authService = inject(AuthService);
 
   isAuthPage = false;
+  isDashboardRoute = false; // NEW: Track if we're on a dashboard route
   userEmail = '';
   userRole = '';
   isAuthorOnly = false;
@@ -194,13 +188,16 @@ export class App implements OnInit {
       const url = event.urlAfterRedirects;
       const fullScreenRoutes = ['/login', '/register'];
       this.isAuthPage = fullScreenRoutes.some(p => url.includes(p));
+      
+      // NEW: Check if current route is a dashboard route
+      const dashboardRoutes = ['/admin', '/author', '/reviewer'];
+      this.isDashboardRoute = dashboardRoutes.some(route => url.startsWith(route));
+      
       this.updateUserInfo();
     });
   }
 
-  // Update user information including role
   updateUserInfo() {
-    // Get email
     const storedUser = localStorage.getItem('user');
     if (storedUser) {
       try {
@@ -213,21 +210,17 @@ export class App implements OnInit {
       this.userEmail = localStorage.getItem('email') || 'Guest';
     }
 
-    // Get role info from AuthService
     this.userRole = this.authService.getPrimaryRole();
 
-    // Check if user is ONLY Author (role_id 3)
     const roleIds = this.authService.getUserRoleIds();
     const hasAdmin = roleIds.includes(1);
     const hasChair = roleIds.includes(2);
-    const hasReviewer = roleIds.includes(4); // Note: Reviewer is role_id 4
-    const hasAuthor = roleIds.includes(3); // Author is role_id 3
+    const hasReviewer = roleIds.includes(4);
+    const hasAuthor = roleIds.includes(3);
 
-    // User is ONLY Author (no other roles)
     this.isAuthorOnly = hasAuthor && !hasAdmin && !hasChair && !hasReviewer;
   }
 
-  // Get appropriate sessions link based on role
   getSessionsLink(): string {
     if (this.isAuthorOnly) {
       return '/sessions/view-only';
@@ -235,7 +228,6 @@ export class App implements OnInit {
     return '/sessions';
   }
 
-  // Get appropriate scores link based on role
   getScoresLink(): string {
     if (this.isAuthorOnly) {
       return '/scores/view-only';
@@ -258,38 +250,32 @@ export class App implements OnInit {
   }
 
   getConferencesLink(): string {
-  if (this.isAuthorOnly) {
-    return '/conferences/view-only';
-  }
-  return '/conferences';
+    if (this.isAuthorOnly) {
+      return '/conferences/view-only';
+    }
+    return '/conferences';
   }
 
   getEventsLink(): string {
-  if (this.isAuthorOnly) {
-    return '/events/view-only';
-  }
-  return '/events'; // Assuming your events route is /events
+    if (this.isAuthorOnly) {
+      return '/events/view-only';
+    }
+    return '/events';
   }
 
   getTracksLink(): string {
-  if (this.isAuthorOnly) {
-    return '/tracks/view-only';
+    if (this.isAuthorOnly) {
+      return '/tracks/view-only';
+    }
+    return '/tracks';
   }
-  return '/tracks';
- }
 
-  // LOGOUT FUNCTION
   logout() {
     if (confirm('Are you sure you want to log out?')) {
-      // Use AuthService logout which clears localStorage
       this.authService.logout();
-
-      // Clear local variables
       this.userEmail = '';
       this.userRole = '';
       this.isAuthorOnly = false;
-
-      // Redirect to login page
       this.router.navigate(['/login']);
     }
   }

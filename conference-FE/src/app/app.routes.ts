@@ -1,4 +1,7 @@
 import { Routes } from '@angular/router';
+import { AdminDashboard } from './features/dashboards/admin-dashboard/admin-dashboard';
+import { AuthorDashboard } from './features/dashboards/author-dashboard/author-dashboard';
+import { ReviewerDashboard } from './features/dashboards/reviewer-dashboard/reviewer-dashboard';
 import { RoomListComponent } from './features/scheduling/room-list/room-list';
 import { SessionListComponent } from './features/scheduling/session-list/session-list';
 import { ScheduleListComponent } from './features/scheduling/schedule-list/schedule-list';
@@ -19,63 +22,73 @@ import { ConferencesView } from './features/conference/conferences/conference-vi
 import { EventView } from './features/conference/event/event-view-only';
 import { TrackView } from './features/conference/track/track-view-only';
 
+
 export const routes: Routes = [
-  
+  // Admin Routes
   {
-    path: 'sessions',
-    component: SessionListComponent // Admin/Chair/Reviewer can edit
+    path: 'admin',
+    component: AdminDashboard,
+    children: [
+      { path: 'conferences', component: Conferences },
+      { path: 'events', component: EventComponent },
+      { path: 'tracks', component: TrackComponent },
+      { path: 'sessions', component: SessionListComponent },
+      { path: 'rooms', component: RoomListComponent },
+      { path: 'schedules', component: ScheduleListComponent },
+      { path: 'scores', component: ScoreComponent },
+      { path: 'registration', component: RegistrationListComponent },
+      { path: 'payment', component: PaymentListComponent },
+      {
+        path: 'all-paper',
+        loadComponent: () => import('./features/all-papers/all-papers').then(m => m.AllPapersPage)
+      },
+      { path: '', redirectTo: 'all-paper', pathMatch: 'full' }
+    ]
   },
+
+  // Author Routes
   {
-    path: 'sessions/view-only',
-    component: SessionViewOnlyComponent // Authors can only view
+    path: 'author',
+    component: AuthorDashboard,
+    children: [
+      {
+        path: 'my-paper',
+        loadComponent: () => import('./features/my-paper/my-paper').then(m => m.MyPaperPage)
+      },
+      {
+        path: 'submit-paper',
+        loadComponent: () => import('./features/submit-paper/submit-paper').then(m => m.SubmitPaperComponent)
+      },
+      { path: 'conferences', component: ConferencesView },
+      { path: 'events', component: EventView },
+      { path: 'tracks', component: TrackView },
+      { path: 'sessions', component: SessionViewOnlyComponent },
+      { path: 'rooms', component: RoomViewOnlyComponent },
+      { path: 'schedules', component: ScheduleViewOnlyComponent },
+      { path: 'scores', component: ScoreViewOnlyComponent },
+      { path: '', redirectTo: 'my-paper', pathMatch: 'full' }
+    ]
   },
+
+  // Reviewer Routes
   {
-    path: 'rooms',
-    component: RoomListComponent // Admin/Chair/Reviewer can edit
+    path: 'reviewer',
+    component: ReviewerDashboard,
+    children: [
+      { path: 'dashboard', component: ReviewerDashboardComponent },
+      { path: 'my-reviews', component: MyReviewsComponent },
+      { path: 'review/:assignmentId', component: ReviewFormComponent },
+      {
+        path: 'all-paper',
+        loadComponent: () => import('./features/all-papers/all-papers').then(m => m.AllPapersPage)
+      },
+      { path: 'scores', component: ScoreComponent },
+      { path: 'sessions', component: SessionListComponent },
+      { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
+    ]
   },
-  {
-    path: 'rooms/view-only',
-    component: RoomViewOnlyComponent // Authors can only view
-  },
-  { path: 'registration',component: RegistrationListComponent},
-  {
-    path: 'schedules',
-    component: ScheduleListComponent // Admin/Chair/Reviewer can edit
-  },
-  {
-    path: 'schedules/view-only',
-    component: ScheduleViewOnlyComponent // Authors can only view
-  },
-  {
-    path: 'scores',
-    component: ScoreComponent
-  },
-  {
-    path: 'scores/view-only',
-    component: ScoreViewOnlyComponent
-  },
-  { path: 'dashboard', component: ReviewerDashboardComponent },
-  { path: 'my-reviews', component: MyReviewsComponent },
-  { path: 'review/:assignmentId', component: ReviewFormComponent },
-  { path: 'payment' , component: PaymentListComponent},
-  { path: 'conferences', component: Conferences },
-  { path: 'conferences/view-only', component: ConferencesView },
-  { path: 'events', component: EventComponent },
-  { path: 'events/view-only', component: EventView },
-  { path: 'tracks', component: TrackComponent },
-  { path: 'tracks/view-only', component: TrackView },
-  {
-    path: 'all-paper',
-    loadComponent: () => import('./features/all-papers/all-papers').then(m => m.AllPapersPage)
-  },
-  {
-    path: 'submit-paper',
-    loadComponent: () => import('./features/submit-paper/submit-paper').then(m => m.SubmitPaperComponent)
-  },
-  {
-    path: 'my-paper',
-    loadComponent: () => import('./features/my-paper/my-paper').then(m => m.MyPaperPage)
-  },
+
+  // Public Routes
   {
     path: 'login',
     loadComponent: () => import('./features/login/login').then(m => m.LoginPage)
@@ -84,6 +97,7 @@ export const routes: Routes = [
     path: 'register',
     loadComponent: () => import('./features/register/register').then(m => m.RegisterPage)
   },
-  // Default route: Redirect to login on start
+
+  // Default route
   { path: '', redirectTo: 'login', pathMatch: 'full' }
 ];

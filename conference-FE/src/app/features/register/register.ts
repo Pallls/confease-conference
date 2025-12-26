@@ -55,7 +55,6 @@ export class RegisterPage {
     if (this.registerForm.valid) {
       const formData = this.registerForm.getRawValue();
 
-      // Corrected URL: added '/api' prefix
       this.http.post('http://localhost:8081/users', formData).subscribe({
         next: (newUser: any) => {
           const assignedId = newUser.user_id || newUser.id;
@@ -74,14 +73,14 @@ export class RegisterPage {
               },
               error: (err) => {
                 console.error('Role assignment failed', err);
-                alert('User created, but role assignment failed.');
+                this.snackBar.open('User created, but role assignment failed.', 'Close', { duration: 3000 });
               }
             });
           }
         },
         error: (err) => {
           console.error('Registration error:', err);
-          alert('Registration failed. Check if email is already taken or backend logs.');
+          this.snackBar.open('Registration failed. Email may already be taken.', 'Close', { duration: 3000 });
         }
       });
     }

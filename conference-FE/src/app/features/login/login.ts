@@ -101,31 +101,28 @@ export class LoginPage {
     });
   }
 
-  private getUserRolesAndRedirect(userId: number) {
-    this.http.get<any[]>('http://localhost:8081/api/user-roles').subscribe({
-      next: (roles) => {
-        // Get user's role IDs
-        const userRoleIds = roles.filter(r => r.user_id === userId).map(r => r.role_id);
 
-        // Store role IDs in localStorage
-        localStorage.setItem('user_role_ids', JSON.stringify(userRoleIds));
+      private getUserRolesAndRedirect(userId: number) {
+        this.http.get<any[]>('http://localhost:8081/api/user-roles').subscribe({
+          next: (roles) => {
+            const userRoleIds = roles.filter(r => r.user_id === userId).map(r => r.role_id);
+            localStorage.setItem('user_role_ids', JSON.stringify(userRoleIds));
 
-        // Check if user has role_id 3 (Author)
-        const isAuthor = userRoleIds.includes(3);
-
-        if (isAuthor) {
-          // If user is Author, redirect to view-only scores page
-          this.router.navigate(['/all-paper']);
-        } else {
-          // Otherwise go to normal dashboard
-          this.router.navigate(['/all-paper']);
-        }
-      },
-      error: (error) => {
-        console.error('Error fetching roles:', error);
-        // Default to normal dashboard if can't fetch roles
-        this.router.navigate(['/all-paper']);
+            // Role IDs: 1=Author, 2=Reviewer, 3=Admin
+            if (userRoleIds.includes(3)) {
+              this.router.navigate(['/admin']);
+            } else if (userRoleIds.includes(2)) {
+              this.router.navigate(['/reviewer']);
+            } else if (userRoleIds.includes(1)) {
+              this.router.navigate(['/author']);
+            } else {
+              this.router.navigate(['/author']); // Default
+            }
+          },
+          error: (error) => {
+            console.error('Error fetching roles:', error);
+            this.router.navigate(['/author']);
+          }
+        });
       }
-    });
-  }
 }
