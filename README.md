@@ -15,7 +15,8 @@
 |  <img src="https://github.com/user-attachments/assets/e5fde15a-82d2-4dc7-ba72-7976d41e4271" width="170"/> |  NURUL AINA AFZA BINTI SOFIAN  | 298928  | 017-5044323 |  Member | SyntaxError1 & SyntaxError2 |
 | ![WhatsApp Image 2025-04-20 at 09 32 12_88da94bb](https://github.com/user-attachments/assets/0aa0ed9f-fada-4cbd-a841-7d0ba2336342)| BEH KAH MENG | 299018 | 011-21483200 | Member | Hi5 & itsHi5 |
 | <img src="https://github.com/user-attachments/assets/81ab62fe-949d-41db-9233-a2504ac4cd2f" width="100"/> | TAN HUI MIN |299638  | 011-19794520 |Member| G1 & G2|
-   
+| ![IMG_39321 (2)](https://github.com/user-attachments/assets/c9e1dd61-2872-4974-aa96-fae447c13062) | ALEX WONG YUNG FEI |298258  | 018-3990717 |Member| 404 & 405|
+
 1. Mention who the leader is.
 1. Mention your group name for Assignment-1 and Assignment-2
 
