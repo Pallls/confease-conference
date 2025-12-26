@@ -2,6 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { Router, NavigationEnd, RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { filter } from 'rxjs/operators';
 import { CommonModule } from '@angular/common';
+import { AuthService } from './services/auth'; // Add this import
 
 @Component({
   selector: 'app-root',
@@ -15,56 +16,22 @@ import { CommonModule } from '@angular/common';
             <a class="md:block text-left md:pb-2 text-blueGray-600 mr-0 inline-block whitespace-nowrap text-sm uppercase font-bold p-4 px-0" routerLink="/">
               <span class="text-red-600">Conference</span> Manager
             </a>
+            
             <hr class="my-4 md:min-w-full" />
             <ul class="md:flex-col md:min-w-full flex flex-col list-none">
         <li class="items-center">
-          <a routerLink="/sessions" routerLinkActive="text-red-500 hover:text-red-600"
-            class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-            <i class="fas fa-tv mr-2 text-sm opacity-75"></i> Sessions
-          </a>
-        </li>
-
-        <li class="items-center">
-          <a routerLink="/rooms" routerLinkActive="text-red-500 hover:text-red-600"
-            class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-            <i class="fas fa-map-marker-alt mr-2 text-sm opacity-75"></i> Rooms
-          </a>
-        </li>
-
-        <li class="items-center">
-          <a routerLink="/schedules" routerLinkActive="text-red-500 hover:text-red-600"
-            class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-            <i class="fas fa-calendar-alt mr-2 text-sm opacity-75"></i> Scheduler
-          </a>
-        </li>
-        
-        <li class="items-center">
-          <a routerLink="/scores" routerLinkActive="text-red-500 hover:text-red-600"
-            class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-            <i class="fas fa-chart-bar mr-2 text-sm opacity-75"></i> Scores
-          </a>
-        </li>
-
-        <li class="items-center">
-          <a routerLink="/dashboard" routerLinkActive="text-red-500 hover:text-red-600"
-            class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-            <i class="fas fa-tachometer-alt mr-2 text-sm opacity-75"></i> Review Dashboard
-          </a>
-        </li>
-
-        <li class="items-center">
           <a routerLink="/all-paper" routerLinkActive="text-red-500 hover:text-red-600"
             class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-            <i class="fas fa-file-alt mr-2 text-sm opacity-75"></i> View Paper
+            <i class="fas fa-file-alt mr-2 text-sm opacity-75"></i> Paper Dashboard
           </a>
         </li>
 
-        <li class="items-center">
-          <a routerLink="/submit-paper" routerLinkActive="text-red-500 hover:text-red-600"
-            class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-            <i class="fas fa-upload mr-2 text-sm opacity-75"></i> Submit Paper
-          </a>
-        </li>
+<li class="items-center" *ngIf="!isAuthorOnly">
+  <a routerLink="/dashboard" routerLinkActive="text-red-500 hover:text-red-600"
+    class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+    <i class="fas fa-tachometer-alt mr-2 text-sm opacity-75"></i> Review Dashboard
+  </a>
+</li>
 
         <li class="items-center">
           <a routerLink="/my-paper" routerLinkActive="text-red-500 hover:text-red-600"
@@ -74,24 +41,87 @@ import { CommonModule } from '@angular/common';
         </li>
 
         <li class="items-center">
+          <a routerLink="/submit-paper" routerLinkActive="text-red-500 hover:text-red-600"
+            class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+            <i class="fas fa-upload mr-2 text-sm opacity-75"></i> Paper Submission
+          </a>
+        </li>            
+        <li class="items-center">
+          <!-- Sessions link - conditionally redirect -->
+          <a [routerLink]="getSessionsLink()" routerLinkActive="text-red-500 hover:text-red-600"
+            class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+            <i class="fas fa-tv mr-2 text-sm opacity-75"></i> Sessions
+          </a>
+        </li>
+
+<li class="items-center">
+  <!-- Room link - conditionally redirect -->
+  <a [routerLink]="getRoomLink()" routerLinkActive="text-red-500 hover:text-red-600"
+    class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+    <i class="fas fa-map-marker-alt mr-2 text-sm opacity-75"></i> 
+    {{ isAuthorOnly ? 'Rooms ' : 'Rooms' }}
+  </a>
+</li>
+
+<li class="items-center">
+  <!-- Schedule link - conditionally redirect -->
+  <a [routerLink]="getScheduleLink()" routerLinkActive="text-red-500 hover:text-red-600"
+    class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+    <i class="fas fa-calendar-alt mr-2 text-sm opacity-75"></i> 
+    {{ isAuthorOnly ? 'Schedule ' : 'Schedule' }}
+  </a>
+</li>
+        
+        <li class="items-center">
+          <!-- Scores link - conditionally redirect -->
+          <a [routerLink]="getScoresLink()" routerLinkActive="text-red-500 hover:text-red-600"
+            class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+            <i class="fas fa-chart-bar mr-2 text-sm opacity-75"></i> 
+            {{ isAuthorOnly ? 'Scores ' : 'Scores' }}
+          </a>
+        </li>
+
+
+
+<li class="items-center">
+  <!-- Conferences link - conditionally redirect -->
+  <a [routerLink]="getConferencesLink()" routerLinkActive="text-red-500 hover:text-red-600"
+    class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+    <i class="fas fa-university mr-2 text-sm opacity-75"></i> 
+    {{ isAuthorOnly ? 'Conferences ' : 'Conferences' }}
+  </a>
+</li>
+
+        
+<li class="items-center">
+  <!-- Events link - conditionally redirect -->
+  <a [routerLink]="getEventsLink()" routerLinkActive="text-red-500 hover:text-red-600"
+    class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+    <i class="fas fa-university mr-2 text-sm opacity-75"></i> 
+    {{ isAuthorOnly ? 'Events ' : 'Events' }}
+  </a>
+</li>
+
+        
+<li class="items-center">
+  <a [routerLink]="getTracksLink()" routerLinkActive="text-red-500 hover:text-red-600"
+    class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+    <i class="fas fa-university mr-2 text-sm opacity-75"></i> 
+    {{ isAuthorOnly ? 'Tracks ' : 'Tracks' }}
+  </a>
+</li>
+
+        <li class="items-center">
           <a routerLink="/registration" routerLinkActive="text-red-500 hover:text-red-600"
             class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
             <i class="fas fa-user-check mr-2 text-sm opacity-75"></i> Registrations
           </a>
         </li>
 
-
         <li class="items-center">
           <a routerLink="/payment" routerLinkActive="text-red-500 hover:text-red-600"
             class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
             <i class="fas fa-credit-card mr-2 text-sm opacity-75"></i> Payments
-          </a>
-        </li>
-
-        <li class="items-center">
-          <a routerLink="/conferences" routerLinkActive="text-red-500 hover:text-red-600"
-            class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-            <i class="fas fa-university mr-2 text-sm opacity-75"></i> Conferences
           </a>
         </li>
             </ul>
@@ -105,7 +135,10 @@ import { CommonModule } from '@angular/common';
 
               <ul class="flex-col md:flex-row list-none items-center hidden md:flex">
                 <div class="items-center flex text-white text-sm font-semibold">
-                  <span class="mr-4">{{ userEmail }}</span>
+                  <!-- User info with role -->
+                  <div class="mr-4">
+                    <div>{{ userEmail }}</div>
+                  </div>
 
                   <button (click)="logout()" class="mr-4 bg-white text-red-600 px-3 py-1 rounded shadow hover:bg-gray-100 transition-colors">
                     <i class="fas fa-sign-out-alt"></i> Logout
@@ -143,11 +176,15 @@ import { CommonModule } from '@angular/common';
 })
 export class App implements OnInit {
   private router = inject(Router);
+  private authService = inject(AuthService); // Inject AuthService
+
   isAuthPage = false;
   userEmail = '';
+  userRole = '';
+  isAuthorOnly = false;
 
   ngOnInit() {
-    this.updateUserEmail();
+    this.updateUserInfo();
   }
 
   constructor() {
@@ -157,11 +194,13 @@ export class App implements OnInit {
       const url = event.urlAfterRedirects;
       const fullScreenRoutes = ['/login', '/register'];
       this.isAuthPage = fullScreenRoutes.some(p => url.includes(p));
-      this.updateUserEmail();
+      this.updateUserInfo();
     });
   }
 
-  updateUserEmail() {
+  // Update user information including role
+  updateUserInfo() {
+    // Get email
     const storedUser = localStorage.getItem('user');
     if (storedUser) {
       try {
@@ -173,14 +212,85 @@ export class App implements OnInit {
     } else {
       this.userEmail = localStorage.getItem('email') || 'Guest';
     }
+
+    // Get role info from AuthService
+    this.userRole = this.authService.getPrimaryRole();
+
+    // Check if user is ONLY Author (role_id 3)
+    const roleIds = this.authService.getUserRoleIds();
+    const hasAdmin = roleIds.includes(1);
+    const hasChair = roleIds.includes(2);
+    const hasReviewer = roleIds.includes(4); // Note: Reviewer is role_id 4
+    const hasAuthor = roleIds.includes(3); // Author is role_id 3
+
+    // User is ONLY Author (no other roles)
+    this.isAuthorOnly = hasAuthor && !hasAdmin && !hasChair && !hasReviewer;
   }
+
+  // Get appropriate sessions link based on role
+  getSessionsLink(): string {
+    if (this.isAuthorOnly) {
+      return '/sessions/view-only';
+    }
+    return '/sessions';
+  }
+
+  // Get appropriate scores link based on role
+  getScoresLink(): string {
+    if (this.isAuthorOnly) {
+      return '/scores/view-only';
+    }
+    return '/scores';
+  }
+
+  getRoomLink(): string {
+    if (this.isAuthorOnly) {
+      return '/rooms/view-only';
+    }
+    return '/rooms';
+  }
+
+  getScheduleLink(): string {
+    if (this.isAuthorOnly) {
+      return '/schedules/view-only';
+    }
+    return '/schedules';
+  }
+
+  getConferencesLink(): string {
+  if (this.isAuthorOnly) {
+    return '/conferences/view-only';
+  }
+  return '/conferences';
+  }
+
+  getEventsLink(): string {
+  if (this.isAuthorOnly) {
+    return '/events/view-only';
+  }
+  return '/events'; // Assuming your events route is /events
+  }
+
+  getTracksLink(): string {
+  if (this.isAuthorOnly) {
+    return '/tracks/view-only';
+  }
+  return '/tracks';
+ }
 
   // LOGOUT FUNCTION
   logout() {
     if (confirm('Are you sure you want to log out?')) {
-      localStorage.clear(); // Clears all user data (email, user object, etc.)
+      // Use AuthService logout which clears localStorage
+      this.authService.logout();
+
+      // Clear local variables
       this.userEmail = '';
-      this.router.navigate(['/login']); // Redirect to login page
+      this.userRole = '';
+      this.isAuthorOnly = false;
+
+      // Redirect to login page
+      this.router.navigate(['/login']);
     }
   }
 }

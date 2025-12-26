@@ -34,6 +34,10 @@ export class ScoreComponent implements OnInit {
   successMessage = '';
   isDeleting = false;
 
+  canEdit = false;
+  canDelete = false;
+  canView = false;
+
   // ================= Lifecycle =================
   ngOnInit(): void {
     this.loadData(); // ✅ auto-load on page open
@@ -209,4 +213,5 @@ export class ScoreComponent implements OnInit {
       }
     }, 5000);
   }
+  
 }

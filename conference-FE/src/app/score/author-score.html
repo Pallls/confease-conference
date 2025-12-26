@@ -1,0 +1,87 @@
+<div class="score-container">
+  <!-- User Info -->
+  <div class="user-info">
+    <span class="user-name">👤 {{ getUserDisplayName() }}</span>
+    <span class="user-role">(Author - View Only)</span>
+  </div>
+
+  <!-- Header -->
+  <div class="header">
+    <h2>📋 Review Scores (View Only)</h2>
+    <button (click)="manualRefresh()" [disabled]="isLoading" class="refresh-btn">
+      🔄 Refresh
+    </button>
+  </div>
+
+  <!-- Messages -->
+  <div *ngIf="successMessage" class="success-message">
+    ✅ {{ successMessage }}
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    ⚠️ {{ errorMessage }}
+  </div>
+
+  <!-- Loading -->
+  <div *ngIf="isLoading" class="loading">
+    <div class="spinner"></div>
+    Loading scores...
+  </div>
+
+  <!-- Statistics -->
+  <div *ngIf="scores.length > 0 && !isLoading" class="stats">
+    <div class="stat">
+      <span>Average Score:</span>
+      <strong>{{ getAverageScore() }}/10</strong>
+    </div>
+    <div class="stat">
+      <span>Highest Score:</span>
+      <strong>{{ getHighestScore() }}/10</strong>
+    </div>
+    <div class="stat">
+      <span>Total Scores:</span>
+      <strong>{{ scores.length }}</strong>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!isLoading && scores.length === 0" class="empty-state">
+    <p>📭 No scores found.</p>
+  </div>
+
+  <!-- Scores Table (View Only) -->
+  <table *ngIf="scores.length > 0 && !isLoading" class="scores-table">
+    <thead>
+      <tr>
+        <th>Review ID</th>
+        <th>Criterion</th>
+        <th>Score</th>
+        <th>Rating</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let score of scores">
+        <td>#{{ score.review_id }}</td>
+        <td>{{ getCriterionName(score.criterion_id) }}</td>
+        <td>
+          <div class="score-display">
+            <span class="score-value">{{ score.score }}</span>
+            <div class="score-bar">
+              <div class="score-fill" [style.width.%]="score.score * 10"></div>
+            </div>
+          </div>
+        </td>
+        <td>
+          <span class="rating">
+            {{ score.score >= 8 ? 'Excellent' : score.score >= 6 ? 'Good' : score.score >= 4 ? 'Average' : 'Poor' }}
+          </span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Access Note -->
+  <div class="access-note">
+    <p><strong>Note:</strong> You are viewing in read-only mode as an Author.</p>
+  </div>
+</div>

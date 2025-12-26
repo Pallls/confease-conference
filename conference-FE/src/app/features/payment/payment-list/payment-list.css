@@ -1,0 +1,460 @@
+/* Payment Page Container */
+.payment-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  background: #f9f9f9;
+  min-height: 100vh;
+}
+
+/* Form Container */
+.bg-white {
+  background-color: #ffffff !important;
+}
+
+.shadow-md {
+  box-shadow: 0 4px 12px rgba(244, 67, 54, 0.1) !important;
+}
+
+.rounded {
+  border-radius: 8px !important;
+}
+
+.px-8 {
+  padding-left: 2rem !important;
+  padding-right: 2rem !important;
+}
+
+.pt-6 {
+  padding-top: 1.5rem !important;
+}
+
+.pb-8 {
+  padding-bottom: 2rem !important;
+}
+
+.mb-6 {
+  margin-bottom: 1.5rem !important;
+}
+
+/* Headings */
+h3.text-xl {
+  font-size: 1.5rem !important;
+  line-height: 2rem !important;
+}
+
+.font-bold {
+  font-weight: 700 !important;
+}
+
+.mb-4 {
+  margin-bottom: 1rem !important;
+}
+
+.text-red-600 {
+  color: #dc2626 !important;
+}
+
+/* Form Elements */
+.grid {
+  display: grid !important;
+}
+
+.grid-cols-1 {
+  grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+}
+
+.md\:grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+
+.gap-4 {
+  gap: 1rem !important;
+}
+
+/* Labels */
+label {
+  display: block !important;
+  margin-bottom: 0.5rem !important;
+  font-weight: 600 !important;
+  color: #7f1d1d !important;
+  font-size: 0.875rem !important;
+}
+
+/* Form Inputs */
+.form-select {
+  appearance: none !important;
+  background-color: #fff !important;
+  border: 1px solid #fecaca !important;
+  border-radius: 6px !important;
+  padding: 0.5rem 0.75rem !important;
+  font-size: 0.875rem !important;
+  line-height: 1.25rem !important;
+  color: #111827 !important;
+  width: 100% !important;
+  transition: all 0.2s ease !important;
+}
+
+.form-select:focus {
+  outline: none !important;
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+.form-select:hover {
+  border-color: #fca5a5 !important;
+}
+
+/* Text Inputs */
+input[type="number"] {
+  background-color: #fff !important;
+  border: 1px solid #fecaca !important;
+  border-radius: 6px !important;
+  padding: 0.5rem 0.75rem !important;
+  font-size: 0.875rem !important;
+  line-height: 1.25rem !important;
+  color: #111827 !important;
+  width: 100% !important;
+  transition: all 0.2s ease !important;
+}
+
+input[type="number"]:focus {
+  outline: none !important;
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1) !important;
+}
+
+input[type="number"]:hover {
+  border-color: #fca5a5 !important;
+}
+
+.w-full {
+  width: 100% !important;
+}
+
+.border {
+  border-width: 1px !important;
+  border-style: solid !important;
+}
+
+.border-red-200 {
+  border-color: #fecaca !important;
+}
+
+/* Payment Status Display */
+.bg-gray-100 {
+  background-color: #fef2f2 !important;
+}
+
+.text-gray-700 {
+  color: #7f1d1d !important;
+}
+
+/* Buttons */
+button[type="submit"] {
+  background: linear-gradient(to right, #dc2626, #ef4444) !important;
+  color: white !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 6px !important;
+  border: none !important;
+  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+}
+
+button[type="submit"]:hover {
+  background: linear-gradient(to right, #b91c1c, #dc2626) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.2) !important;
+}
+
+button[type="submit"]:active {
+  transform: translateY(0) !important;
+}
+
+/* Table Styling */
+.min-w-full {
+  min-width: 100% !important;
+}
+
+.table-auto {
+  table-layout: auto !important;
+}
+
+.border-gray-300 {
+  border-color: #fecaca !important;
+}
+
+/* Table Header */
+thead.bg-gray-100 {
+  background: linear-gradient(to right, #dc2626, #ef4444) !important;
+}
+
+thead tr th {
+  color: white !important;
+  font-weight: 600 !important;
+  text-align: left !important;
+  padding: 0.5rem 1rem !important;
+  border: 1px solid #f87171 !important;
+}
+
+/* Table Body */
+tbody tr {
+  background-color: white !important;
+  transition: background-color 0.2s ease !important;
+}
+
+tbody tr:hover {
+  background-color: #fef2f2 !important;
+}
+
+tbody tr td {
+  padding: 0.5rem 1rem !important;
+  border: 1px solid #fecaca !important;
+  color: #374151 !important;
+}
+
+/* Action Buttons */
+.text-blue-600 {
+  color: #2563eb !important;
+}
+
+.text-red-600 {
+  color: #dc2626 !important;
+}
+
+.hover\:underline:hover {
+  text-decoration: underline !important;
+}
+
+.mr-2 {
+  margin-right: 0.5rem !important;
+}
+
+/* Action Buttons Styling */
+td button {
+  background: none !important;
+  border: none !important;
+  padding: 0.25rem 0.5rem !important;
+  font-size: 0.875rem !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  transition: all 0.2s ease !important;
+  border-radius: 4px !important;
+}
+
+td button.text-blue-600:hover {
+  background-color: #dbeafe !important;
+}
+
+td button.text-red-600:hover {
+  background-color: #fee2e2 !important;
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-block !important;
+  padding: 0.25rem 0.75rem !important;
+  border-radius: 9999px !important;
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.025em !important;
+}
+
+.status-pending {
+  background-color: #fef3c7 !important;
+  color: #92400e !important;
+  border: 1px solid #fbbf24 !important;
+}
+
+.status-completed {
+  background-color: #d1fae5 !important;
+  color: #065f46 !important;
+  border: 1px solid #10b981 !important;
+}
+
+.status-failed {
+  background-color: #fee2e2 !important;
+  color: #991b1b !important;
+  border: 1px solid #ef4444 !important;
+}
+
+.status-refunded {
+  background-color: #e0e7ff !important;
+  color: #3730a3 !important;
+  border: 1px solid #6366f1 !important;
+}
+
+/* Currency Styling */
+.currency-myr {
+  color: #dc2626 !important;
+  font-weight: 600 !important;
+}
+
+.currency-usd {
+  color: #059669 !important;
+  font-weight: 600 !important;
+}
+
+.currency-eur {
+  color: #1d4ed8 !important;
+  font-weight: 600 !important;
+}
+
+/* Amount Styling */
+.amount-positive {
+  color: #059669 !important;
+  font-weight: 600 !important;
+}
+
+.amount-negative {
+  color: #dc2626 !important;
+  font-weight: 600 !important;
+}
+
+/* Date Styling */
+.date-cell {
+  color: #6b7280 !important;
+  font-size: 0.875rem !important;
+  font-style: italic !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .px-8 {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+  
+  .md\:grid-cols-2 {
+    grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  }
+  
+  table {
+    display: block !important;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+  }
+  
+  thead, tbody, th, td, tr {
+    display: block !important;
+  }
+  
+  thead tr {
+    display: none !important;
+  }
+  
+  tbody tr {
+    margin-bottom: 1rem !important;
+    border: 1px solid #fecaca !important;
+    border-radius: 6px !important;
+  }
+  
+  tbody td {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    padding: 0.75rem !important;
+    border: none !important;
+    border-bottom: 1px solid #fecaca !important;
+  }
+  
+  tbody td:before {
+    content: attr(data-label) !important;
+    font-weight: 600 !important;
+    color: #7f1d1d !important;
+    margin-right: 1rem !important;
+  }
+  
+  tbody td:last-child {
+    border-bottom: none !important;
+    justify-content: center !important;
+    gap: 1rem !important;
+  }
+}
+
+/* Additional spacing utilities */
+.mt-6 {
+  margin-top: 1.5rem !important;
+}
+
+/* Focus states for accessibility */
+.form-select:focus-visible,
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid #dc2626 !important;
+  outline-offset: 2px !important;
+}
+
+/* Loading/Disabled states */
+button:disabled {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Zebra striping for table rows */
+tbody tr:nth-child(even) {
+  background-color: #fefaf9 !important;
+}
+
+tbody tr:nth-child(even):hover {
+  background-color: #fef2f2 !important;
+}
+
+/* Add these data-label attributes to your HTML for mobile view */
+@media (max-width: 768px) {
+  tbody td:nth-child(1):before { content: "ID" !important; }
+  tbody td:nth-child(2):before { content: "Registration" !important; }
+  tbody td:nth-child(3):before { content: "Amount" !important; }
+  tbody td:nth-child(4):before { content: "Currency" !important; }
+  tbody td:nth-child(5):before { content: "Status" !important; }
+  tbody td:nth-child(6):before { content: "Paid At" !important; }
+  tbody td:nth-child(7):before { content: "Actions" !important; }
+}
+
+/* Currency symbols */
+td.border:contains('MYR')::before {
+  content: "RM " !important;
+}
+
+td.border:contains('USD')::before {
+  content: "$ " !important;
+}
+
+td.border:contains('EUR')::before {
+  content: "€ " !important;
+}
+
+/* Status colors */
+td.border:contains('PENDING') {
+  color: #92400e !important;
+  background-color: #fef3c7 !important;
+  font-weight: 600 !important;
+  padding: 0.25rem 0.75rem !important;
+  border-radius: 9999px !important;
+  display: inline-block !important;
+}
+
+td.border:contains('COMPLETED'),
+td.border:contains('SUCCESS') {
+  color: #065f46 !important;
+  background-color: #d1fae5 !important;
+  font-weight: 600 !important;
+  padding: 0.25rem 0.75rem !important;
+  border-radius: 9999px !important;
+  display: inline-block !important;
+}
+
+td.border:contains('FAILED'),
+td.border:contains('CANCELLED') {
+  color: #991b1b !important;
+  background-color: #fee2e2 !important;
+  font-weight: 600 !important;
+  padding: 0.25rem 0.75rem !important;
+  border-radius: 9999px !important;
+  display: inline-block !important;
+}

@@ -53,9 +53,15 @@ export class LoginPage {
             const user = users.find(u => u.email.trim().toLowerCase() === credentials.email.toLowerCase());
             if (user) {
               this.recordActivity(user.user_id, 'LOGIN', `User logged into dashboard`);
-              this.handleRoleRedirection(user.user_id);
+
+              // Add this line - call the new role check method
+              this.getUserRolesAndRedirect(user.user_id);
             }
           });
+        },
+        error: (error) => {
+          this.errorMessage = 'Login failed. Please check your credentials.';
+          console.error('Login error:', error);
         }
       });
     }
@@ -91,6 +97,34 @@ export class LoginPage {
         } else {
           this.router.navigate(['/all-paper']);
         }
+      }
+    });
+  }
+
+  private getUserRolesAndRedirect(userId: number) {
+    this.http.get<any[]>('http://localhost:8081/api/user-roles').subscribe({
+      next: (roles) => {
+        // Get user's role IDs
+        const userRoleIds = roles.filter(r => r.user_id === userId).map(r => r.role_id);
+
+        // Store role IDs in localStorage
+        localStorage.setItem('user_role_ids', JSON.stringify(userRoleIds));
+
+        // Check if user has role_id 3 (Author)
+        const isAuthor = userRoleIds.includes(3);
+
+        if (isAuthor) {
+          // If user is Author, redirect to view-only scores page
+          this.router.navigate(['/all-paper']);
+        } else {
+          // Otherwise go to normal dashboard
+          this.router.navigate(['/all-paper']);
+        }
+      },
+      error: (error) => {
+        console.error('Error fetching roles:', error);
+        // Default to normal dashboard if can't fetch roles
+        this.router.navigate(['/all-paper']);
       }
     });
   }

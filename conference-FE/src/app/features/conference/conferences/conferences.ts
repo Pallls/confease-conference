@@ -140,48 +140,14 @@ import { ConferenceService, Conference, Event, Track } from '../../../services/c
         </table>
       </div>
 
-      <!-- Events & Tracks Section -->
+      <!-- Events & Tracks Section (View Only) -->
       <div *ngIf="selectedConferenceId" class="p-4 border-t">
         
-        <!-- Events Section -->
+        <!-- Events Section (View Only) -->
         <div class="mb-6">
           <div class="flex justify-between items-center mb-3">
-            <h4 class="font-semibold text-md text-blueGray-700">Events</h4>
-            <button (click)="showEventForm = !showEventForm" 
-              class="bg-blue-500 text-white text-xs font-bold uppercase px-3 py-1 rounded">
-              {{ showEventForm ? 'Cancel' : '+ Add Event' }}
-            </button>
-          </div>
-
-          <!-- Event Form -->
-          <div *ngIf="showEventForm" class="mb-4 p-3 bg-blue-50 rounded">
-            <form (ngSubmit)="createEvent()">
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold mb-1">Event Name *</label>
-                  <input type="text" [(ngModel)]="newEvent.name" name="eventName" 
-                    class="px-2 py-2 w-full bg-white rounded text-sm border shadow" required/>
-                </div>
-                <div>
-                  <label class="block text-xs font-bold mb-1">Location</label>
-                  <input type="text" [(ngModel)]="newEvent.location" name="eventLocation" 
-                    class="px-2 py-2 w-full bg-white rounded text-sm border shadow"/>
-                </div>
-                <div>
-                  <label class="block text-xs font-bold mb-1">Start Time</label>
-                  <input type="datetime-local" [(ngModel)]="newEvent.start_time" name="eventStartTime" 
-                    class="px-2 py-2 w-full bg-white rounded text-sm border shadow"/>
-                </div>
-                <div>
-                  <label class="block text-xs font-bold mb-1">End Time</label>
-                  <input type="datetime-local" [(ngModel)]="newEvent.end_time" name="eventEndTime" 
-                    class="px-2 py-2 w-full bg-white rounded text-sm border shadow"/>
-                </div>
-              </div>
-              <button type="submit" class="mt-2 bg-blue-600 text-white text-xs font-bold px-4 py-2 rounded">
-                Save Event
-              </button>
-            </form>
+            <h4 class="font-semibold text-md text-blueGray-700">Events (View Only)</h4>
+            <span class="text-xs text-gray-500 italic">Manage events in the Events page</span>
           </div>
 
           <!-- Events List -->
@@ -191,8 +157,8 @@ import { ConferenceService, Conference, Event, Track } from '../../../services/c
                 <tr class="bg-blueGray-100">
                   <th class="px-3 py-2 text-left">Name</th>
                   <th class="px-3 py-2 text-left">Location</th>
-                  <th class="px-3 py-2 text-left">Time</th>
-                  <th class="px-3 py-2 text-left">Action</th>
+                  <th class="px-3 py-2 text-left">Start Time</th>
+                  <th class="px-3 py-2 text-left">End Time</th>
                 </tr>
               </thead>
               <tbody>
@@ -200,49 +166,21 @@ import { ConferenceService, Conference, Event, Track } from '../../../services/c
                   <td class="px-3 py-2">{{ evt.name }}</td>
                   <td class="px-3 py-2">{{ evt.location }}</td>
                   <td class="px-3 py-2">{{ evt.start_time | date:'short' }}</td>
-                  <td class="px-3 py-2">
-                    <button (click)="deleteEvent(evt.event_id!)" class="text-red-500 font-bold">Delete</button>
-                  </td>
+                  <td class="px-3 py-2">{{ evt.end_time | date:'short' }}</td>
+                </tr>
+                <tr *ngIf="events.length === 0">
+                  <td colspan="4" class="px-3 py-4 text-center text-gray-500">No events found for this conference</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- Tracks Section -->
+        <!-- Tracks Section (View Only) -->
         <div>
           <div class="flex justify-between items-center mb-3">
-            <h4 class="font-semibold text-md text-blueGray-700">Tracks</h4>
-            <button (click)="showTrackForm = !showTrackForm" 
-              class="bg-green-500 text-white text-xs font-bold uppercase px-3 py-1 rounded">
-              {{ showTrackForm ? 'Cancel' : '+ Add Track' }}
-            </button>
-          </div>
-
-          <!-- Track Form -->
-          <div *ngIf="showTrackForm" class="mb-4 p-3 bg-green-50 rounded">
-            <form (ngSubmit)="createTrack()">
-              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs font-bold mb-1">Track Name *</label>
-                  <input type="text" [(ngModel)]="newTrack.name" name="trackName" 
-                    class="px-2 py-2 w-full bg-white rounded text-sm border shadow" required/>
-                </div>
-                <div>
-                  <label class="block text-xs font-bold mb-1">Chair ID</label>
-                  <input type="number" [(ngModel)]="newTrack.chair_id" name="chairId" 
-                    class="px-2 py-2 w-full bg-white rounded text-sm border shadow"/>
-                </div>
-                <div class="md:col-span-2">
-                  <label class="block text-xs font-bold mb-1">Description</label>
-                  <textarea [(ngModel)]="newTrack.description" name="trackDescription" rows="2"
-                    class="px-2 py-2 w-full bg-white rounded text-sm border shadow"></textarea>
-                </div>
-              </div>
-              <button type="submit" class="mt-2 bg-green-600 text-white text-xs font-bold px-4 py-2 rounded">
-                Save Track
-              </button>
-            </form>
+            <h4 class="font-semibold text-md text-blueGray-700">Tracks (View Only)</h4>
+            <span class="text-xs text-gray-500 italic">Manage tracks in the Tracks page</span>
           </div>
 
           <!-- Tracks List -->
@@ -253,7 +191,6 @@ import { ConferenceService, Conference, Event, Track } from '../../../services/c
                   <th class="px-3 py-2 text-left">Name</th>
                   <th class="px-3 py-2 text-left">Chair ID</th>
                   <th class="px-3 py-2 text-left">Description</th>
-                  <th class="px-3 py-2 text-left">Action</th>
                 </tr>
               </thead>
               <tbody>
@@ -261,9 +198,9 @@ import { ConferenceService, Conference, Event, Track } from '../../../services/c
                   <td class="px-3 py-2">{{ trk.name }}</td>
                   <td class="px-3 py-2">{{ trk.chair_id }}</td>
                   <td class="px-3 py-2">{{ trk.description }}</td>
-                  <td class="px-3 py-2">
-                    <button (click)="deleteTrack(trk.track_id!)" class="text-red-500 font-bold">Delete</button>
-                  </td>
+                </tr>
+                <tr *ngIf="tracks.length === 0">
+                  <td colspan="3" class="px-3 py-4 text-center text-gray-500">No tracks found for this conference</td>
                 </tr>
               </tbody>
             </table>
@@ -284,8 +221,6 @@ export class Conferences {
   tracks: Track[] = [];
   
   showConferenceForm = false;
-  showEventForm = false;
-  showTrackForm = false;
   
   selectedConferenceId: number | null = null;
   
@@ -305,21 +240,6 @@ export class Conferences {
     late_submission_deadline: '',
     status: 'active'
   };
-  
-  newEvent: Event = {
-    conference_id: 0,
-    name: '',
-    start_time: '',
-    end_time: '',
-    location: ''
-  };
-  
-  newTrack: Track = {
-    conference_id: 0,
-    name: '',
-    chair_id: 0,
-    description: ''
-  };
 
   constructor() {
     this.loadData();
@@ -331,22 +251,19 @@ export class Conferences {
     });
   }
 
-
-      loadConferenceDetails(conferenceId: number) {
-        this.selectedConferenceId = conferenceId;
-        
-        // Get all events and filter by conference_id
-        this.conferenceService.getAllEvents().subscribe(data => {
-          this.events = data.filter(e => e.conference_id === conferenceId);
-        });
-        
-        // Get all tracks and filter by conference_id
-        this.conferenceService.getAllTracks().subscribe(data => {
-          this.tracks = data.filter(t => t.conference_id === conferenceId);
-        });
-      }
-
-   
+  loadConferenceDetails(conferenceId: number) {
+    this.selectedConferenceId = conferenceId;
+    
+    // Get all events and filter by conference_id
+    this.conferenceService.getAllEvents().subscribe(data => {
+      this.events = data.filter(e => e.conference_id === conferenceId);
+    });
+    
+    // Get all tracks and filter by conference_id
+    this.conferenceService.getAllTracks().subscribe(data => {
+      this.tracks = data.filter(t => t.conference_id === conferenceId);
+    });
+  }
 
   createConference() {
     if(this.newConference.title && this.newConference.acronym) {
@@ -360,32 +277,6 @@ export class Conferences {
     }
   }
 
-  createEvent() {
-    if(this.selectedConferenceId && this.newEvent.name) {
-      this.newEvent.conference_id = this.selectedConferenceId;
-      this.conferenceService.createEvent(this.newEvent).subscribe(() => {
-        this.loadConferenceDetails(this.selectedConferenceId!);
-        this.showEventForm = false;
-        this.resetEventForm();
-      });
-    } else {
-      alert('Please select a conference and enter event name!');
-    }
-  }
-
-  createTrack() {
-    if(this.selectedConferenceId && this.newTrack.name) {
-      this.newTrack.conference_id = this.selectedConferenceId;
-      this.conferenceService.createTrack(this.newTrack).subscribe(() => {
-        this.loadConferenceDetails(this.selectedConferenceId!);
-        this.showTrackForm = false;
-        this.resetTrackForm();
-      });
-    } else {
-      alert('Please select a conference and enter track name!');
-    }
-  }
-
   deleteConference(id: number) {
     if(confirm('Are you sure you want to delete this conference?')) {
       this.conferenceService.deleteConference(id).subscribe(() => {
@@ -394,26 +285,6 @@ export class Conferences {
           this.selectedConferenceId = null;
           this.events = [];
           this.tracks = [];
-        }
-      });
-    }
-  }
-
-  deleteEvent(id: number) {
-    if(confirm('Are you sure you want to delete this event?')) {
-      this.conferenceService.deleteEvent(id).subscribe(() => {
-        if(this.selectedConferenceId) {
-          this.loadConferenceDetails(this.selectedConferenceId);
-        }
-      });
-    }
-  }
-
-  deleteTrack(id: number) {
-    if(confirm('Are you sure you want to delete this track?')) {
-      this.conferenceService.deleteTrack(id).subscribe(() => {
-        if(this.selectedConferenceId) {
-          this.loadConferenceDetails(this.selectedConferenceId);
         }
       });
     }
@@ -436,29 +307,5 @@ export class Conferences {
       late_submission_deadline: '',
       status: 'active'
     };
-  }
-
-  resetEventForm() {
-    this.newEvent = {
-      conference_id: 0,
-      name: '',
-      start_time: '',
-      end_time: '',
-      location: ''
-    };
-  }
-
-  resetTrackForm() {
-    this.newTrack = {
-      conference_id: 0,
-      name: '',
-      chair_id: 0,
-      description: ''
-    };
-  }
-
-  getConferenceName(id: number): string {
-    const conf = this.conferences.find(c => c.conference_id === id);
-    return conf ? conf.title : 'Unknown Conference';
   }
 }

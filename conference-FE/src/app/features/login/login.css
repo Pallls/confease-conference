@@ -6,7 +6,7 @@
 
   .visual-side {
     flex: 1.2;
-    background: #0f172a;
+    background: #800000;
     padding: 60px;
     display: flex;
     flex-direction: column;
@@ -23,7 +23,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      color: #38bdf8;
+      color: #ff6e6e;
       font-weight: 700;
     }
 
@@ -57,7 +57,7 @@
           height: 50px;
           margin-top: 10px;
           font-weight: 600;
-          background-color: #0f172a;
+          background-color: #800000;
           color: white;
         }
       }
@@ -68,7 +68,7 @@
         color: #64748b;
 
         a {
-          color: #2563eb;
+          color: #ff6e6e;
           font-weight: 700;
           text-decoration: none;
           cursor: pointer;
