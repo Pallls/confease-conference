@@ -140,13 +140,13 @@ import { ConferenceService, Conference, Event, Track } from '../../../services/c
         </table>
       </div>
 
-      <!-- Events & Tracks Section (View Only) -->
+      <!-- Events & Tracks Section -->
       <div *ngIf="selectedConferenceId" class="p-4 border-t">
         
-        <!-- Events Section (View Only) -->
+        <!-- Events Section -->
         <div class="mb-6">
           <div class="flex justify-between items-center mb-3">
-            <h4 class="font-semibold text-md text-blueGray-700">Events (View Only)</h4>
+            <h4 class="font-semibold text-md text-blueGray-700">Events </h4>
             <span class="text-xs text-gray-500 italic">Manage events in the Events page</span>
           </div>
 
