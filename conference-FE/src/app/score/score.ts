@@ -25,7 +25,9 @@ export class ScoreComponent implements OnInit {
 
   // ===== Form state =====
   isEditing = false;
+  isAdding = false;
   editingScore: ReviewScore | null = null;
+  newScore: ReviewScore = { review_id: 0, criterion_id: 0, score: 0 };
 
   // ===== UI state =====
   isLoading = false;
@@ -69,7 +71,13 @@ export class ScoreComponent implements OnInit {
         this.isLoading = false; // ✅ Stop loading when data arrives
         this.loadScores();
       },
-
+      error: (error) => {
+        clearTimeout(timeoutId);
+        this.isLoading = false;
+        this.errorMessage = 'Failed to load criteria.';
+        this.clearMessagesAfterDelay(this.errorMessage);
+        console.error('Error loading criteria:', error);
+      }
     });
   }
 
@@ -98,6 +106,50 @@ export class ScoreComponent implements OnInit {
       score.criterion_id > 0 &&
       score.score >= 0 &&
       score.score <= 10;
+  }
+
+  startAddScore(): void {
+    if (this.isAdding) {
+      this.cancelAdd();
+      return;
+    }
+    
+    this.isAdding = true;
+    this.newScore = { review_id: 0, criterion_id: 0, score: 0 };
+    // Clear any messages when starting to add
+    this.errorMessage = '';
+    this.successMessage = '';
+  }
+
+  addScore(score: ReviewScore): void {
+    if (!this.validateScore(score)) {
+      this.errorMessage = 'Please fill all required fields with valid values. Score must be between 0 and 10.';
+      this.clearMessagesAfterDelay(this.errorMessage);
+      return;
+    }
+
+    this.isSubmitting = true;
+    this.scoreService.addScore(score).subscribe({
+      next: (addedScore) => {
+        this.isSubmitting = false;
+        this.showSuccessMessage('Score added successfully!');
+        this.cancelAdd();
+        this.refreshDataSilently();
+      },
+      error: (error) => {
+        this.isSubmitting = false;
+        this.errorMessage = error.error?.message || 'Add failed. Please try again.';
+        this.clearMessagesAfterDelay(this.errorMessage);
+        console.error('Error adding score:', error);
+      }
+    });
+  }
+
+  cancelAdd(): void {
+    this.isAdding = false;
+    this.newScore = { review_id: 0, criterion_id: 0, score: 0 };
+    this.errorMessage = '';
+    this.successMessage = '';
   }
 
   editScore(score: ReviewScore): void {
@@ -153,6 +205,8 @@ export class ScoreComponent implements OnInit {
   cancelEdit(): void {
     this.editingScore = null;
     this.isEditing = false;
+    this.errorMessage = '';
+    this.successMessage = '';
   }
 
   getCriterionName(id: number): string {
@@ -213,5 +267,4 @@ export class ScoreComponent implements OnInit {
       }
     }, 5000);
   }
-  
 }
