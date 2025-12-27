@@ -17,7 +17,7 @@ import { ConferenceService, Conference, Event, Track } from '../../../services/c
             <h3 class="font-semibold text-lg text-blueGray-700">Conference Management</h3>
           </div>
           <div class="relative w-full px-4 max-w-full flex-grow flex-1 text-right">
-            <button (click)="showConferenceForm = !showConferenceForm" 
+            <button (click)="showConferenceForm = !showConferenceForm; isEditMode = false; resetConferenceForm()" 
               class="bg-purple-500 text-white active:bg-purple-600 text-xs font-bold uppercase px-3 py-1 rounded outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150" 
               type="button">
               {{ showConferenceForm ? 'Cancel' : '+ New Conference' }}
@@ -28,7 +28,10 @@ import { ConferenceService, Conference, Event, Track } from '../../../services/c
 
       <!-- Conference Form -->
       <div *ngIf="showConferenceForm" class="p-4 bg-blueGray-50">
-        <form (ngSubmit)="createConference()">
+        <h4 class="font-semibold text-md text-blueGray-700 mb-3">
+          {{ isEditMode ? 'Edit Conference' : 'Create New Conference' }}
+        </h4>
+        <form (ngSubmit)="isEditMode ? updateConference() : createConference()">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             
             <div>
@@ -95,10 +98,16 @@ import { ConferenceService, Conference, Event, Track } from '../../../services/c
             </div>
 
           </div>
-          <button type="submit" 
-            class="mt-4 bg-emerald-500 text-white font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1">
-            Save Conference
-          </button>
+          <div class="flex gap-2 mt-4">
+            <button type="submit" 
+              class="bg-emerald-500 text-white font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none">
+              {{ isEditMode ? 'Update Conference' : 'Save Conference' }}
+            </button>
+            <button type="button" (click)="showConferenceForm = false; isEditMode = false; resetConferenceForm()"
+              class="bg-gray-500 text-white font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none">
+              Cancel
+            </button>
+          </div>
         </form>
       </div>
 
@@ -112,7 +121,7 @@ import { ConferenceService, Conference, Event, Track } from '../../../services/c
               <th class="px-6 align-middle border border-solid py-3 text-xs uppercase border-l-0 border-r-0 whitespace-nowrap font-semibold text-left bg-blueGray-50 text-blueGray-500 border-blueGray-100">Location</th>
               <th class="px-6 align-middle border border-solid py-3 text-xs uppercase border-l-0 border-r-0 whitespace-nowrap font-semibold text-left bg-blueGray-50 text-blueGray-500 border-blueGray-100">Dates</th>
               <th class="px-6 align-middle border border-solid py-3 text-xs uppercase border-l-0 border-r-0 whitespace-nowrap font-semibold text-left bg-blueGray-50 text-blueGray-500 border-blueGray-100">Status</th>
-              <th class="px-6 align-middle border border-solid py-3 text-xs uppercase border-l-0 border-r-0 whitespace-nowrap font-semibold text-left bg-blueGray-50 text-blueGray-500 border-blueGray-100">Action</th>
+              <th class="px-6 align-middle border border-solid py-3 text-xs uppercase border-l-0 border-r-0 whitespace-nowrap font-semibold text-left bg-blueGray-50 text-blueGray-500 border-blueGray-100">Actions</th>
             </tr>
           </thead>
           <tbody>
@@ -130,8 +139,14 @@ import { ConferenceService, Conference, Event, Track } from '../../../services/c
                 </span>
               </td>
               <td class="border-t-0 px-6 align-middle border-l-0 border-r-0 text-xs whitespace-nowrap p-4">
+                <button (click)="editConference(conf); $event.stopPropagation()" 
+                  class="text-blue-500 font-bold uppercase text-xs px-2 py-1 mr-2 hover:text-blue-700">
+                  Edit
+                </button>
                 <button (click)="deleteConference(conf.conference_id!); $event.stopPropagation()" 
-                  class="text-red-500 font-bold uppercase text-xs px-2 py-1">Delete</button>
+                  class="text-red-500 font-bold uppercase text-xs px-2 py-1 hover:text-red-700">
+                  Delete
+                </button>
               </td>
             </tr>
           </tbody>
@@ -219,6 +234,8 @@ export class Conferences {
   tracks: Track[] = [];
   
   showConferenceForm = false;
+  isEditMode = false; // ✅ Track edit mode
+  editingConferenceId: number | null = null; // ✅ Track which conference is being edited
   
   selectedConferenceId: number | null = null;
   
@@ -275,6 +292,29 @@ export class Conferences {
     }
   }
 
+  // ✅ NEW: Edit conference function
+  editConference(conference: Conference) {
+    this.isEditMode = true;
+    this.showConferenceForm = true;
+    this.editingConferenceId = conference.conference_id!;
+    this.newConference = { ...conference }; // Copy conference data to form
+  }
+
+  // ✅ NEW: Update conference function
+  updateConference() {
+    if(this.newConference.title && this.newConference.acronym && this.editingConferenceId) {
+      this.conferenceService.updateConference(this.editingConferenceId, this.newConference).subscribe(() => {
+        this.loadData();
+        this.showConferenceForm = false;
+        this.isEditMode = false;
+        this.editingConferenceId = null;
+        this.resetConferenceForm();
+      });
+    } else {
+      alert('Please fill in required fields (Title and Acronym)!');
+    }
+  }
+
   deleteConference(id: number) {
     if(confirm('Are you sure you want to delete this conference?')) {
       this.conferenceService.deleteConference(id).subscribe(() => {
@@ -305,5 +345,6 @@ export class Conferences {
       late_submission_deadline: '',
       status: 'upcoming'
     };
+    this.editingConferenceId = null;
   }
 }
