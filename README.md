@@ -94,21 +94,22 @@ docker-compose up -d --build
 ## Admin Routes (`/admin`)
 | URL | Component/Page |
 |-----|----------------|
-| [All Papers](http://localhost:4200/admin/all-paper) | AllPapersPage |
-| [My Papers](http://localhost:4200/admin/my-paper) | MyPaperPage |
-| [Submit Paper](http://localhost:4200/admin/submit-paper) | SubmitPaperComponent |
-| [Review Dashboard](http://localhost:4200/admin/review-dashboard) | ReviewerDashboardComponent |
-| [My Reviews](http://localhost:4200/admin/my-reviews) | MyReviewsComponent |
-| [Review Form](http://localhost:4200/admin/review/:assignmentId) | ReviewFormComponent |
-| [Conferences](http://localhost:4200/admin/conferences) | Conferences |
-| [Events](http://localhost:4200/admin/events) | EventComponent |
-| [Tracks](http://localhost:4200/admin/tracks) | TrackComponent |
-| [Sessions](http://localhost:4200/admin/sessions) | SessionListComponent |
-| [Rooms](http://localhost:4200/admin/rooms) | RoomListComponent |
-| [Schedules](http://localhost:4200/admin/schedules) | ScheduleListComponent |
-| [Scores](http://localhost:4200/admin/scores) | ScoreComponent |
-| [Registration](http://localhost:4200/admin/registration) | RegistrationListComponent |
-| [Payment](http://localhost:4200/admin/payment) | PaymentListComponent |
+| [http://localhost:4200/admin/all-paper](http://localhost:4200/admin/all-paper) | AllPapersPage |
+| [http://localhost:4200/admin/my-paper](http://localhost:4200/admin/my-paper) | MyPaperPage |
+| [http://localhost:4200/admin/submit-paper](http://localhost:4200/admin/submit-paper) | SubmitPaperComponent |
+| [http://localhost:4200/admin/review-dashboard](http://localhost:4200/admin/review-dashboard) | ReviewerDashboardComponent |
+| [http://localhost:4200/admin/my-reviews](http://localhost:4200/admin/my-reviews) | MyReviewsComponent |
+| [http://localhost:4200/admin/review/:assignmentId](http://localhost:4200/admin/review/:assignmentId) | ReviewFormComponent |
+| [http://localhost:4200/admin/conferences](http://localhost:4200/admin/conferences) | Conferences |
+| [http://localhost:4200/admin/events](http://localhost:4200/admin/events) | EventComponent |
+| [http://localhost:4200/admin/tracks](http://localhost:4200/admin/tracks) | TrackComponent |
+| [http://localhost:4200/admin/sessions](http://localhost:4200/admin/sessions) | SessionListComponent |
+| [http://localhost:4200/admin/rooms](http://localhost:4200/admin/rooms) | RoomListComponent |
+| [http://localhost:4200/admin/schedules](http://localhost:4200/admin/schedules) | ScheduleListComponent |
+| [http://localhost:4200/admin/scores](http://localhost:4200/admin/scores) | ScoreComponent |
+| [http://localhost:4200/admin/registration](http://localhost:4200/admin/registration) | RegistrationListComponent |
+| [http://localhost:4200/admin/payment](http://localhost:4200/admin/payment) | PaymentListComponent |
+
 
 ## Chair Routes (`/chair`)
 - [http://localhost:4200/chair/all-paper](http://localhost:4200/chair/all-paper) — `AllPapersPage`
