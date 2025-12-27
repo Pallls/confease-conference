@@ -55,7 +55,7 @@ ConfEase
       followed an iterative approach, allowing the team to continuously improve the system
       based on feedback and testing results.
       
-   7. Result
+   6. Result
       The developed conference management system enables authors to submit papers online,
       reviewers to provide feedback through the platform, and organizers to manage schedules
       and participants efficiently. The integration of Angular, Spring Boot, and MySQL ensures
