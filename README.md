@@ -181,33 +181,45 @@ docker-compose up -d --build
 
 
 ## References (Not less than 20)
-    1.Tech With Tim. (2022, June 14). Build an event management system with Angular and Spring Boot [Video]. YouTube. https://www.youtube.com/watch?v=YKa056Bqk_w
+  1. Tech With Tim. (2022, June 14). *Build an event management system with Angular and Spring Boot* [Video]. YouTube. [Link](https://www.youtube.com/watch?v=YKa056Bqk_w)
 
-    2.Code With Mosh. (2021, May 5). Angular & Spring Boot full stack tutorial [Video]. YouTube. https://www.youtube.com/watch?v=115DTGRaH54
-    
-    3.Academind. (2019, August 15). Angular Tutorial for Beginners: Learn Angular & TypeScript [Video]. YouTube. https://www.youtube.com/watch?v=htPYk6QxacQ
-    
-    4.TechWorld Developer. (2023, March 2). Build Full Stack App: Angular 18 Material + Spring Boot 3 + MySQL [Video]. YouTube. https://www.youtube.com/watch?v=URhjOPOKvA8
-    
-    5.GetArrays. (2020, June 8). Full Stack Spring Boot RESTful API with MySQL and Angular [Video]. YouTube. https://www.youtube.com/watch?v=1zCvBCqmUuo
-    
-    6.Edureka! (2025, May 3). Jenkins Tutorial for Beginners – Full Guide to CI/CD [Video]. YouTube. https://www.youtube.com/watch?v=ecTqBWP4k88
+2. Code With Mosh. (2021, May 5). *Angular & Spring Boot full stack tutorial* [Video]. YouTube. [Link](https://www.youtube.com/watch?v=115DTGRaH54)
 
-    
-    7.
-    8.
-    9.
-    10.
-    11.
-    12.
-    13.
-    14.
-    15.
-    16.
-    17.
-    18.
-    19.
-    20.
-    
+3. Academind. (2019, August 15). *Angular Tutorial for Beginners: Learn Angular & TypeScript* [Video]. YouTube. [Link](https://www.youtube.com/watch?v=htPYk6QxacQ)
+
+4. TechWorld Developer. (2023, March 2). *Build Full Stack App: Angular 18 Material + Spring Boot 3 + MySQL* [Video]. YouTube. [Link](https://www.youtube.com/watch?v=URhjOPOKvA8)
+
+5. GetArrays. (2020, June 8). *Full Stack Spring Boot RESTful API with MySQL and Angular* [Video]. YouTube. [Link](https://www.youtube.com/watch?v=1zCvBCqmUuo)
+
+6. Edureka!. (2025, May 3). *Jenkins Tutorial for Beginners – Full Guide to CI/CD* [Video]. YouTube. [Link](https://www.youtube.com/watch?v=ecTqBWP4k88)
+
+7. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+
+8. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+
+9. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+
+10. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+
+11. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+
+12. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+
+13. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+
+14. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+
+15. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+
+16. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+
+17. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+
+18. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+
+19. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+
+20. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+
 ## Link for the YouTube Presentation
 
