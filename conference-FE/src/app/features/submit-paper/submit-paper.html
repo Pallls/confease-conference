@@ -32,20 +32,19 @@
         <section class="form-section">
           <div class="section-header">
             <mat-icon>label</mat-icon>
-            <h3>Keyword</h3>
+            <h3>Research Track</h3>
           </div>
           <div class="input-group">
-              <label>Primary Research Keyword</label>
-              <div class="select-wrapper">
-                <select [(ngModel)]="paper.track_id" name="track_id" required (change)="onTrackChange()">
-                  <option [value]="null" disabled>Select Track</option>
-                  <option *ngFor="let track of tracks" [value]="track.track_id">
-                    {{ track.name }}
-                  </option>
-                </select>
-                <mat-icon class="select-icon">expand_more</mat-icon>
-              </div>
+            <label>Primary Research Track</label>
+            <div class="select-wrapper">
+              <select [(ngModel)]="paper.track_id" name="track_id" required (change)="onTrackChange()">
+                <option [value]="null" disabled>Select Track</option>
+                <option *ngFor="let track of tracks" [value]="track.track_id">
+                  {{ track.name }}
+                </option>
+              </select>
             </div>
+          </div>
         </section>
 
         <section class="form-section">

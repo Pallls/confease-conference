@@ -15,17 +15,20 @@ import { Router, RouterModule } from '@angular/router';
 export class MyPaperPage implements OnInit {
   private http = inject(HttpClient);
   private router = inject(Router);
-  private cdr = inject(ChangeDetectorRef); // Essential for direct display
-
-// 1. ADD THIS VARIABLE
+  private cdr = inject(ChangeDetectorRef);
   private apiBase = 'http://localhost:8081/api';
 
-userName: string = 'User';
+  userName: string = 'User';
   currentUserId: number | null = null;
   myPapers: any[] = [];
-    selectedPaper: any = null;
-keywords: any[] = [];
+  selectedPaper: any = null;
+  keywords: any[] = [];
+  isAdminRoute = false; // ✅ Add this to detect admin context
+
   ngOnInit() {
+    // ✅ Detect if we're in admin route
+    this.isAdminRoute = this.router.url.startsWith('/admin');
+    
     this.loadKeywords();
     const email = localStorage.getItem('email');
     this.userName = email || 'User';
@@ -41,7 +44,6 @@ keywords: any[] = [];
         const user = users.find(u => u.email.trim().toLowerCase() === email);
         if (user) {
           this.currentUserId = user.user_id;
-          // Step: Fetch papers immediately once user is identified
           this.loadMyPapers();
         }
       },
@@ -49,7 +51,6 @@ keywords: any[] = [];
     });
   }
 
-// NEW: Fetch keywords from the backend
   loadKeywords() {
     this.http.get<any[]>(`${this.apiBase}/keywords`).subscribe({
       next: (data) => {
@@ -60,48 +61,39 @@ keywords: any[] = [];
     });
   }
 
-getKeywordName(trackId: number): string {
-  if (!this.keywords || this.keywords.length === 0) return `Track ${trackId}`;
-
-  const found = this.keywords.find((kw: any) => kw.keyword_id === trackId);
-
-  // Try both 'name' and 'keyword_name' to be safe
-  return found ? (found.name || found.keyword_name) : `Track ${trackId}`;
-}
+  getKeywordName(trackId: number): string {
+    if (!this.keywords || this.keywords.length === 0) return `Track ${trackId}`;
+    const found = this.keywords.find((kw: any) => kw.keyword_id === trackId);
+    return found ? (found.name || found.keyword_name) : `Track ${trackId}`;
+  }
 
   loadMyPapers() {
     this.http.get<any[]>('http://localhost:8081/api/papers').subscribe({
       next: (data) => {
-        // Step: Filter and assign
         this.myPapers = data.filter(p => Number(p.submitted_by) === Number(this.currentUserId));
-
-        // Step: Force Angular to update the UI immediately
         this.cdr.detectChanges();
       },
       error: (err) => console.error('Papers fetch failed', err)
     });
   }
 
- // VIEW FILE: Opens PDF in a new browser tab
- viewFile(paperId: number) {
-     // 2. Corrected the URL path to match your Backend
-     const url = `${this.apiBase}/papers/${paperId}/download`;
+  viewFile(paperId: number) {
+    const url = `${this.apiBase}/papers/${paperId}/download`;
 
-     this.http.get(url, { responseType: 'blob' }).subscribe({
-       next: (blob) => {
-         const file = new Blob([blob], { type: 'application/pdf' });
-         const fileURL = URL.createObjectURL(file);
-         window.open(fileURL, '_blank');
-         setTimeout(() => URL.revokeObjectURL(fileURL), 10000);
-       },
-       error: (err) => {
-         console.error('File View Error:', err);
-         alert('Could not open manuscript. Verify the file exists on the server.');
-       }
-     });
-   }
+    this.http.get(url, { responseType: 'blob' }).subscribe({
+      next: (blob) => {
+        const file = new Blob([blob], { type: 'application/pdf' });
+        const fileURL = URL.createObjectURL(file);
+        window.open(fileURL, '_blank');
+        setTimeout(() => URL.revokeObjectURL(fileURL), 10000);
+      },
+      error: (err) => {
+        console.error('File View Error:', err);
+        alert('Could not open manuscript. Verify the file exists on the server.');
+      }
+    });
+  }
 
-// DELETE: Remove paper from DB
   deletePaper(paperId: number) {
     if (confirm('Are you sure you want to permanently delete this submission?')) {
       this.http.delete(`http://localhost:8081/api/papers/${paperId}`).subscribe({
@@ -114,21 +106,20 @@ getKeywordName(trackId: number): string {
     }
   }
 
-  // EDIT: Navigate to the submission page with the paper ID
+  // ✅ EDIT: Navigate based on context
   editPaper(paperId: number) {
-    // Assuming your submit-paper component can handle an ID for editing
-    this.router.navigate(['/author/submit-paper'], { queryParams: { edit: paperId } });
+    if (this.isAdminRoute) {
+      this.router.navigate(['/admin/submit-paper'], { queryParams: { edit: paperId } });
+    } else {
+      this.router.navigate(['/author/submit-paper'], { queryParams: { edit: paperId } });
+    }
   }
 
-  // VIEW DETAIL: Open a modal or overlay
   viewDetail(paper: any) {
     this.selectedPaper = paper;
   }
 
   closeDetail() {
-      this.selectedPaper = null;
-    }
-
+    this.selectedPaper = null;
+  }
 }
-
-

@@ -22,6 +22,7 @@ export class SubmitPaperComponent implements OnInit {
   isEditMode = false;
   paperId: number | null = null;
   selectedFile: File | null = null;
+  isAdminRoute = false; // ✅ Add this to detect admin context
 
   paper: any = {
     title: '',
@@ -31,30 +32,32 @@ export class SubmitPaperComponent implements OnInit {
   };
 
   ngOnInit() {
-  this.userName = localStorage.getItem('email') || 'User';
-  const userId = localStorage.getItem('user_id');
-  
-  // ✅ Add validation
-  if (userId) {
-    this.paper.submitted_by = Number(userId);
-    console.log('User ID loaded from localStorage:', this.paper.submitted_by);
-  } else {
-    console.error('❌ No user_id found in localStorage!');
-    alert('Session expired. Please log in again.');
-    this.router.navigate(['/login']);
-    return;
-  }
-
-  this.loadTracks();
-
-  this.route.queryParams.subscribe(params => {
-    if (params['edit']) {
-      this.isEditMode = true;
-      this.paperId = Number(params['edit']);
-      this.loadPaperForEdit(this.paperId);
+    // ✅ Detect if we're in admin route
+    this.isAdminRoute = this.router.url.startsWith('/admin');
+    
+    this.userName = localStorage.getItem('email') || 'User';
+    const userId = localStorage.getItem('user_id');
+    
+    if (userId) {
+      this.paper.submitted_by = Number(userId);
+      console.log('User ID loaded from localStorage:', this.paper.submitted_by);
+    } else {
+      console.error('❌ No user_id found in localStorage!');
+      alert('Session expired. Please log in again.');
+      this.router.navigate(['/login']);
+      return;
     }
-  });
-}
+
+    this.loadTracks();
+
+    this.route.queryParams.subscribe(params => {
+      if (params['edit']) {
+        this.isEditMode = true;
+        this.paperId = Number(params['edit']);
+        this.loadPaperForEdit(this.paperId);
+      }
+    });
+  }
 
   loadTracks() {
     this.http.get<any[]>('http://localhost:8081/api/tracks').subscribe({
@@ -65,12 +68,10 @@ export class SubmitPaperComponent implements OnInit {
         
         this.tracks = data;
 
-        // Log each track
         this.tracks.forEach(track => {
           console.log(`Track ID: ${track.track_id}, Name: ${track.name}`);
         });
 
-        // Auto-select first track if not in edit mode
         if (this.tracks.length > 0 && !this.isEditMode) {
           this.paper.track_id = this.tracks[0].track_id;
           console.log('Auto-selected track_id:', this.paper.track_id);
@@ -109,97 +110,103 @@ export class SubmitPaperComponent implements OnInit {
     }
   }
 
-      onTrackChange() {
-        console.log('Track changed to:', this.paper.track_id, 'Type:', typeof this.paper.track_id);
-        
-        // Find the selected track
-        const selectedTrack = this.tracks.find(t => Number(t.track_id) === Number(this.paper.track_id));
-        if (selectedTrack) {
-          console.log('Selected track:', selectedTrack);
-        } else {
-          console.warn('Track not found!');
-        }
-      }
+  onTrackChange() {
+    console.log('Track changed to:', this.paper.track_id, 'Type:', typeof this.paper.track_id);
+    
+    const selectedTrack = this.tracks.find(t => Number(t.track_id) === Number(this.paper.track_id));
+    if (selectedTrack) {
+      console.log('Selected track:', selectedTrack);
+    } else {
+      console.warn('Track not found!');
+    }
+  }
 
-    onSubmit() {
-      console.log('=== SUBMISSION DEBUG ===');
-      console.log('paper.track_id TYPE:', typeof this.paper.track_id);
-      console.log('paper.track_id VALUE:', this.paper.track_id);
-      console.log('Paper title:', this.paper.title);
-      console.log('Submitted by:', this.paper.submitted_by);
-      console.log('Selected file:', this.selectedFile?.name);
+  onSubmit() {
+    console.log('=== SUBMISSION DEBUG ===');
+    console.log('paper.track_id TYPE:', typeof this.paper.track_id);
+    console.log('paper.track_id VALUE:', this.paper.track_id);
+    console.log('Paper title:', this.paper.title);
+    console.log('Submitted by:', this.paper.submitted_by);
+    console.log('Selected file:', this.selectedFile?.name);
 
-      if (!this.selectedFile && !this.isEditMode) {
-        alert('Please select a PDF file to upload.');
-        return;
-      }
-
-      if (!this.paper.track_id) {
-        alert('Please select a track.');
-        return;
-      }
-
-      // ✅ Convert to number explicitly
-      const trackId = Number(this.paper.track_id);
-      console.log('Converted track_id TYPE:', typeof trackId);
-      console.log('Converted track_id VALUE:', trackId);
-
-      // Validate track_id exists in loaded tracks
-      const trackExists = this.tracks.find(t => {
-        console.log(`Comparing: t.track_id=${t.track_id} (${typeof t.track_id}) with trackId=${trackId} (${typeof trackId})`);
-        return Number(t.track_id) === trackId;
-      });
-      
-      console.log('Track exists?', trackExists);
-      console.log('Available tracks:', this.tracks);
-
-      if (!trackExists) {
-        console.error('Selected track_id not found in tracks array!');
-        alert(`Invalid track selected. Track ID ${trackId} does not exist.`);
-        return;
-      }
-
-      const formData = new FormData();
-      formData.append('title', this.paper.title);
-      formData.append('abstractText', this.paper.abstractText);
-      formData.append('track_id', trackId.toString()); // ✅ Use converted value
-      formData.append('submitted_by', this.paper.submitted_by.toString());
-
-      if (this.selectedFile) {
-        formData.append('file', this.selectedFile);
-      }
-
-      // Log FormData contents
-      console.log('FormData contents:');
-      formData.forEach((value, key) => {
-        console.log(`${key}:`, value, `(${typeof value})`);
-      });
-
-      const url = this.isEditMode
-        ? `http://localhost:8081/api/papers/${this.paperId}`
-        : `http://localhost:8081/api/papers`;
-
-      const request = this.isEditMode
-        ? this.http.put(url, formData)
-        : this.http.post(url, formData);
-
-      request.subscribe({
-        next: () => {
-          console.log('✅ Paper submitted successfully!');
-          alert(this.isEditMode ? 'Paper updated successfully!' : 'Paper submitted successfully!');
-          this.router.navigate(['/my-paper']);
-        },
-        error: (err) => {
-          console.error('❌ Submission failed:', err);
-          console.error('Error details:', err.error);
-          
-          const errorMsg = err.error?.error || err.error?.message || err.message || 'Unknown error';
-          alert(`Submission failed: ${errorMsg}`);
-        }
-      });
+    if (!this.selectedFile && !this.isEditMode) {
+      alert('Please select a PDF file to upload.');
+      return;
     }
 
+    if (!this.paper.track_id) {
+      alert('Please select a track.');
+      return;
+    }
+
+    const trackId = Number(this.paper.track_id);
+    console.log('Converted track_id TYPE:', typeof trackId);
+    console.log('Converted track_id VALUE:', trackId);
+
+    const trackExists = this.tracks.find(t => {
+      console.log(`Comparing: t.track_id=${t.track_id} (${typeof t.track_id}) with trackId=${trackId} (${typeof trackId})`);
+      return Number(t.track_id) === trackId;
+    });
+    
+    console.log('Track exists?', trackExists);
+    console.log('Available tracks:', this.tracks);
+
+    if (!trackExists) {
+      console.error('Selected track_id not found in tracks array!');
+      alert(`Invalid track selected. Track ID ${trackId} does not exist.`);
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('title', this.paper.title);
+    formData.append('abstractText', this.paper.abstractText);
+    formData.append('track_id', trackId.toString());
+    formData.append('submitted_by', this.paper.submitted_by.toString());
+
+    if (this.selectedFile) {
+      formData.append('file', this.selectedFile);
+    }
+
+    console.log('FormData contents:');
+    formData.forEach((value, key) => {
+      console.log(`${key}:`, value, `(${typeof value})`);
+    });
+
+    const url = this.isEditMode
+      ? `http://localhost:8081/api/papers/${this.paperId}`
+      : `http://localhost:8081/api/papers`;
+
+    const request = this.isEditMode
+      ? this.http.put(url, formData)
+      : this.http.post(url, formData);
+
+    request.subscribe({
+      next: () => {
+        console.log('✅ Paper submitted successfully!');
+        alert(this.isEditMode ? 'Paper updated successfully!' : 'Paper submitted successfully!');
+        // ✅ Navigate based on context
+        if (this.isAdminRoute) {
+          this.router.navigate(['/admin/my-paper']);
+        } else {
+          this.router.navigate(['/author/my-paper']);
+        }
+      },
+      error: (err) => {
+        console.error('❌ Submission failed:', err);
+        console.error('Error details:', err.error);
+        
+        const errorMsg = err.error?.error || err.error?.message || err.message || 'Unknown error';
+        alert(`Submission failed: ${errorMsg}`);
+      }
+    });
+  }
+
+  // ✅ Navigate based on context
   navigateToDashboard() {
-    this.router.navigate(['/author/my-paper']);
+    if (this.isAdminRoute) {
+      this.router.navigate(['/admin/my-paper']);
+    } else {
+      this.router.navigate(['/author/my-paper']);
+    }
   }
 }
