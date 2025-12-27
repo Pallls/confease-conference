@@ -12,7 +12,7 @@
 |<img src="https://github.com/user-attachments/assets/d07aa1c9-d0a0-4689-b786-3d7a9f735a14" width="120" height="170"> | LEONG JING YUN | 298804 | 0102943918 | Member | 
 |  | NUR ATIRAH BINTI MOHD RIDZUAN  | 300697 | 01164489554 | Member |
 |<img src="https://github.com/user-attachments/assets/e5fde15a-82d2-4dc7-ba72-7976d41e4271" width="120" height="170"/>  |  NURUL AINA AFZA BINTI SOFIAN  | 298928  | 017-5044323 |  Member | 
-| <img src="https://github.com/user-attachments/assets/0aa0ed9f-fada-4cbd-a841-7d0ba2336342" width="120">| BEH KAH MENG | 299018 | 011-21483200 | Member |
+| <img src="https://github.com/user-attachments/assets/0aa0ed9f-fada-4cbd-a841-7d0ba2336342" width="120" height="170"/>| BEH KAH MENG | 299018 | 011-21483200 | Member |
 |<img src="https://github.com/user-attachments/assets/81ab62fe-949d-41db-9233-a2504ac4cd2f" width="120" height="170"/>  | TAN HUI MIN |299638  | 011-19794520 |Member|
 | <img src="https://github.com/user-attachments/assets/c9e1dd61-2872-4974-aa96-fae447c13062" width="120" height="170"/> | ALEX WONG YUNG FEI | 298258 | 018-3990717 | Member |
 
