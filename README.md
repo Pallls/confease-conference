@@ -8,7 +8,7 @@
 | Photo | Name | Matric Number | Phone Number | Role | 
 | --------------- | --------------- | --------------- | --------------- | --------------- | 
 |  |  |  |  |  |
-|  |  |  |  |  |
+|  <img src="https://i.imgur.com/pEFEvZW.jpeg" alt="Naufal" width="80"> | AQILAH NAUFAL IKHSAN | 291131 | 01120907450 | Leader |
 |  |WAN HAIKAL MUIZZUDIN BIN WAN MUHAMAD  | 299065 | 0197919086 | MEMBER |
 |<img src="https://github.com/user-attachments/assets/d07aa1c9-d0a0-4689-b786-3d7a9f735a14" width="120" height="170"> | LEONG JING YUN | 298804 | 0102943918 | Member | 
 |  | NUR ATIRAH BINTI MOHD RIDZUAN  | 300697 | 01164489554 | Member |
