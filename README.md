@@ -108,9 +108,6 @@ docker-compose up -d --build
 - [http://localhost:4200/admin/registration](http://localhost:4200/admin/registration) — `RegistrationListComponent`
 - [http://localhost:4200/admin/payment](http://localhost:4200/admin/payment) — `PaymentListComponent`
 
-|
-
-
 ## Chair Routes (`/chair`)
 - [http://localhost:4200/chair/all-paper](http://localhost:4200/chair/all-paper) — `AllPapersPage`
 - [http://localhost:4200/chair/my-paper](http://localhost:4200/chair/my-paper) — `MyPaperPage`
@@ -125,8 +122,6 @@ docker-compose up -d --build
 - [http://localhost:4200/chair/rooms](http://localhost:4200/chair/rooms) — `RoomListComponent`
 - [http://localhost:4200/chair/schedules](http://localhost:4200/chair/schedules) — `ScheduleListComponent`
 - [http://localhost:4200/chair/scores](http://localhost:4200/chair/scores) — `ScoreComponent`
-- [http://localhost:4200/chair/registration](http://localhost:4200/chair/registration) — `RegistrationListComponent`
-- [http://localhost:4200/chair/payment](http://localhost:4200/chair/payment) — `PaymentListComponent`
 
 ## Author Routes (`/author`)
 - [http://localhost:4200/author/my-paper](http://localhost:4200/author/my-paper) — `MyPaperPage`
@@ -138,8 +133,6 @@ docker-compose up -d --build
 - [http://localhost:4200/author/rooms](http://localhost:4200/author/rooms) — `RoomViewOnlyComponent`
 - [http://localhost:4200/author/schedules](http://localhost:4200/author/schedules) — `ScheduleViewOnlyComponent`
 - [http://localhost:4200/author/scores](http://localhost:4200/author/scores) — `ScoreViewOnlyComponent`
-- [http://localhost:4200/author/registration](http://localhost:4200/author/registration) — `RegistrationListComponent`
-- [http://localhost:4200/author/payment](http://localhost:4200/author/payment) — `PaymentListComponent`
 
 ## Reviewer Routes (`/reviewer`)
 - [http://localhost:4200/reviewer/dashboard](http://localhost:4200/reviewer/dashboard) — `ReviewerDashboardComponent`
@@ -148,8 +141,6 @@ docker-compose up -d --build
 - [http://localhost:4200/reviewer/all-paper](http://localhost:4200/reviewer/all-paper) — `AllPapersPage`
 - [http://localhost:4200/reviewer/scores](http://localhost:4200/reviewer/scores) — `ScoreComponent`
 - [http://localhost:4200/reviewer/sessions](http://localhost:4200/reviewer/sessions) — `SessionListComponent`
-- [http://localhost:4200/reviewer/registration](http://localhost:4200/reviewer/registration) — `RegistrationListComponent`
-- [http://localhost:4200/reviewer/payment](http://localhost:4200/reviewer/payment) — `PaymentListComponent`
 
 ## Public Routes
 - [http://localhost:4200/login](http://localhost:4200/login) — `LoginPage`
