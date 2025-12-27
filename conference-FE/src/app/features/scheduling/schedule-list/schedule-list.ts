@@ -26,7 +26,7 @@ import { SchedulingService, Schedule, Room, Session } from '../../../services/sc
           <div class="relative w-full px-4 max-w-full flex-grow flex-1 text-right">
 
             <button (click)="openNewSchedule()"
-              class="bg-purple-600 text-white active:bg-purple-700 active:scale-95 hover:shadow-md hover:bg-purple-500 font-bold uppercase text-xs px-4 py-2 rounded shadow transition-all duration-200 ease-in-out outline-none focus:outline-none"
+              class="bg-red-600 text-white active:bg-red-700 active:scale-95 hover:shadow-md hover:bg-red-500 font-bold uppercase text-xs px-4 py-2 rounded shadow transition-all duration-200 ease-in-out outline-none focus:outline-none"
               type="button">
               {{ showForm ? 'Cancel' : '+ Schedule Event' }}
             </button>
