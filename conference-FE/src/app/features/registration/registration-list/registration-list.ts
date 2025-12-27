@@ -28,7 +28,7 @@ export class RegistrationListComponent implements OnInit {
       conference_id: ['', Validators.required],
       registration_type: ['', Validators.required],
       early_bird: [false],
-      payment_status: ['UNPAID'] // output only
+      payment_status: ['UNPAID']
     });
   }
 
@@ -43,7 +43,14 @@ export class RegistrationListComponent implements OnInit {
   }
 
   loadUsers(): void {
-    this.http.get<any[]>('http://localhost:8081/api/users').subscribe(data => this.users = data);
+    // UPDATED URL HERE
+    this.http.get<any[]>('http://localhost:8081/users').subscribe({
+      next: (data) => {
+        console.log('Users received:', data);
+        this.users = data;
+      },
+      error: (err) => console.error('Error fetching users:', err)
+    });
   }
 
   loadConferences(): void {
@@ -53,16 +60,20 @@ export class RegistrationListComponent implements OnInit {
   submit(): void {
     if (this.editingId) {
       this.registrationService.update(this.editingId, this.form.value).subscribe(() => {
-        this.editingId = null;
-        this.form.reset({ payment_status: 'UNPAID' });
+        this.resetForm();
         this.loadRegistrations();
       });
     } else {
       this.registrationService.create(this.form.value).subscribe(() => {
-        this.form.reset({ payment_status: 'UNPAID' });
+        this.resetForm();
         this.loadRegistrations();
       });
     }
+  }
+
+  resetForm(): void {
+    this.editingId = null;
+    this.form.reset({ payment_status: 'UNPAID', early_bird: false });
   }
 
   edit(reg: Registration): void {
@@ -71,6 +82,8 @@ export class RegistrationListComponent implements OnInit {
   }
 
   delete(id: number): void {
-    this.registrationService.delete(id).subscribe(() => this.loadRegistrations());
+    if(confirm('Are you sure?')) {
+      this.registrationService.delete(id).subscribe(() => this.loadRegistrations());
+    }
   }
 }

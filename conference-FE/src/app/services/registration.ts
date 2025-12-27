@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../environments/environment';
 
 export interface Registration {
   id : number;
@@ -11,7 +10,6 @@ export interface Registration {
   early_bird : boolean;
   payment_status: string;
   registered_at : string;
-
   user : { name: string };
   conference : { title: string };
 }
@@ -20,12 +18,12 @@ export interface Registration {
   providedIn: 'root'
 })
 export class RegistrationService {
-  private apiUrl = `${environment.apiUrl}/registrations`;
+  private apiUrl = 'http://localhost:8081/api/registrations';
 
   constructor(private http: HttpClient) {}
 
   getAll(): Observable<Registration[]> {
-    return this.http.get<Registration[]>('${environment.apiUrl}/registrations');
+    return this.http.get<Registration[]>(this.apiUrl);
   }
 
   getById(id: number): Observable<Registration> {

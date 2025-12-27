@@ -14,8 +14,8 @@ import { PaymentService, Payment } from '../../../services/payment';
 export class PaymentListComponent implements OnInit {
   payments: Payment[] = [];
   registrations: any[] = [];
-  paymentForm: FormGroup;   // ✅ renamed to match template
-  editingPaymentId: number | null = null; // ✅ renamed to match template
+  paymentForm: FormGroup;
+  editingPaymentId: number | null = null;
 
   constructor(
     private paymentService: PaymentService,
@@ -25,7 +25,7 @@ export class PaymentListComponent implements OnInit {
     this.paymentForm = this.fb.group({
       registration_id: ['', Validators.required],
       amount: ['', [Validators.required, Validators.min(1)]],
-      currency: ['MYR', Validators.required],
+      currency: ['USD', Validators.required],
       status: ['PENDING']
     });
   }
@@ -40,31 +40,43 @@ export class PaymentListComponent implements OnInit {
   }
 
   loadRegistrations(): void {
-    this.http.get<any[]>('http://localhost:8081/api/registrations')
-      .subscribe(data => this.registrations = data);
+    // This fetches registrations which should include user and conference info
+    this.http.get<any[]>('http://localhost:8081/api/registrations').subscribe({
+      next: (data) => {
+        console.log('Registrations for dropdown:', data);
+        this.registrations = data;
+      },
+      error: (err) => console.error('Could not load registrations', err)
+    });
   }
 
-  submitPayment(): void {   // ✅ renamed to match template
+  submitPayment(): void {
     if (this.editingPaymentId) {
       this.paymentService.update(this.editingPaymentId, this.paymentForm.value).subscribe(() => {
-        this.editingPaymentId = null;
-        this.paymentForm.reset({ currency: 'MYR', status: 'PENDING' });
+        this.resetForm();
         this.loadPayments();
       });
     } else {
       this.paymentService.create(this.paymentForm.value).subscribe(() => {
-        this.paymentForm.reset({ currency: 'MYR', status: 'PENDING' });
+        this.resetForm();
         this.loadPayments();
       });
     }
   }
 
-  editPayment(pay: Payment): void {   // ✅ renamed to match template
-    this.editingPaymentId = pay.payment_id; // ✅ use payment_id to match template
+  editPayment(pay: Payment): void {
+    this.editingPaymentId = pay.payment_id;
     this.paymentForm.patchValue(pay);
   }
 
-  deletePayment(id: number): void {   // ✅ renamed to match template
-    this.paymentService.delete(id).subscribe(() => this.loadPayments());
+  deletePayment(id: number): void {
+    if(confirm('Delete this payment record?')) {
+      this.paymentService.delete(id).subscribe(() => this.loadPayments());
+    }
+  }
+
+  private resetForm(): void {
+    this.editingPaymentId = null;
+    this.paymentForm.reset({ currency: 'USD', status: 'PENDING' });
   }
 }

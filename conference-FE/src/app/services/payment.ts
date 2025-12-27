@@ -1,7 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { environment } from '../../environments/environment';
 
 export interface Payment {
   payment_id: number;
@@ -17,7 +16,7 @@ export interface Payment {
   providedIn: 'root'
 })
 export class PaymentService {
-  private apiUrl = `${environment.apiUrl}/payments`;
+  private apiUrl = 'http://localhost:8081/api/payments';
 
   constructor(private http: HttpClient) { }
 
@@ -29,11 +28,11 @@ export class PaymentService {
     return this.http.get<Payment>(`${this.apiUrl}/${id}`);
   }
 
-  create(payment: Payment): Observable<Payment> {
+  create(payment: any): Observable<Payment> {
     return this.http.post<Payment>(this.apiUrl, payment);
   }
 
-  update(id: number, payment: Payment): Observable<Payment> {
+  update(id: number, payment: any): Observable<Payment> {
     return this.http.put<Payment>(`${this.apiUrl}/${id}`, payment);
   }
 
