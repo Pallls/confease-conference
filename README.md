@@ -230,7 +230,9 @@ Article
 
 19. Yadav, Y., & DESAI, C. (2023). ConfSys - An Intelligent Conference Management System. 100, 127–130. https://doi.org/10.1145/3589462.3589463
 
-20.Zuccon, G. (2025). ReviewHQ: An API-Based System for Reviewer Assignment and Quality Control in Research Conferences. Proceedings of the 48th International ACM SIGIR Conference on Research and Development in Information Retrieval, 4071–4075. https://doi.org/10.1145/3726302.3730139
+20. Zuccon, G. (2025). ReviewHQ: An API-Based System for Reviewer Assignment and Quality Control in Research Conferences. Proceedings of the 48th International ACM SIGIR Conference on Research and Development in Information Retrieval, 4071–4075. https://doi.org/10.1145/3726302.3730139
+
+
 
 
 ## Link for the YouTube Presentation
