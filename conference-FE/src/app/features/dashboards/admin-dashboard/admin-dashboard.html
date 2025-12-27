@@ -9,6 +9,61 @@
       <hr class="my-4 md:min-w-full" />
 
       <ul class="md:flex-col md:min-w-full flex flex-col list-none">
+        
+        <!-- Paper Management Section -->
+        <li class="items-center">
+          <h6 class="md:min-w-full text-blueGray-500 text-xs uppercase font-bold block pt-1 pb-4 no-underline">
+            Paper Management
+          </h6>
+        </li>
+        <li class="items-center">
+          <a routerLink="/admin/all-paper" routerLinkActive="text-red-500 hover:text-red-600" class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+            <i class="fas fa-file-alt mr-2 text-sm opacity-75"></i> All Papers
+          </a>
+        </li>
+        <li class="items-center">
+          <a routerLink="/admin/my-paper" routerLinkActive="text-red-500 hover:text-red-600" class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+            <i class="fas fa-folder mr-2 text-sm opacity-75"></i> My Papers
+          </a>
+        </li>
+        <li class="items-center">
+          <a routerLink="/admin/submit-paper" routerLinkActive="text-red-500 hover:text-red-600" class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+            <i class="fas fa-upload mr-2 text-sm opacity-75"></i> Submit Paper
+          </a>
+        </li>
+
+        <hr class="my-4 md:min-w-full" />
+
+        <!-- Review Management Section -->
+        <li class="items-center">
+          <h6 class="md:min-w-full text-blueGray-500 text-xs uppercase font-bold block pt-1 pb-4 no-underline">
+            Review Management
+          </h6>
+        </li>
+        <li class="items-center">
+          <a routerLink="/admin/review-dashboard" routerLinkActive="text-red-500 hover:text-red-600" class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+            <i class="fas fa-clipboard-check mr-2 text-sm opacity-75"></i> Review Dashboard
+          </a>
+        </li>
+        <li class="items-center">
+          <a routerLink="/admin/my-reviews" routerLinkActive="text-red-500 hover:text-red-600" class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+            <i class="fas fa-clipboard-list mr-2 text-sm opacity-75"></i> My Reviews
+          </a>
+        </li>
+        <li class="items-center">
+          <a routerLink="/admin/scores" routerLinkActive="text-red-500 hover:text-red-600" class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+            <i class="fas fa-star mr-2 text-sm opacity-75"></i> Scores
+          </a>
+        </li>
+
+        <hr class="my-4 md:min-w-full" />
+
+        <!-- Conference Management Section -->
+        <li class="items-center">
+          <h6 class="md:min-w-full text-blueGray-500 text-xs uppercase font-bold block pt-1 pb-4 no-underline">
+            Conference Setup
+          </h6>
+        </li>
         <li class="items-center">
           <a routerLink="/admin/conferences" routerLinkActive="text-red-500 hover:text-red-600" class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
             <i class="fas fa-calendar mr-2 text-sm opacity-75"></i> Conferences
@@ -23,6 +78,15 @@
           <a routerLink="/admin/tracks" routerLinkActive="text-red-500 hover:text-red-600" class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
             <i class="fas fa-list mr-2 text-sm opacity-75"></i> Tracks
           </a>
+        </li>
+
+        <hr class="my-4 md:min-w-full" />
+
+        <!-- Scheduling Section -->
+        <li class="items-center">
+          <h6 class="md:min-w-full text-blueGray-500 text-xs uppercase font-bold block pt-1 pb-4 no-underline">
+            Scheduling
+          </h6>
         </li>
         <li class="items-center">
           <a routerLink="/admin/sessions" routerLinkActive="text-red-500 hover:text-red-600" class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
@@ -39,15 +103,14 @@
             <i class="fas fa-calendar-check mr-2 text-sm opacity-75"></i> Schedules
           </a>
         </li>
+
+        <hr class="my-4 md:min-w-full" />
+
+        <!-- Registration & Payment Section -->
         <li class="items-center">
-          <a routerLink="/admin/all-paper" routerLinkActive="text-red-500 hover:text-red-600" class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-            <i class="fas fa-file-alt mr-2 text-sm opacity-75"></i> All Papers
-          </a>
-        </li>
-        <li class="items-center">
-          <a routerLink="/admin/scores" routerLinkActive="text-red-500 hover:text-red-600" class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-            <i class="fas fa-star mr-2 text-sm opacity-75"></i> Scores
-          </a>
+          <h6 class="md:min-w-full text-blueGray-500 text-xs uppercase font-bold block pt-1 pb-4 no-underline">
+            Registration & Payment
+          </h6>
         </li>
         <li class="items-center">
           <a routerLink="/admin/registration" routerLinkActive="text-red-500 hover:text-red-600" class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
@@ -59,6 +122,9 @@
             <i class="fas fa-dollar-sign mr-2 text-sm opacity-75"></i> Payment
           </a>
         </li>
+
+        <hr class="my-4 md:min-w-full" />
+
         <li class="items-center mt-4">
           <button (click)="logout()" class="text-xs uppercase py-3 font-bold block text-red-700 hover:text-red-900 w-full text-left">
             <i class="fas fa-sign-out-alt mr-2 text-sm opacity-75"></i> Logout

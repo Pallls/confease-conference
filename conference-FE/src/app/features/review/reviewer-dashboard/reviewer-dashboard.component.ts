@@ -17,6 +17,7 @@ export class ReviewerDashboardComponent implements OnInit {
 
   reviewerId = 1; // demo
   assignments$!: Observable<ReviewAssignment[]>;
+  isAdminRoute = false; // ✅ Add this to detect if we're in admin context
 
   constructor(
     private service: ReviewAssignmentService,
@@ -24,11 +25,15 @@ export class ReviewerDashboardComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    // ✅ Detect if we're in admin route
+    this.isAdminRoute = this.router.url.startsWith('/admin');
+    
     this.loadAssignments();
 
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(() => {
+        this.isAdminRoute = this.router.url.startsWith('/admin');
         this.loadAssignments();
       });
   }
@@ -38,10 +43,11 @@ export class ReviewerDashboardComponent implements OnInit {
   }
 
   goReview(id: number) {
-    // ✅ Use relative navigation since we're already inside /reviewer
-    this.router.navigate(['/reviewer/review', id]);
-    
-    // OR use relative path:
-    // this.router.navigate(['review', id], { relativeTo: this.route });
+    // ✅ Navigate to correct route based on context
+    if (this.isAdminRoute) {
+      this.router.navigate(['/admin/review', id]);
+    } else {
+      this.router.navigate(['/reviewer/review', id]);
+    }
   }
 }

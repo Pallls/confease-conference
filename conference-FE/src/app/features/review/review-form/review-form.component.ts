@@ -20,6 +20,7 @@ export class ReviewFormComponent implements OnInit {
 
   submitting = false;
   error = '';
+  isAdminRoute = false; // ✅ Add this to detect if we're in admin context
 
   assignmentId!: number;
 
@@ -39,7 +40,9 @@ export class ReviewFormComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // ✅ 和路由统一：/review/:assignmentId
+    // ✅ Detect if we're in admin route
+    this.isAdminRoute = this.router.url.startsWith('/admin');
+    
     const id = this.route.snapshot.paramMap.get('assignmentId');
 
     if (!id) {
@@ -51,41 +54,49 @@ export class ReviewFormComponent implements OnInit {
     this.review.assignment_id = this.assignmentId;
   }
 
-            submit(): void {
-              if (this.submitting) return;
+  submit(): void {
+    if (this.submitting) return;
 
-              this.submitting = true;
-              this.error = '';
+    this.submitting = true;
+    this.error = '';
 
-              console.log('Submitting review:', this.review);
+    console.log('Submitting review:', this.review);
 
-              this.reviewService.create(this.review).subscribe({
-                next: () => {
-                  this.assignmentService
-                    .markAsSubmitted(this.assignmentId)
-                    .pipe(finalize(() => (this.submitting = false)))
-                    .subscribe({
-                      next: () => {
-                        alert('Review submitted successfully');
-                        // ✅ Navigate to reviewer dashboard
-                        this.router.navigate(['/reviewer/dashboard']);
-                      },
-                      error: (err) => {
-                        console.error(err);
-                        this.error = 'Review saved, but failed to update assignment status';
-                      }
-                    });
-                },
-                error: (err) => {
-                  console.error(err);
-                  this.error = 'Failed to submit review';
-                  this.submitting = false;
-                }
-              });
+    this.reviewService.create(this.review).subscribe({
+      next: () => {
+        this.assignmentService
+          .markAsSubmitted(this.assignmentId)
+          .pipe(finalize(() => (this.submitting = false)))
+          .subscribe({
+            next: () => {
+              alert('Review submitted successfully');
+              // ✅ Navigate based on context
+              if (this.isAdminRoute) {
+                this.router.navigate(['/admin/review-dashboard']);
+              } else {
+                this.router.navigate(['/reviewer/dashboard']);
+              }
+            },
+            error: (err) => {
+              console.error(err);
+              this.error = 'Review saved, but failed to update assignment status';
             }
+          });
+      },
+      error: (err) => {
+        console.error(err);
+        this.error = 'Failed to submit review';
+        this.submitting = false;
+      }
+    });
+  }
 
   cancel(): void {
-  // ✅ Navigate back to reviewer dashboard
-  this.router.navigate(['/reviewer/dashboard']);
-}
+    // ✅ Navigate based on context
+    if (this.isAdminRoute) {
+      this.router.navigate(['/admin/review-dashboard']);
+    } else {
+      this.router.navigate(['/reviewer/dashboard']);
+    }
+  }
 }

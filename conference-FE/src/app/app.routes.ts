@@ -24,24 +24,47 @@ import { TrackView } from './features/conference/track/track-view-only';
 
 
 export const routes: Routes = [
-  // Admin Routes
+  // Admin Routes - Full Access to All Features
   {
     path: 'admin',
     component: AdminDashboard,
     children: [
-      { path: 'conferences', component: Conferences },
-      { path: 'events', component: EventComponent },
-      { path: 'tracks', component: TrackComponent },
-      { path: 'sessions', component: SessionListComponent },
-      { path: 'rooms', component: RoomListComponent },
-      { path: 'schedules', component: ScheduleListComponent },
-      { path: 'scores', component: ScoreComponent },
-      { path: 'registration', component: RegistrationListComponent },
-      { path: 'payment', component: PaymentListComponent },
+      // Paper Management
       {
         path: 'all-paper',
         loadComponent: () => import('./features/all-papers/all-papers').then(m => m.AllPapersPage)
       },
+      {
+        path: 'my-paper',
+        loadComponent: () => import('./features/my-paper/my-paper').then(m => m.MyPaperPage)
+      },
+      {
+        path: 'submit-paper',
+        loadComponent: () => import('./features/submit-paper/submit-paper').then(m => m.SubmitPaperComponent)
+      },
+      
+      // Review Management
+      { path: 'review-dashboard', component: ReviewerDashboardComponent },
+      { path: 'my-reviews', component: MyReviewsComponent },
+      { path: 'review/:assignmentId', component: ReviewFormComponent },
+      
+      // Conference Management
+      { path: 'conferences', component: Conferences },
+      { path: 'events', component: EventComponent },
+      { path: 'tracks', component: TrackComponent },
+      
+      // Scheduling
+      { path: 'sessions', component: SessionListComponent },
+      { path: 'rooms', component: RoomListComponent },
+      { path: 'schedules', component: ScheduleListComponent },
+      
+      // Scores
+      { path: 'scores', component: ScoreComponent },
+      
+      // Registration & Payment
+      { path: 'registration', component: RegistrationListComponent },
+      { path: 'payment', component: PaymentListComponent },
+      
       { path: '', redirectTo: 'all-paper', pathMatch: 'full' }
     ]
   },
@@ -66,6 +89,8 @@ export const routes: Routes = [
       { path: 'rooms', component: RoomViewOnlyComponent },
       { path: 'schedules', component: ScheduleViewOnlyComponent },
       { path: 'scores', component: ScoreViewOnlyComponent },
+      { path: 'registration', component: RegistrationListComponent },
+      { path: 'payment', component: PaymentListComponent },
       { path: '', redirectTo: 'my-paper', pathMatch: 'full' }
     ]
   },
@@ -84,6 +109,8 @@ export const routes: Routes = [
       },
       { path: 'scores', component: ScoreComponent },
       { path: 'sessions', component: SessionListComponent },
+      { path: 'registration', component: RegistrationListComponent },
+      { path: 'payment', component: PaymentListComponent },
       { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },

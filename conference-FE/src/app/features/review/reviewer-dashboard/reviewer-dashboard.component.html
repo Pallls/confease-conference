@@ -6,11 +6,6 @@
         Assigned papers awaiting your review
       </p>
     </div>
-
-    <!-- ✅ My Reviews 保留 -->
-    <button class="btn-secondary" routerLink="/reviewer/my-reviews">
-      📄 My Reviews
-    </button>
   </div>
 
   <ng-container *ngIf="assignments$ | async as assignments; else loading">
