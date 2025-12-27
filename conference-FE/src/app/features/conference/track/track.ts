@@ -18,7 +18,7 @@ import { ConferenceService, Track } from '../../../services/conference';
           <div class="relative w-full px-4 max-w-full flex-grow flex-1 text-right">
             <button (click)="showForm = !showForm" 
               type="button"
-              class="bg-green-500 text-white active:bg-green-600 text-xs font-bold uppercase px-3 py-1 rounded outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
+              class="bg-purple-500 text-white active:bg-purple-600 text-xs font-bold uppercase px-3 py-1 rounded outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
               {{ showForm ? 'Cancel' : '+ New Track' }}
             </button>
           </div>
@@ -26,6 +26,9 @@ import { ConferenceService, Track } from '../../../services/conference';
       </div>
 
       <div *ngIf="showForm" class="p-4 bg-blueGray-50">
+        <h4 class="font-semibold text-md text-blueGray-700 mb-3">
+          {{ isEditing ? 'Edit Track' : 'Create New Track' }}
+        </h4>
         <form (ngSubmit)="saveTrack()">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             
@@ -54,11 +57,11 @@ import { ConferenceService, Track } from '../../../services/conference';
             </div>
 
           </div>
-          <div class="flex gap-2">
-            <button type="submit" class="mt-4 bg-emerald-500 text-white font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none">
+          <div class="flex gap-2 mt-4">
+            <button type="submit" class="bg-emerald-500 text-white font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none">
               {{ isEditing ? 'Update Track' : 'Save Track' }}
             </button>
-            <button *ngIf="isEditing" type="button" (click)="cancelEdit()" class="mt-4 bg-gray-500 text-white font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none">
+            <button type="button" (click)="cancelEdit()" class="bg-gray-500 text-white font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none">
               Cancel
             </button>
           </div>
