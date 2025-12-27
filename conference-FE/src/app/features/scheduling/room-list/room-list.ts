@@ -26,7 +26,7 @@ import { SchedulingService, Room } from '../../../services/scheduling';
           <div class="relative w-full px-4 max-w-full flex-grow flex-1 text-right">
 
             <button (click)="openNewRoom()"
-              class="bg-indigo-600 text-white active:bg-indigo-700 active:scale-95 hover:shadow-md hover:bg-indigo-500 font-bold uppercase text-xs px-4 py-2 rounded shadow transition-all duration-200 ease-in-out outline-none focus:outline-none"
+              class="bg-red-600 text-white active:bg-red-700 active:scale-95 hover:shadow-md hover:bg-red-500 font-bold uppercase text-xs px-4 py-2 rounded shadow transition-all duration-200 ease-in-out outline-none focus:outline-none"
               type="button">
               {{ showForm ? 'Cancel' : '+ New Room' }}
             </button>
