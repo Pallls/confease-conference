@@ -87,7 +87,7 @@ export class LoginPage {
     this.http.get<any[]>('http://localhost:8081/api/user-roles').subscribe({
       next: (roles) => {
         // Admin is defined as role_id 3 in the database
-        const isAdmin = roles.some(r => r.user_id === userId && r.role_id === 3);
+        const isAdmin = roles.some(r => r.user_id === userId && r.role_id === 1);
 
         if (isAdmin) {
           console.log('Admin user detected. Redirecting to Admin View.');
@@ -112,11 +112,11 @@ export class LoginPage {
             localStorage.setItem('user_role_ids', JSON.stringify(userRoleIds));
 
             // Role IDs: 1=Author, 2=Reviewer, 3=Admin
-            if (userRoleIds.includes(3)) {
+            if (userRoleIds.includes(1)) {
               this.router.navigate(['/admin']);
             } else if (userRoleIds.includes(2)) {
               this.router.navigate(['/reviewer']);
-            } else if (userRoleIds.includes(1)) {
+            } else if (userRoleIds.includes(3)) {
               this.router.navigate(['/author']);
             } else {
               this.router.navigate(['/author']); // Default
