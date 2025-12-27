@@ -48,6 +48,21 @@
 ## Link for Docker Image
 
 ## Instructions on how to run Docker.
+```bash
+git clone -b main --single-branch https://github.com/STIWK2124-A251/assignment-3-biscuit3.git
+```
+```bash
+cd assignment-3-biscuit3/assignment-3-biscuit3
+```
+```bash
+mvn clean package -DskipTests
+```
+```bash
+cd C:\Users\Asus\assignment-3-biscuit3
+```
+```bash
+docker-compose up -d --build
+```
 
 ## List of all the endpoints
 
