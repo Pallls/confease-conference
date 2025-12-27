@@ -1,45 +1,69 @@
-
-
-import { Component, inject, ChangeDetectorRef, OnInit } from '@angular/core';
-import { CommonModule, DatePipe } from '@angular/common'; // Added DatePipe for formatting
+import { Component, inject } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { SchedulingService, Session } from '../../../services/scheduling';
 
 @Component({
   selector: 'app-session-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, DatePipe], 
+  imports: [CommonModule, FormsModule],
+
+  styles: [`
+    .form-enter { animation: slideDown 0.3s ease-out forwards; }
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  `],
   template: `
-    <div class="relative flex flex-col min-w-0 break-words w-full mb-6 shadow-lg rounded bg-white">
-    
-      <div class="rounded-t mb-0 px-4 py-3 border-0">
+    <div class="relative flex flex-col min-w-0 break-words w-full mb-6 shadow-xl rounded-lg bg-white border-0">
+
+      <div class="rounded-t mb-0 px-6 py-6 border-b border-blueGray-200">
         <div class="flex flex-wrap items-center">
           <div class="relative w-full px-4 max-w-full flex-grow flex-1">
-            <h3 class="font-semibold text-lg text-blueGray-700">
+            <h3 class="font-bold text-xl text-blueGray-700">
               Session Management
             </h3>
           </div>
           <div class="relative w-full px-4 max-w-full flex-grow flex-1 text-right">
-            <button (click)="showForm = !showForm" 
-              class="bg-red-500 text-white active:bg-red-600 text-xs font-bold uppercase px-3 py-1 rounded outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150" type="button">
+
+            <button (click)="openNewSession()"
+              class="bg-red-500 text-white active:bg-red-600 active:scale-95 hover:shadow-md hover:bg-red-600 font-bold uppercase text-xs px-4 py-2 rounded shadow transition-all duration-200 ease-in-out outline-none focus:outline-none"
+              type="button">
               {{ showForm ? 'Cancel' : '+ New Session' }}
             </button>
+
           </div>
         </div>
       </div>
 
-      <div *ngIf="showForm" class="p-4 bg-blueGray-50 border-t border-solid border-blueGray-100">
-        <form (ngSubmit)="createSession()">
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <input type="text" [(ngModel)]="newSession.title" name="title" placeholder="Session Title" 
-              class="px-3 py-3 placeholder-blueGray-300 text-blueGray-600 relative bg-white rounded text-sm border-0 shadow outline-none focus:outline-none focus:ring w-full"/>
-            
-            <input type="number" [(ngModel)]="newSession.chair_id" name="chairId" placeholder="Chair ID" 
-              class="px-3 py-3 placeholder-blueGray-300 text-blueGray-600 relative bg-white rounded text-sm border-0 shadow outline-none focus:outline-none focus:ring w-full"/>
+      <div *ngIf="showForm" class="form-enter p-6 bg-blueGray-50 border-b border-blueGray-100">
+        <form (ngSubmit)="saveSession()">
+
+          <h6 class="text-blueGray-500 text-sm mt-1 mb-4 font-bold uppercase tracking-wide">
+            {{ newSession.session_id ? 'Edit Session' : 'New Session Details' }}
+          </h6>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="relative w-full mb-3">
+              <label class="block uppercase text-blueGray-600 text-xs font-bold mb-2">Title</label>
+              <input type="text" [(ngModel)]="newSession.title" name="title" placeholder="Session Title"
+                class="border-0 px-3 py-3 placeholder-blueGray-300 text-blueGray-600 bg-white rounded text-sm shadow focus:outline-none focus:ring-2 focus:ring-red-500 w-full transition-all duration-200"/>
+            </div>
+
+            <div class="relative w-full mb-3">
+              <label class="block uppercase text-blueGray-600 text-xs font-bold mb-2">Chair ID</label>
+              <input type="number" [(ngModel)]="newSession.chair_id" name="chairId" placeholder="Chair ID"
+                class="border-0 px-3 py-3 placeholder-blueGray-300 text-blueGray-600 bg-white rounded text-sm shadow focus:outline-none focus:ring-2 focus:ring-red-500 w-full transition-all duration-200"/>
+            </div>
           </div>
-          <button type="submit" class="mt-4 bg-emerald-500 text-white font-bold uppercase text-sm px-6 py-3 rounded shadow hover:shadow-lg outline-none focus:outline-none mr-1 mb-1">
-            Save Session
-          </button>
+
+          <div class="mt-4">
+             <button type="submit"
+              class="bg-emerald-500 text-white active:bg-emerald-600 active:scale-95 hover:shadow-lg font-bold uppercase text-sm px-6 py-3 rounded shadow transition-all duration-200 ease-in-out mr-4">
+              {{ newSession.session_id ? 'Update Session' : 'Save Session' }}
+            </button>
+          </div>
         </form>
       </div>
 
@@ -54,12 +78,21 @@ import { SchedulingService, Session } from '../../../services/scheduling';
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let session of sessions">
+            <tr *ngFor="let session of sessions" class="transition-colors duration-200 hover:bg-red-50">
               <td class="border-t-0 px-6 align-middle border-l-0 border-r-0 text-xs whitespace-nowrap p-4">{{ session.session_id }}</td>
               <td class="border-t-0 px-6 align-middle border-l-0 border-r-0 text-xs whitespace-nowrap p-4 font-bold text-blueGray-700">{{ session.title }}</td>
-              <td class="border-t-0 px-6 align-middle border-l-0 border-r-0 text-xs whitespace-nowrap p-4">{{ session.chair_id }}</td>
               <td class="border-t-0 px-6 align-middle border-l-0 border-r-0 text-xs whitespace-nowrap p-4">
-                <button (click)="deleteSession(session.session_id!)" class="text-red-500 font-bold uppercase text-xs px-2 py-1 outline-none focus:outline-none mr-1 mb-1 ease-linear transition-all duration-150">
+                 <span class="px-2 py-1 rounded bg-blueGray-100 text-blueGray-700 font-bold text-xs">{{ session.chair_id }}</span>
+              </td>
+              <td class="border-t-0 px-6 align-middle border-l-0 border-r-0 text-xs whitespace-nowrap p-4">
+
+                <button (click)="editSession(session)"
+                  class="bg-lightBlue-500 text-white active:bg-lightBlue-600 active:scale-95 font-bold uppercase text-xs px-3 py-1 rounded outline-none focus:outline-none mr-2 mb-1 shadow hover:shadow-md transition-all duration-150">
+                  Edit
+                </button>
+
+                <button (click)="deleteSession(session.session_id!)"
+                  class="bg-red-500 text-white active:bg-red-600 active:scale-95 font-bold uppercase text-xs px-3 py-1 rounded outline-none focus:outline-none mr-1 mb-1 shadow hover:shadow-md transition-all duration-150">
                   Delete
                 </button>
               </td>
@@ -70,19 +103,14 @@ import { SchedulingService, Session } from '../../../services/scheduling';
     </div>
   `
 })
-export class SessionListComponent implements OnInit {
+export class SessionListComponent {
   private schedulingService = inject(SchedulingService);
-  private cdr = inject(ChangeDetectorRef);
-  
+
   sessions: Session[] = [];
   showForm = false;
-  newSession: Session = { title: '', chair_id: 0 };
+  newSession: Session = { title: '', chair_id: undefined };
 
   constructor() {
-   
-  }
-
-  ngOnInit() {
     this.loadSessions();
   }
 
@@ -92,14 +120,60 @@ export class SessionListComponent implements OnInit {
     });
   }
 
-  createSession() {
-    if(this.newSession.title) {
+  openNewSession() {
+    if (this.showForm) {
+      this.showForm = false;
+      this.resetForm();
+    } else {
+      this.resetForm();
+      this.showForm = true;
+    }
+  }
+
+  editSession(session: Session) {
+    this.newSession = { ...session }; 
+    this.showForm = true;
+  }
+
+  resetForm() {
+    this.newSession = { title: '', chair_id: undefined };
+  }
+
+  saveSession() {
+   
+    if (!this.newSession.title) {
+      alert("Session Title is required!");
+      return;
+    }
+
+    
+    if (this.newSession.chair_id === undefined || this.newSession.chair_id === null) {
+      alert("Chair ID is required!");
+      return;
+    }
+    if (this.newSession.chair_id < 0) {
+      alert("Chair ID cannot be negative!");
+      return;
+    }
+
+
+    if (this.newSession.session_id) {
+     
+      this.schedulingService.updateSession(this.newSession.session_id, this.newSession).subscribe(() => {
+        this.finishSave();
+      });
+    } else {
+
       this.schedulingService.createSession(this.newSession).subscribe(() => {
-        this.loadSessions();
-        this.showForm = false;
-        this.newSession = { title: '', chair_id: 0 };
+        this.finishSave();
       });
     }
+  }
+
+  finishSave() {
+    this.loadSessions();
+    this.showForm = false;
+    this.resetForm();
   }
 
   deleteSession(id: number) {

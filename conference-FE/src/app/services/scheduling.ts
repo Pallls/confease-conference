@@ -33,16 +33,15 @@ export interface Schedule {
 export class SchedulingService {
   private http = inject(HttpClient);
 
-  // ✅ STEP 1: Define the Base URL here (Inside the class)
-  // Since we aren't using a proxy, we must list the FULL Docker address.
-  private baseUrl = 'http://localhost:8081/api'; 
 
-  // ==========================================
+  private baseUrl = 'http://localhost:8081/api';
+
+
   // 1. ROOMS API
-  // ==========================================
-  
+
+
   getRooms(): Observable<Room[]> {
-    
+
     return this.http.get<Room[]>(`${this.baseUrl}/rooms`);
   }
 
@@ -63,9 +62,9 @@ export class SchedulingService {
   }
 
 
-  // ==========================================
+
   // 2. SESSIONS API
-  // ==========================================
+
 
   getSessions(): Observable<Session[]> {
     return this.http.get<Session[]>(`${this.baseUrl}/sessions`);
@@ -88,9 +87,9 @@ export class SchedulingService {
   }
 
 
-  // ==========================================
+
   // 3. SCHEDULES API
-  // ==========================================
+
 
   getSchedules(): Observable<Schedule[]> {
     return this.http.get<Schedule[]>(`${this.baseUrl}/schedules`);
