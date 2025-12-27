@@ -54,8 +54,18 @@ ConfEase
       discuss progress, address issues, and integrate individual contributions.The development
       followed an iterative approach, allowing the team to continuously improve the system
       based on feedback and testing results.
+      
    7. Result
-   8. Conclusion
+      The developed conference management system enables authors to submit papers online,
+      reviewers to provide feedback through the platform, and organizers to manage schedules
+      and participants efficiently. The integration of Angular, Spring Boot, and MySQL ensures
+      smooth data flow, secure storage, and responsive user interactions.The system was tested
+      using Jenkins for automated testing, allowing continuous integration and early detection
+      of issues. User testing within the group and with sample users indicated faster
+      processing times, improved coordination among team members, and enhanced overall system
+      usability.
+      
+   9. Conclusion
 
 ## Link for Docker Image
 
