@@ -65,7 +65,7 @@ docker-compose up -d --build
 ```
 
 ## List of all the endpoints
-
+#/admin/all-paper
 ## Result/Output (Screenshot of the output)
 
 ## References (Not less than 20)
