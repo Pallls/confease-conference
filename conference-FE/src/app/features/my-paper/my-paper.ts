@@ -117,7 +117,7 @@ getKeywordName(trackId: number): string {
   // EDIT: Navigate to the submission page with the paper ID
   editPaper(paperId: number) {
     // Assuming your submit-paper component can handle an ID for editing
-    this.router.navigate(['/submit-paper'], { queryParams: { edit: paperId } });
+    this.router.navigate(['/author/submit-paper'], { queryParams: { edit: paperId } });
   }
 
   // VIEW DETAIL: Open a modal or overlay

@@ -89,10 +89,8 @@ import { ConferenceService, Conference, Event, Track } from '../../../services/c
               <label class="block uppercase text-blueGray-600 text-xs font-bold mb-2">Status</label>
               <select [(ngModel)]="newConference.status" name="status" 
                 class="px-3 py-3 w-full bg-white rounded text-sm border-0 shadow focus:ring">
-                <option value="active">Active</option>
                 <option value="upcoming">Upcoming</option>
                 <option value="completed">Completed</option>
-                <option value="cancelled">Cancelled</option>
               </select>
             </div>
 
@@ -238,7 +236,7 @@ export class Conferences {
     camera_ready_deadline: '',
     registration_deadline: '',
     late_submission_deadline: '',
-    status: 'active'
+    status: 'upcoming'
   };
 
   constructor() {
@@ -305,7 +303,7 @@ export class Conferences {
       camera_ready_deadline: '',
       registration_deadline: '',
       late_submission_deadline: '',
-      status: 'active'
+      status: 'upcoming'
     };
   }
 }

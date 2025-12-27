@@ -8,7 +8,7 @@ import { Observable, filter } from 'rxjs';
 @Component({
   selector: 'app-reviewer-dashboard',
   standalone: true,
-  imports: [CommonModule, RouterModule,],
+  imports: [CommonModule, RouterModule],
   templateUrl: './reviewer-dashboard.component.html',
   styleUrls: ['./reviewer-dashboard.component.scss']
 })
@@ -38,6 +38,10 @@ export class ReviewerDashboardComponent implements OnInit {
   }
 
   goReview(id: number) {
-    this.router.navigate(['/review', id]);
+    // ✅ Use relative navigation since we're already inside /reviewer
+    this.router.navigate(['/reviewer/review', id]);
+    
+    // OR use relative path:
+    // this.router.navigate(['review', id], { relativeTo: this.route });
   }
 }

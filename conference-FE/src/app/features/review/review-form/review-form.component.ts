@@ -51,41 +51,41 @@ export class ReviewFormComponent implements OnInit {
     this.review.assignment_id = this.assignmentId;
   }
 
-  submit(): void {
-    if (this.submitting) return;
+            submit(): void {
+              if (this.submitting) return;
 
-    this.submitting = true;
-    this.error = '';
+              this.submitting = true;
+              this.error = '';
 
-    console.log('Submitting review:', this.review);
+              console.log('Submitting review:', this.review);
 
-    this.reviewService.create(this.review).subscribe({
-      next: () => {
-        // ✅ Review 成功后 → 更新 assignment 状态
-        this.assignmentService
-          .markAsSubmitted(this.assignmentId)
-          .pipe(finalize(() => (this.submitting = false)))
-          .subscribe({
-            next: () => {
-              alert('Review submitted successfully');
-              this.router.navigate(['/dashboard']);
-            },
-            error: (err) => {
-              console.error(err);
-              this.error =
-                'Review saved, but failed to update assignment status';
+              this.reviewService.create(this.review).subscribe({
+                next: () => {
+                  this.assignmentService
+                    .markAsSubmitted(this.assignmentId)
+                    .pipe(finalize(() => (this.submitting = false)))
+                    .subscribe({
+                      next: () => {
+                        alert('Review submitted successfully');
+                        // ✅ Navigate to reviewer dashboard
+                        this.router.navigate(['/reviewer/dashboard']);
+                      },
+                      error: (err) => {
+                        console.error(err);
+                        this.error = 'Review saved, but failed to update assignment status';
+                      }
+                    });
+                },
+                error: (err) => {
+                  console.error(err);
+                  this.error = 'Failed to submit review';
+                  this.submitting = false;
+                }
+              });
             }
-          });
-      },
-      error: (err) => {
-        console.error(err);
-        this.error = 'Failed to submit review';
-        this.submitting = false;
-      }
-    });
-  }
 
   cancel(): void {
-    this.router.navigate(['/dashboard']);
-  }
+  // ✅ Navigate back to reviewer dashboard
+  this.router.navigate(['/reviewer/dashboard']);
+}
 }

@@ -200,6 +200,6 @@ export class SubmitPaperComponent implements OnInit {
     }
 
   navigateToDashboard() {
-    this.router.navigate(['/my-paper']);
+    this.router.navigate(['/author/my-paper']);
   }
 }
