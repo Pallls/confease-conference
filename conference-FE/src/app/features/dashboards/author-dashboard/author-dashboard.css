@@ -1,0 +1,67 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+/* Ensure the red header background shows */
+.relative.bg-blue-600 {
+  background: linear-gradient(87deg, #2563eb 0, #1e40af 100%) !important;
+}
+
+/* Top navigation styling */
+nav.absolute {
+  background: transparent;
+}
+
+nav.absolute .text-white {
+  color: white !important;
+}
+
+/* Sidebar active link color */
+.text-blue-500 {
+  color: #3b82f6 !important;
+}
+
+.hover\:text-blue-600:hover {
+  color: #2563eb !important;
+}
+
+/* User profile circle */
+.bg-blueGray-200 {
+  background-color: #e5e7eb;
+}
+
+/* Logout button hover */
+.hover\:text-blue-200:hover {
+  color: #bfdbfe !important;
+}
+
+/* Sidebar */
+nav.md\:fixed {
+  box-shadow: 0 0 2rem 0 rgba(136, 152, 170, 0.15);
+}
+
+/* Footer */
+footer {
+  margin-top: 2rem;
+}
+
+.border-blueGray-200 {
+  border-color: #e5e7eb;
+}
+
+.text-blueGray-500 {
+  color: #64748b;
+}
+
+/* Main content area */
+.bg-blueGray-100 {
+  background-color: #f8fafc;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .md\:ml-64 {
+    margin-left: 0 !important;
+  }
+}
