@@ -37,7 +37,12 @@ ConfEase
 
 ## Abstract (in 300 words)
    1. Background
-   2. Problem Statement (from article)
+      Conferences in academic are a crucial function where researchers, academicians, and professionals exchange knowledge disseminate research findings and expand networks. With an expected rise in the count of       conferences as well as research papers being submitted conference management is increasing in complexity. The increasing count includes conference paper submission,handling conference participants, and     payments.
+ 
+      Today, many conferences involve manual, semi-electronic approaches like emails and spreadsheets in order to organize these tasks. These ways can help to inefficiencies errors and the lack of ease in   scaling, particularly when many papers and attendees are being dealt with. There may also be unconnectedness in communications, loss of messages, and un-coordination among the authors and reviewers. 
+
+   For dealing with these issues, an Integrated Conference Management System needs to be implemented at a centralized level. Web-based solutions will be able to provide features like increased transparency in the conference management process and better collaboration between various stakeholders in organizing the conference through the use of web technologies.
+   3. Problem Statement (from article)
    
       Many conference organizers face challenges in handling large volumes of submissions,
       coordinating review processes, and managing event logistics effectively. Manual tracking
@@ -47,7 +52,17 @@ ConfEase
       these issues.
       
    4. Main objective
-   5. Methodology
+      The main objective of this project is to develop a comprehensive web-based Conference Management System that streamlines and automates the entire conference management process. The system aims to provide a single platform that connects authors, reviewers, and administrators to manage conference-related activities efficiently.
+
+Specifically, the objectives of the system are:
+
+To allow authors to submit and manage their research papers online.
+
+To improve communication and coordination among all users involved in the conference process.
+
+To reduce manual work, minimize errors, and improve overall efficiency and transparency.
+
+   6. Methodology
    
       The conference management system was developed collaboratively by the group using a full-
       stack approach with Angular for the frontend, Spring Boot for the backend, and MySQL for
@@ -57,7 +72,7 @@ ConfEase
       followed an iterative approach, allowing the team to continuously improve the system
       based on feedback and testing results.
       
-   6. Result
+   7. Result
    
       The developed conference management system enables authors to submit papers online,
       reviewers to provide feedback through the platform, and organizers to manage schedules
@@ -69,6 +84,8 @@ ConfEase
       usability.
       
    9. Conclusion
+
+       In conclusion, the developed Conference Management System successfully fulfills its objectives by providing an integrated platform for managing paper submissions, reviews and participant administration. The system addresses the limitations of traditional manual methods by automating workflows and centralizing data management.
 
 ## Link for Docker Image
 
