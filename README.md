@@ -9,7 +9,7 @@
 | --------------- | --------------- | --------------- | --------------- | --------------- | 
 |  |  |  |  |  |
 |  |  |  |  |  |
-|  |  |  |  |  |
+|  |WAN HAIKAL MUIZZUDIN BIN WAN MUHAMAD  | 299065 | 0197919086 | MEMBER |
 | <img src="https://github.com/user-attachments/assets/d07aa1c9-d0a0-4689-b786-3d7a9f735a14" width="120" height="170"> | LEONG JING YUN | 298804 | 0102943918 | Member | 
 |  | NUR ATIRAH BINTI MOHD RIDZUAN  | 300697 | 01164489554 | Member |
 |<img src="https://github.com/user-attachments/assets/e5fde15a-82d2-4dc7-ba72-7976d41e4271" width="120" height="170"/>  |  NURUL AINA AFZA BINTI SOFIAN  | 298928  | 017-5044323 |  Member | 
@@ -26,7 +26,7 @@
 |  |  |  |  
 |  |  |  |  
 | LEONG JING YUN | Webboys | Webboys2 |
-|  |  |  |  
+| WAN HAIKAL MUIZZUDIN BIN WAN MUHAMAD | BUDAKSURAU | BUDAKSURAUU |  
 |TAN HUI MIN  | G1 | G2 |  
 | BEH KAH MENG | Hi5  | itsHi5 |
 |NURUL AINA AFZA BITI SOFIAN | SyntaxErrror | SyntaxError2 | 
