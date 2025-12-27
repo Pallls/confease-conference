@@ -38,6 +38,7 @@ ConfEase
 ## Abstract (in 300 words)
    1. Background
    2. Problem Statement (from article)
+   
       Many conference organizers face challenges in handling large volumes of submissions,
       coordinating review processes, and managing event logistics effectively. Manual tracking
       and communication methods often result in lost documents, delayed feedback, and poor
@@ -47,6 +48,7 @@ ConfEase
       
    4. Main objective
    5. Methodology
+   
       The conference management system was developed collaboratively by the group using a full-
       stack approach with Angular for the frontend, Spring Boot for the backend, and MySQL for
       data storage. Team members were assigned specific roles, including frontend development,
@@ -56,6 +58,7 @@ ConfEase
       based on feedback and testing results.
       
    6. Result
+   
       The developed conference management system enables authors to submit papers online,
       reviewers to provide feedback through the platform, and organizers to manage schedules
       and participants efficiently. The integration of Angular, Spring Boot, and MySQL ensures
