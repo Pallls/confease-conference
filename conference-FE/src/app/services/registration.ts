@@ -10,8 +10,12 @@ export interface Registration {
   early_bird: boolean;
   payment_status: string;
   registered_at: string;
-  // Nested objects for table display
-  user?: { first_name: string; last_name: string };
+  // Update this section to include email
+  user?: {
+    first_name: string;
+    last_name: string;
+    email: string; // Add this line
+  };
   conference?: { title: string };
 }
 
