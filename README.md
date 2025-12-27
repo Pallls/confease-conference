@@ -185,17 +185,23 @@ docker-compose up -d --build
 
 ## References (Not less than 20)
 YouTube
-  1. Tech With Tim. (2022, June 14). *Build an event management system with Angular and Spring Boot* [Video]. YouTube. [Link](https://www.youtube.com/watch?v=YKa056Bqk_w)
+1. Tech With Tim. (2022, June 14). Build an event management system with Angular and Spring Boot [Video]. YouTube.
+   https://www.youtube.com/watch?v=YKa056Bqk_w
 
-2. Code With Mosh. (2021, May 5). *Angular & Spring Boot full stack tutorial* [Video]. YouTube. [Link](https://www.youtube.com/watch?v=115DTGRaH54)
+2. Code With Mosh. (2021, May 5). Angular & Spring Boot full stack tutorial [Video]. YouTube.
+   https://www.youtube.com/watch?v=115DTGRaH54
 
-3. Academind. (2019, August 15). *Angular Tutorial for Beginners: Learn Angular & TypeScript* [Video]. YouTube. [Link](https://www.youtube.com/watch?v=htPYk6QxacQ)
+3. Academind. (2019, August 15). Angular tutorial for beginners: Learn Angular & TypeScript [Video]. YouTube.
+   https://www.youtube.com/watch?v=htPYk6QxacQ
 
-4. TechWorld Developer. (2023, March 2). *Build Full Stack App: Angular 18 Material + Spring Boot 3 + MySQL* [Video]. YouTube. [Link](https://www.youtube.com/watch?v=URhjOPOKvA8)
+4. TechWorld Developer. (2023, March 2). Build full stack app: Angular 18 Material + Spring Boot 3 + MySQL [Video]. YouTube.
+   https://www.youtube.com/watch?v=URhjOPOKvA8
 
-5. GetArrays. (2020, June 8). *Full Stack Spring Boot RESTful API with MySQL and Angular* [Video]. YouTube. [Link](https://www.youtube.com/watch?v=1zCvBCqmUuo)
+5. GetArrays. (2020, June 8). Full stack Spring Boot RESTful API with MySQL and Angular [Video]. YouTube.
+   https://www.youtube.com/watch?v=1zCvBCqmUuo
 
-6. Edureka!. (2025, May 3). *Jenkins Tutorial for Beginners – Full Guide to CI/CD* [Video]. YouTube. [Link](https://www.youtube.com/watch?v=ecTqBWP4k88)
+6. Edureka!. (2025, May 3). Jenkins tutorial for beginners – Full guide to CI/CD [Video]. YouTube.
+   https://www.youtube.com/watch?v=ecTqBWP4k88
 
 Article
 
