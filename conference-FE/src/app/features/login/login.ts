@@ -118,7 +118,10 @@ export class LoginPage {
               this.router.navigate(['/reviewer']);
             } else if (userRoleIds.includes(3)) {
               this.router.navigate(['/author']);
-            } else {
+            } else if (userRoleIds.includes(4)) {
+              this.router.navigate(['/chair']);
+            }
+            else {
               this.router.navigate(['/author']); // Default
             }
           },

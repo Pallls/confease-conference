@@ -42,7 +42,7 @@ export class RegisterPage {
     country: new FormControl('', [Validators.required]),
     category: new FormControl('student', [Validators.required]),
     orcid: new FormControl(''),
-    role_id: new FormControl(1, [Validators.required])
+    role_id: new FormControl(3, [Validators.required]) // ✅ Changed default to 3 (Author)
   });
 
   constructor(
@@ -55,9 +55,14 @@ export class RegisterPage {
     if (this.registerForm.valid) {
       const formData = this.registerForm.getRawValue();
 
+      console.log('=== REGISTRATION DEBUG ===');
+      console.log('Form Data:', formData);
+      console.log('Selected role_id:', formData.role_id);
+
       this.http.post('http://localhost:8081/users', formData).subscribe({
         next: (newUser: any) => {
           const assignedId = newUser.user_id || newUser.id;
+          console.log('User created with ID:', assignedId);
 
           if (assignedId) {
             const rolePayload = {
@@ -66,23 +71,29 @@ export class RegisterPage {
               assigned_at: new Date().toISOString()
             };
 
+            console.log('Assigning role:', rolePayload);
+
             this.http.post('http://localhost:8081/api/user-roles', rolePayload).subscribe({
               next: () => {
+                console.log('✅ Role assigned successfully');
                 this.snackBar.open('Registration Successful!', 'Close', { duration: 3000 });
                 this.router.navigate(['/login']);
               },
               error: (err) => {
-                console.error('Role assignment failed', err);
+                console.error('❌ Role assignment failed:', err);
                 this.snackBar.open('User created, but role assignment failed.', 'Close', { duration: 3000 });
               }
             });
           }
         },
         error: (err) => {
-          console.error('Registration error:', err);
+          console.error('❌ Registration error:', err);
           this.snackBar.open('Registration failed. Email may already be taken.', 'Close', { duration: 3000 });
         }
       });
+    } else {
+      console.log('Form is invalid');
+      this.snackBar.open('Please fill all required fields correctly.', 'Close', { duration: 3000 });
     }
   }
 }

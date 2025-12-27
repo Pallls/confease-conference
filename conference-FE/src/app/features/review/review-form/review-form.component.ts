@@ -20,7 +20,8 @@ export class ReviewFormComponent implements OnInit {
 
   submitting = false;
   error = '';
-  isAdminRoute = false; // ✅ Add this to detect if we're in admin context
+  isAdminRoute = false;
+  isChairRoute = false; // ✅ Add Chair detection
 
   assignmentId!: number;
 
@@ -40,8 +41,9 @@ export class ReviewFormComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // ✅ Detect if we're in admin route
+    // ✅ Detect current route context
     this.isAdminRoute = this.router.url.startsWith('/admin');
+    this.isChairRoute = this.router.url.startsWith('/chair');
     
     const id = this.route.snapshot.paramMap.get('assignmentId');
 
@@ -70,9 +72,11 @@ export class ReviewFormComponent implements OnInit {
           .subscribe({
             next: () => {
               alert('Review submitted successfully');
-              // ✅ Navigate based on context
+              // ✅ Navigate based on context (Admin, Chair, or Reviewer)
               if (this.isAdminRoute) {
                 this.router.navigate(['/admin/review-dashboard']);
+              } else if (this.isChairRoute) {
+                this.router.navigate(['/chair/review-dashboard']);
               } else {
                 this.router.navigate(['/reviewer/dashboard']);
               }
@@ -92,9 +96,11 @@ export class ReviewFormComponent implements OnInit {
   }
 
   cancel(): void {
-    // ✅ Navigate based on context
+    // ✅ Navigate based on context (Admin, Chair, or Reviewer)
     if (this.isAdminRoute) {
       this.router.navigate(['/admin/review-dashboard']);
+    } else if (this.isChairRoute) {
+      this.router.navigate(['/chair/review-dashboard']);
     } else {
       this.router.navigate(['/reviewer/dashboard']);
     }

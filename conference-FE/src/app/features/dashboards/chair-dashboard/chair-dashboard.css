@@ -1,0 +1,68 @@
+/* filepath: d:\College stuff\Sem 6\Web Engineering\final_conference\assignment-3-biscuit3\conference-FE\src\app\features\dashboards\chair-dashboard\chair-dashboard.css */
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+/* Ensure the purple header background shows */
+.relative.bg-purple-600 {
+  background: linear-gradient(87deg, #9333ea 0, #7e22ce 100%) !important;
+}
+
+/* Top navigation styling */
+nav.absolute {
+  background: transparent;
+}
+
+nav.absolute .text-white {
+  color: white !important;
+}
+
+/* Sidebar active link color */
+.text-purple-500 {
+  color: #a855f7 !important;
+}
+
+.hover\:text-purple-600:hover {
+  color: #9333ea !important;
+}
+
+/* User profile circle */
+.bg-blueGray-200 {
+  background-color: #e5e7eb;
+}
+
+/* Logout button hover */
+.hover\:text-purple-200:hover {
+  color: #e9d5ff !important;
+}
+
+/* Sidebar */
+nav.md\:fixed {
+  box-shadow: 0 0 2rem 0 rgba(136, 152, 170, 0.15);
+}
+
+/* Footer */
+footer {
+  margin-top: 2rem;
+}
+
+.border-blueGray-200 {
+  border-color: #e5e7eb;
+}
+
+.text-blueGray-500 {
+  color: #64748b;
+}
+
+/* Main content area */
+.bg-blueGray-100 {
+  background-color: #f8fafc;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .md\:ml-64 {
+    margin-left: 0 !important;
+  }
+}

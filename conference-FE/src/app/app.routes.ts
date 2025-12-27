@@ -2,6 +2,7 @@ import { Routes } from '@angular/router';
 import { AdminDashboard } from './features/dashboards/admin-dashboard/admin-dashboard';
 import { AuthorDashboard } from './features/dashboards/author-dashboard/author-dashboard';
 import { ReviewerDashboard } from './features/dashboards/reviewer-dashboard/reviewer-dashboard';
+import { ChairDashboard } from './features/dashboards/chair-dashboard/chair-dashboard';
 import { RoomListComponent } from './features/scheduling/room-list/room-list';
 import { SessionListComponent } from './features/scheduling/session-list/session-list';
 import { ScheduleListComponent } from './features/scheduling/schedule-list/schedule-list';
@@ -24,12 +25,11 @@ import { TrackView } from './features/conference/track/track-view-only';
 
 
 export const routes: Routes = [
-  // Admin Routes - Full Access to All Features
+  // Admin Routes - Full Access (Red Theme)
   {
     path: 'admin',
     component: AdminDashboard,
     children: [
-      // Paper Management
       {
         path: 'all-paper',
         loadComponent: () => import('./features/all-papers/all-papers').then(m => m.AllPapersPage)
@@ -42,34 +42,56 @@ export const routes: Routes = [
         path: 'submit-paper',
         loadComponent: () => import('./features/submit-paper/submit-paper').then(m => m.SubmitPaperComponent)
       },
-      
-      // Review Management
       { path: 'review-dashboard', component: ReviewerDashboardComponent },
       { path: 'my-reviews', component: MyReviewsComponent },
       { path: 'review/:assignmentId', component: ReviewFormComponent },
-      
-      // Conference Management
       { path: 'conferences', component: Conferences },
       { path: 'events', component: EventComponent },
       { path: 'tracks', component: TrackComponent },
-      
-      // Scheduling
       { path: 'sessions', component: SessionListComponent },
       { path: 'rooms', component: RoomListComponent },
       { path: 'schedules', component: ScheduleListComponent },
-      
-      // Scores
       { path: 'scores', component: ScoreComponent },
-      
-      // Registration & Payment
       { path: 'registration', component: RegistrationListComponent },
       { path: 'payment', component: PaymentListComponent },
-      
       { path: '', redirectTo: 'all-paper', pathMatch: 'full' }
     ]
   },
 
-  // Author Routes
+  // Chair Routes - Full Access (Purple Theme)
+  {
+    path: 'chair',
+    component: ChairDashboard,
+    children: [
+      {
+        path: 'all-paper',
+        loadComponent: () => import('./features/all-papers/all-papers').then(m => m.AllPapersPage)
+      },
+      {
+        path: 'my-paper',
+        loadComponent: () => import('./features/my-paper/my-paper').then(m => m.MyPaperPage)
+      },
+      {
+        path: 'submit-paper',
+        loadComponent: () => import('./features/submit-paper/submit-paper').then(m => m.SubmitPaperComponent)
+      },
+      { path: 'review-dashboard', component: ReviewerDashboardComponent },
+      { path: 'my-reviews', component: MyReviewsComponent },
+      { path: 'review/:assignmentId', component: ReviewFormComponent },
+      { path: 'conferences', component: Conferences },
+      { path: 'events', component: EventComponent },
+      { path: 'tracks', component: TrackComponent },
+      { path: 'sessions', component: SessionListComponent },
+      { path: 'rooms', component: RoomListComponent },
+      { path: 'schedules', component: ScheduleListComponent },
+      { path: 'scores', component: ScoreComponent },
+      { path: 'registration', component: RegistrationListComponent },
+      { path: 'payment', component: PaymentListComponent },
+      { path: '', redirectTo: 'all-paper', pathMatch: 'full' }
+    ]
+  },
+
+  // Author Routes (Red Theme)
   {
     path: 'author',
     component: AuthorDashboard,
@@ -95,7 +117,7 @@ export const routes: Routes = [
     ]
   },
 
-  // Reviewer Routes
+  // Reviewer Routes (Red Theme)
   {
     path: 'reviewer',
     component: ReviewerDashboard,
@@ -125,6 +147,5 @@ export const routes: Routes = [
     loadComponent: () => import('./features/register/register').then(m => m.RegisterPage)
   },
 
-  // Default route
   { path: '', redirectTo: 'login', pathMatch: 'full' }
 ];

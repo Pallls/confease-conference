@@ -17,7 +17,8 @@ export class ReviewerDashboardComponent implements OnInit {
 
   reviewerId = 1; // demo
   assignments$!: Observable<ReviewAssignment[]>;
-  isAdminRoute = false; // ✅ Add this to detect if we're in admin context
+  isAdminRoute = false;
+  isChairRoute = false; // ✅ Add Chair detection
 
   constructor(
     private service: ReviewAssignmentService,
@@ -25,8 +26,9 @@ export class ReviewerDashboardComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // ✅ Detect if we're in admin route
+    // ✅ Detect current route context
     this.isAdminRoute = this.router.url.startsWith('/admin');
+    this.isChairRoute = this.router.url.startsWith('/chair');
     
     this.loadAssignments();
 
@@ -34,6 +36,7 @@ export class ReviewerDashboardComponent implements OnInit {
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe(() => {
         this.isAdminRoute = this.router.url.startsWith('/admin');
+        this.isChairRoute = this.router.url.startsWith('/chair');
         this.loadAssignments();
       });
   }
@@ -43,9 +46,11 @@ export class ReviewerDashboardComponent implements OnInit {
   }
 
   goReview(id: number) {
-    // ✅ Navigate to correct route based on context
+    // ✅ Navigate to correct route based on context (Admin, Chair, or Reviewer)
     if (this.isAdminRoute) {
       this.router.navigate(['/admin/review', id]);
+    } else if (this.isChairRoute) {
+      this.router.navigate(['/chair/review', id]);
     } else {
       this.router.navigate(['/reviewer/review', id]);
     }

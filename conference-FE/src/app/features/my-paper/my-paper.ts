@@ -23,11 +23,13 @@ export class MyPaperPage implements OnInit {
   myPapers: any[] = [];
   selectedPaper: any = null;
   keywords: any[] = [];
-  isAdminRoute = false; // ✅ Add this to detect admin context
+  isAdminRoute = false;
+  isChairRoute = false; // ✅ Add Chair detection
 
   ngOnInit() {
-    // ✅ Detect if we're in admin route
+    // ✅ Detect current route context
     this.isAdminRoute = this.router.url.startsWith('/admin');
+    this.isChairRoute = this.router.url.startsWith('/chair');
     
     this.loadKeywords();
     const email = localStorage.getItem('email');
@@ -106,10 +108,12 @@ export class MyPaperPage implements OnInit {
     }
   }
 
-  // ✅ EDIT: Navigate based on context
+  // ✅ EDIT: Navigate based on context (Admin, Chair, or Author)
   editPaper(paperId: number) {
     if (this.isAdminRoute) {
       this.router.navigate(['/admin/submit-paper'], { queryParams: { edit: paperId } });
+    } else if (this.isChairRoute) {
+      this.router.navigate(['/chair/submit-paper'], { queryParams: { edit: paperId } });
     } else {
       this.router.navigate(['/author/submit-paper'], { queryParams: { edit: paperId } });
     }

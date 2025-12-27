@@ -22,7 +22,8 @@ export class SubmitPaperComponent implements OnInit {
   isEditMode = false;
   paperId: number | null = null;
   selectedFile: File | null = null;
-  isAdminRoute = false; // ✅ Add this to detect admin context
+  isAdminRoute = false;
+  isChairRoute = false; // ✅ Add Chair detection
 
   paper: any = {
     title: '',
@@ -32,8 +33,9 @@ export class SubmitPaperComponent implements OnInit {
   };
 
   ngOnInit() {
-    // ✅ Detect if we're in admin route
+    // ✅ Detect current route context
     this.isAdminRoute = this.router.url.startsWith('/admin');
+    this.isChairRoute = this.router.url.startsWith('/chair');
     
     this.userName = localStorage.getItem('email') || 'User';
     const userId = localStorage.getItem('user_id');
@@ -184,9 +186,11 @@ export class SubmitPaperComponent implements OnInit {
       next: () => {
         console.log('✅ Paper submitted successfully!');
         alert(this.isEditMode ? 'Paper updated successfully!' : 'Paper submitted successfully!');
-        // ✅ Navigate based on context
+        // ✅ Navigate based on context (Admin, Chair, or Author)
         if (this.isAdminRoute) {
           this.router.navigate(['/admin/my-paper']);
+        } else if (this.isChairRoute) {
+          this.router.navigate(['/chair/my-paper']);
         } else {
           this.router.navigate(['/author/my-paper']);
         }
@@ -201,10 +205,12 @@ export class SubmitPaperComponent implements OnInit {
     });
   }
 
-  // ✅ Navigate based on context
+  // ✅ Navigate based on context (Admin, Chair, or Author)
   navigateToDashboard() {
     if (this.isAdminRoute) {
       this.router.navigate(['/admin/my-paper']);
+    } else if (this.isChairRoute) {
+      this.router.navigate(['/chair/my-paper']);
     } else {
       this.router.navigate(['/author/my-paper']);
     }

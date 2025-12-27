@@ -9,6 +9,7 @@ import { AuthService } from './services/auth';
   standalone: true,
   imports: [RouterOutlet, RouterLink, RouterLinkActive, CommonModule],
   template: `
+    <!-- Only show old sidebar if NOT on auth pages AND NOT on dashboard routes -->
     @if (!isAuthPage && !isDashboardRoute) {
       <div class="relative min-h-screen md:flex" data-dev-hint="container">
         <nav class="md:left-0 md:block md:fixed md:top-0 md:bottom-0 md:overflow-y-auto md:flex-row md:flex-nowrap md:overflow-hidden shadow-xl bg-white flex flex-wrap items-center justify-between relative md:w-64 z-10 py-4 px-6">
@@ -19,105 +20,102 @@ import { AuthService } from './services/auth';
             
             <hr class="my-4 md:min-w-full" />
             <ul class="md:flex-col md:min-w-full flex flex-col list-none">
-        <li class="items-center">
-          <a routerLink="/all-paper" routerLinkActive="text-red-500 hover:text-red-600"
-            class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-            <i class="fas fa-file-alt mr-2 text-sm opacity-75"></i> Paper Dashboard
-          </a>
-        </li>
+              <li class="items-center">
+                <a routerLink="/all-paper" routerLinkActive="text-red-500 hover:text-red-600"
+                  class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+                  <i class="fas fa-file-alt mr-2 text-sm opacity-75"></i> Paper Dashboard
+                </a>
+              </li>
 
-<li class="items-center" *ngIf="!isAuthorOnly">
-  <a routerLink="/dashboard" routerLinkActive="text-red-500 hover:text-red-600"
-    class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-    <i class="fas fa-tachometer-alt mr-2 text-sm opacity-75"></i> Review Dashboard
-  </a>
-</li>
+              <li class="items-center" *ngIf="!isAuthorOnly">
+                <a routerLink="/dashboard" routerLinkActive="text-red-500 hover:text-red-600"
+                  class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+                  <i class="fas fa-tachometer-alt mr-2 text-sm opacity-75"></i> Review Dashboard
+                </a>
+              </li>
 
-        <li class="items-center">
-          <a routerLink="/my-paper" routerLinkActive="text-red-500 hover:text-red-600"
-            class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-            <i class="fas fa-folder-open mr-2 text-sm opacity-75"></i> My Paper
-          </a>
-        </li>
+              <li class="items-center">
+                <a routerLink="/my-paper" routerLinkActive="text-red-500 hover:text-red-600"
+                  class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+                  <i class="fas fa-folder-open mr-2 text-sm opacity-75"></i> My Paper
+                </a>
+              </li>
 
-        <li class="items-center">
-          <a routerLink="/submit-paper" routerLinkActive="text-red-500 hover:text-red-600"
-            class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-            <i class="fas fa-upload mr-2 text-sm opacity-75"></i> Paper Submission
-          </a>
-        </li>            
-        <li class="items-center">
-          <a [routerLink]="getSessionsLink()" routerLinkActive="text-red-500 hover:text-red-600"
-            class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-            <i class="fas fa-tv mr-2 text-sm opacity-75"></i> Sessions
-          </a>
-        </li>
+              <li class="items-center">
+                <a routerLink="/submit-paper" routerLinkActive="text-red-500 hover:text-red-600"
+                  class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+                  <i class="fas fa-upload mr-2 text-sm opacity-75"></i> Paper Submission
+                </a>
+              </li>            
+              
+              <li class="items-center">
+                <a [routerLink]="getSessionsLink()" routerLinkActive="text-red-500 hover:text-red-600"
+                  class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+                  <i class="fas fa-tv mr-2 text-sm opacity-75"></i> Sessions
+                </a>
+              </li>
 
-<li class="items-center">
-  <a [routerLink]="getRoomLink()" routerLinkActive="text-red-500 hover:text-red-600"
-    class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-    <i class="fas fa-map-marker-alt mr-2 text-sm opacity-75"></i> 
-    {{ isAuthorOnly ? 'Rooms ' : 'Rooms' }}
-  </a>
-</li>
+              <li class="items-center">
+                <a [routerLink]="getRoomLink()" routerLinkActive="text-red-500 hover:text-red-600"
+                  class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+                  <i class="fas fa-map-marker-alt mr-2 text-sm opacity-75"></i> 
+                  {{ isAuthorOnly ? 'Rooms ' : 'Rooms' }}
+                </a>
+              </li>
 
-<li class="items-center">
-  <a [routerLink]="getScheduleLink()" routerLinkActive="text-red-500 hover:text-red-600"
-    class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-    <i class="fas fa-calendar-alt mr-2 text-sm opacity-75"></i> 
-    {{ isAuthorOnly ? 'Schedule ' : 'Schedule' }}
-  </a>
-</li>
-        
-        <li class="items-center">
-          <a [routerLink]="getScoresLink()" routerLinkActive="text-red-500 hover:text-red-600"
-            class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-            <i class="fas fa-chart-bar mr-2 text-sm opacity-75"></i> 
-            {{ isAuthorOnly ? 'Scores ' : 'Scores' }}
-          </a>
-        </li>
+              <li class="items-center">
+                <a [routerLink]="getScheduleLink()" routerLinkActive="text-red-500 hover:text-red-600"
+                  class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+                  <i class="fas fa-calendar-alt mr-2 text-sm opacity-75"></i> 
+                  {{ isAuthorOnly ? 'Schedule ' : 'Schedule' }}
+                </a>
+              </li>
+              
+              <li class="items-center">
+                <a [routerLink]="getScoresLink()" routerLinkActive="text-red-500 hover:text-red-600"
+                  class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+                  <i class="fas fa-chart-bar mr-2 text-sm opacity-75"></i> 
+                  {{ isAuthorOnly ? 'Scores ' : 'Scores' }}
+                </a>
+              </li>
 
+              <li class="items-center">
+                <a [routerLink]="getConferencesLink()" routerLinkActive="text-red-500 hover:text-red-600"
+                  class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+                  <i class="fas fa-university mr-2 text-sm opacity-75"></i> 
+                  {{ isAuthorOnly ? 'Conferences ' : 'Conferences' }}
+                </a>
+              </li>
 
+              <li class="items-center">
+                <a [routerLink]="getEventsLink()" routerLinkActive="text-red-500 hover:text-red-600"
+                  class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+                  <i class="fas fa-university mr-2 text-sm opacity-75"></i> 
+                  {{ isAuthorOnly ? 'Events ' : 'Events' }}
+                </a>
+              </li>
 
-<li class="items-center">
-  <a [routerLink]="getConferencesLink()" routerLinkActive="text-red-500 hover:text-red-600"
-    class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-    <i class="fas fa-university mr-2 text-sm opacity-75"></i> 
-    {{ isAuthorOnly ? 'Conferences ' : 'Conferences' }}
-  </a>
-</li>
+              <li class="items-center">
+                <a [routerLink]="getTracksLink()" routerLinkActive="text-red-500 hover:text-red-600"
+                  class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+                  <i class="fas fa-university mr-2 text-sm opacity-75"></i> 
+                  {{ isAuthorOnly ? 'Tracks ' : 'Tracks' }}
+                </a>
+              </li>
 
-        
-<li class="items-center">
-  <a [routerLink]="getEventsLink()" routerLinkActive="text-red-500 hover:text-red-600"
-    class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-    <i class="fas fa-university mr-2 text-sm opacity-75"></i> 
-    {{ isAuthorOnly ? 'Events ' : 'Events' }}
-  </a>
-</li>
+              <li class="items-center">
+                <a routerLink="/registration" routerLinkActive="text-red-500 hover:text-red-600"
+                  class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+                  <i class="fas fa-user-check mr-2 text-sm opacity-75"></i> Registrations
+                </a>
+              </li>
 
-        
-<li class="items-center">
-  <a [routerLink]="getTracksLink()" routerLinkActive="text-red-500 hover:text-red-600"
-    class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-    <i class="fas fa-university mr-2 text-sm opacity-75"></i> 
-    {{ isAuthorOnly ? 'Tracks ' : 'Tracks' }}
-  </a>
-</li>
-
-        <li class="items-center">
-          <a routerLink="/registration" routerLinkActive="text-red-500 hover:text-red-600"
-            class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-            <i class="fas fa-user-check mr-2 text-sm opacity-75"></i> Registrations
-          </a>
-        </li>
-
-        <li class="items-center">
-          <a routerLink="/payment" routerLinkActive="text-red-500 hover:text-red-600"
-            class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
-            <i class="fas fa-credit-card mr-2 text-sm opacity-75"></i> Payments
-          </a>
-        </li>
+              <li class="items-center">
+                <a routerLink="/payment" routerLinkActive="text-red-500 hover:text-red-600"
+                  class="text-xs uppercase py-3 font-bold block text-blueGray-700 hover:text-blueGray-500">
+                  <i class="fas fa-credit-card mr-2 text-sm opacity-75"></i> Payments
+                </a>
+              </li>
             </ul>
           </div>
         </nav>
@@ -161,9 +159,8 @@ import { AuthService } from './services/auth';
         </div>
       </div>
     } @else {
-      <div class="auth-container">
-        <router-outlet></router-outlet>
-      </div>
+      <!-- For auth pages AND dashboard routes, just show the router-outlet -->
+      <router-outlet></router-outlet>
     }
   `
 })
@@ -172,7 +169,7 @@ export class App implements OnInit {
   private authService = inject(AuthService);
 
   isAuthPage = false;
-  isDashboardRoute = false; // NEW: Track if we're on a dashboard route
+  isDashboardRoute = false; // ✅ Track if we're on a dashboard route
   userEmail = '';
   userRole = '';
   isAuthorOnly = false;
@@ -189,8 +186,8 @@ export class App implements OnInit {
       const fullScreenRoutes = ['/login', '/register'];
       this.isAuthPage = fullScreenRoutes.some(p => url.includes(p));
       
-      // NEW: Check if current route is a dashboard route
-      const dashboardRoutes = ['/admin', '/author', '/reviewer'];
+      // ✅ Check if current route is a dashboard route
+      const dashboardRoutes = ['/admin', '/author', '/reviewer', '/chair'];
       this.isDashboardRoute = dashboardRoutes.some(route => url.startsWith(route));
       
       this.updateUserInfo();
@@ -214,8 +211,8 @@ export class App implements OnInit {
 
     const roleIds = this.authService.getUserRoleIds();
     const hasAdmin = roleIds.includes(1);
-    const hasChair = roleIds.includes(2);
-    const hasReviewer = roleIds.includes(4);
+    const hasChair = roleIds.includes(4); // ✅ Fixed: Chair is role_id 4
+    const hasReviewer = roleIds.includes(2); // ✅ Fixed: Reviewer is role_id 2
     const hasAuthor = roleIds.includes(3);
 
     this.isAuthorOnly = hasAuthor && !hasAdmin && !hasChair && !hasReviewer;
