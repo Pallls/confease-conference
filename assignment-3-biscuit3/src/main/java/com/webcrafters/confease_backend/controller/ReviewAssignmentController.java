@@ -27,7 +27,7 @@ public class ReviewAssignmentController {
     public ResponseEntity<?> markAsSubmitted(@PathVariable Long id) {
         return assignmentRepository.findById(id)
                 .map(a -> {
-                    a.setStatus("SUBMITTED");
+                    a.setStatus("reviewed"); // ✅ Changed from "SUBMITTED" to "reviewed"
                     assignmentRepository.save(a);
                     return ResponseEntity.ok().build();
                 })
