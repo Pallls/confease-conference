@@ -41,31 +41,34 @@ export class LoginPage {
     password_hash: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.minLength(6)] })
   });
 
-  onLogin() {
-    if (this.loginForm.valid) {
-      const credentials = this.loginForm.getRawValue();
-      this.authService.login(credentials).subscribe({
-        next: (response) => {
-          localStorage.setItem('email', credentials.email);
+      onLogin() {
+      if (this.loginForm.valid) {
+        const credentials = this.loginForm.getRawValue();
+        this.authService.login(credentials).subscribe({
+          next: (response) => {
+            localStorage.setItem('email', credentials.email);
 
-          // Fetch User ID to create log
-          this.http.get<any[]>('http://localhost:8081/users').subscribe(users => {
-            const user = users.find(u => u.email.trim().toLowerCase() === credentials.email.toLowerCase());
-            if (user) {
-              this.recordActivity(user.user_id, 'LOGIN', `User logged into dashboard`);
+            // Fetch User ID to create log
+            this.http.get<any[]>('http://localhost:8081/users').subscribe(users => {
+              const user = users.find(u => u.email.trim().toLowerCase() === credentials.email.toLowerCase());
+              if (user) {
+                // ✅ ADD THIS LINE - Store user_id in localStorage
+                localStorage.setItem('user_id', user.user_id.toString());
+                
+                this.recordActivity(user.user_id, 'LOGIN', `User logged into dashboard`);
 
-              // Add this line - call the new role check method
-              this.getUserRolesAndRedirect(user.user_id);
-            }
-          });
-        },
-        error: (error) => {
-          this.errorMessage = 'Login failed. Please check your credentials.';
-          console.error('Login error:', error);
-        }
-      });
+                // Add this line - call the new role check method
+                this.getUserRolesAndRedirect(user.user_id);
+              }
+            });
+          },
+          error: (error) => {
+            this.errorMessage = 'Login failed. Please check your credentials.';
+            console.error('Login error:', error);
+          }
+        });
+      }
     }
-  }
 
   private recordActivity(userId: number, action: string, details: string) {
     const logData = {

@@ -35,18 +35,17 @@
             <h3>Keyword</h3>
           </div>
           <div class="input-group">
-            <label>Primary Research Keyword</label>
-            <div class="select-wrapper">
-              <select [(ngModel)]="paper.track_id" name="track_id" class="custom-select" required>
-                <option [ngValue]="null" disabled selected>-- Select a Keyword --</option>
-
-                <option *ngFor="let kw of keywords" [value]="kw.keyword_id">
-                  {{ kw.name || kw.keyword_name || kw.keyword }}
-                </option>
-              </select>
-              <mat-icon class="select-icon">expand_more</mat-icon>
+              <label>Primary Research Keyword</label>
+              <div class="select-wrapper">
+                <select [(ngModel)]="paper.track_id" name="track_id" required (change)="onTrackChange()">
+                  <option [value]="null" disabled>Select Track</option>
+                  <option *ngFor="let track of tracks" [value]="track.track_id">
+                    {{ track.name }}
+                  </option>
+                </select>
+                <mat-icon class="select-icon">expand_more</mat-icon>
+              </div>
             </div>
-          </div>
         </section>
 
         <section class="form-section">
