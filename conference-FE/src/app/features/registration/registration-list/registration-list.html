@@ -1,73 +1,58 @@
-<div class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-6">
+<div class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-6 border-l-4 border-red-600">
   <h3 class="text-xl font-bold mb-4 text-red-600">{{ editingId ? 'Edit' : 'Add' }} Registration</h3>
   <form [formGroup]="form" (ngSubmit)="submit()">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div>
-        <label class="block font-bold">User</label>
+        <label class="block font-bold">User (Full Name & Email)</label>
         <select formControlName="user_id" class="w-full border rounded px-3 py-2">
           <option value="" disabled>Select User</option>
           <option *ngFor="let user of users" [value]="user.user_id">
-            {{ user.first_name }} {{ user.last_name }}
+            {{ user.first_name }} {{ user.last_name }} ({{ user.email }})
           </option>
         </select>
       </div>
-
       <div>
         <label class="block font-bold">Conference</label>
         <select formControlName="conference_id" class="w-full border rounded px-3 py-2">
           <option value="" disabled>Select Conference</option>
-          <option *ngFor="let conf of conferences" [value]="conf.conference_id">
-            {{ conf.title }}
-          </option>
+          <option *ngFor="let conf of conferences" [value]="conf.conference_id">{{ conf.title }}</option>
         </select>
       </div>
-
       <div>
         <label class="block font-bold">Registration Type</label>
         <select formControlName="registration_type" class="w-full border rounded px-3 py-2">
-          <option value="" disabled>Select Type</option>
           <option value="author">Author</option>
           <option value="attendee">Attendee</option>
           <option value="student">Student</option>
         </select>
       </div>
-
-      <div class="flex items-center mt-6">
-        <input type="checkbox" formControlName="early_bird" id="early_bird" class="mr-2">
-        <label for="early_bird" class="font-bold">Early Bird</label>
-      </div>
     </div>
-
-    <button type="submit" [disabled]="form.invalid" class="mt-4 bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 disabled:opacity-50">
+    <button type="submit" [disabled]="form.invalid" class="mt-4 bg-red-600 text-white px-4 py-2 rounded disabled:bg-gray-400">
       {{ editingId ? 'Update' : 'Add' }} Registration
     </button>
   </form>
 </div>
 
 <div class="bg-white shadow-md rounded px-8 pt-6 pb-8">
-  <table class="min-w-full table-auto border">
+  <table class="min-w-full border text-left">
     <thead class="bg-gray-100">
     <tr>
-      <th class="border px-4 py-2">User</th>
+      <th class="border px-4 py-2">User / Email</th>
       <th class="border px-4 py-2">Conference</th>
-      <th class="border px-4 py-2">Type</th>
       <th class="border px-4 py-2">Status</th>
       <th class="border px-4 py-2">Actions</th>
     </tr>
     </thead>
     <tbody>
     <tr *ngFor="let reg of registrations">
-      <td class="border px-4 py-2">{{ reg.user?.first_name }} {{ reg.user?.last_name || 'ID: ' + reg.user_id }}</td>
-      <td class="border px-4 py-2">{{ reg.conference?.title || 'ID: ' + reg.conference_id }}</td>
-      <td class="border px-4 py-2">{{ reg.registration_type }}</td>
       <td class="border px-4 py-2">
-          <span [class.text-green-600]="reg.payment_status === 'paid'" [class.text-red-600]="reg.payment_status === 'pending'">
-            {{ reg.payment_status | uppercase }}
-          </span>
+        <div class="font-bold">{{ reg.user?.first_name }} {{ reg.user?.last_name }}</div>
       </td>
+      <td class="border px-4 py-2">{{ reg.conference?.title }}</td>
+      <td class="border px-4 py-2">{{ reg.payment_status }}</td>
       <td class="border px-4 py-2">
-        <button (click)="edit(reg)" class="text-blue-600 hover:underline">Edit</button>
-        <button (click)="delete(reg.registration_id)" class="text-red-600 ml-2 hover:underline">Delete</button>
+        <button (click)="edit(reg)" class="text-blue-600 mr-2">Edit</button>
+        <button (click)="delete(reg.registration_id)" class="text-red-600">Delete</button>
       </td>
     </tr>
     </tbody>

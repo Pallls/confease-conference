@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface Payment {
-  payment_id: number;
+  payment_id?: number;
   registration_id: number;
   amount: number;
   currency: string;
@@ -11,23 +11,21 @@ export interface Payment {
   paid_at?: string;
 }
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class PaymentService {
   private apiUrl = 'http://localhost:8081/api/payments';
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) { } // Only one injection here
 
   getAll(): Observable<Payment[]> {
     return this.http.get<Payment[]>(this.apiUrl);
   }
 
-  create(payment: any): Observable<Payment> {
+  create(payment: Payment): Observable<Payment> {
     return this.http.post<Payment>(this.apiUrl, payment);
   }
 
-  update(id: number, payment: any): Observable<Payment> {
+  update(id: number, payment: Payment): Observable<Payment> {
     return this.http.put<Payment>(`${this.apiUrl}/${id}`, payment);
   }
 

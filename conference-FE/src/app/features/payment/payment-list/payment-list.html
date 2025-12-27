@@ -1,17 +1,17 @@
 <div class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-6">
-  <h3 class="text-xl font-bold mb-4 text-red-600">Add Payment</h3>
+  <h3 class="text-xl font-bold mb-4 text-red-600">{{ editingPaymentId ? 'Edit' : 'Record' }} Payment</h3>
   <form [formGroup]="paymentForm" (ngSubmit)="submitPayment()">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div>
-        <label class="block font-bold">Registration</label>
+        <label>Registration ID (User Name)</label>
         <select formControlName="registration_id" class="w-full border rounded px-3 py-2">
           <option *ngFor="let reg of registrations" [value]="reg.registration_id">
-            {{ reg.user?.first_name }} {{ reg.user?.last_name }} - {{ reg.conference?.title }}
+            Reg #{{ reg.registration_id }} - {{ reg.user?.first_name }} {{ reg.user?.last_name }}
           </option>
         </select>
       </div>
       <div>
-        <label class="block font-bold">Amount</label>
+        <label>Amount</label>
         <input type="number" formControlName="amount" class="w-full border rounded px-3 py-2" />
       </div>
     </div>
@@ -19,4 +19,30 @@
       Save Payment
     </button>
   </form>
+</div>
+
+<div class="bg-white shadow-md rounded px-8 pt-6 pb-8">
+  <table class="min-w-full border">
+    <thead>
+    <tr class="bg-gray-100">
+      <th class="border px-4 py-2">Payment ID</th>
+      <th class="border px-4 py-2">Reg ID</th>
+      <th class="border px-4 py-2">Amount</th>
+      <th class="border px-4 py-2">Status</th>
+      <th class="border px-4 py-2">Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr *ngFor="let pay of payments">
+      <td class="border px-4 py-2">{{ pay.payment_id }}</td>
+      <td class="border px-4 py-2">{{ pay.registration_id }}</td>
+      <td class="border px-4 py-2">{{ pay.amount }} {{ pay.currency }}</td>
+      <td class="border px-4 py-2">{{ pay.status }}</td>
+      <td class="border px-4 py-2">
+        <button (click)="editPayment(pay)" class="text-blue-600 mr-2">Edit</button>
+        <button (click)="deletePayment(pay.payment_id)" class="text-red-600">Delete</button>
+      </td>
+    </tr>
+    </tbody>
+  </table>
 </div>

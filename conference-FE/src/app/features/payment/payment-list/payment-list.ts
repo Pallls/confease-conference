@@ -11,21 +11,17 @@ import { PaymentService, Payment } from '../../../services/payment';
   templateUrl: './payment-list.html'
 })
 export class PaymentListComponent implements OnInit {
-  payments: Payment[] = [];
+  payments: any[] = [];
   registrations: any[] = [];
   paymentForm: FormGroup;
   editingPaymentId: number | null = null;
 
-  constructor(
-    private paymentService: PaymentService,
-    private fb: FormBuilder,
-    private http: HttpClient
-  ) {
+  constructor(private paymentService: PaymentService, private fb: FormBuilder, private http: HttpClient) {
     this.paymentForm = this.fb.group({
       registration_id: ['', Validators.required],
       amount: ['', [Validators.required, Validators.min(1)]],
       currency: ['MYR', Validators.required],
-      status: ['pending']
+      status: ['paid'] // Default to paid as you requested for completed payments
     });
   }
 
@@ -50,14 +46,20 @@ export class PaymentListComponent implements OnInit {
     }
   }
 
-  private reset() {
-    this.editingPaymentId = null;
-    this.paymentForm.reset({ currency: 'MYR', status: 'pending' });
-    this.loadPayments();
+  deletePayment(id: number): void {
+    if(confirm('Delete this record?')) {
+      this.paymentService.delete(id).subscribe(() => this.loadPayments());
+    }
   }
 
-  editPayment(pay: Payment): void {
+  editPayment(pay: any): void {
     this.editingPaymentId = pay.payment_id;
     this.paymentForm.patchValue(pay);
+  }
+
+  private reset() {
+    this.editingPaymentId = null;
+    this.paymentForm.reset({ currency: 'MYR', status: 'paid' });
+    this.loadPayments();
   }
 }
