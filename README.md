@@ -65,10 +65,6 @@ docker-compose up -d --build
 
 ## List of all the endpoints
 
-# Angular App Routes (Localhost)
-
-# Angular App Routes (Localhost Links)
-
 ## Admin Routes (`/admin`)
 - [http://localhost:4200/admin/all-paper](http://localhost:4200/admin/all-paper) — `AllPapersPage`
 - [http://localhost:4200/admin/my-paper](http://localhost:4200/admin/my-paper) — `MyPaperPage`
@@ -133,6 +129,30 @@ docker-compose up -d --build
 
 
 ## Result/Output (Screenshot of the output)
+1.LOGIN PAGE
+
+<img width="2879" height="1619" alt="image" src="https://github.com/user-attachments/assets/9b57c872-3b58-4f1e-a1e5-32789c29afe1" />
+
+2.REGISTRATION PAGE
+
+<img width="2879" height="1619" alt="image" src="https://github.com/user-attachments/assets/a4958667-c907-4e55-a114-7607adc7a8b5" />
+
+3.ADMIN DASHBOARD
+
+<img width="2879" height="1619" alt="image" src="https://github.com/user-attachments/assets/c98bc320-dd19-459b-abd9-eaab49e4e9a7" />
+
+4.REVIEWER DASHBOARD
+
+<img width="2873" height="1599" alt="image" src="https://github.com/user-attachments/assets/4d3eeb69-ba1e-4a95-99d3-de3a570595e4" />
+
+5.CHAIR DASHBOARD
+
+<img width="2878" height="1617" alt="image" src="https://github.com/user-attachments/assets/ee06da33-ced5-4b55-8ef5-c72c7d785be8" />
+
+6.AUTHOR DASHBOARD 
+
+<img width="2876" height="1618" alt="image" src="https://github.com/user-attachments/assets/e342cd8f-6efa-4c19-8866-795b728f3ce5" />
+
 
 ## References (Not less than 20)
     1.
