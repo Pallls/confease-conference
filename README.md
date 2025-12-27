@@ -211,27 +211,27 @@ Article
 9. Kevin Leyton-Brown , Mausam, Yatin Nandwani, Hedayat Zarkoob, Chris Cameron , Neil Newman, & Dinesh Raghu. (2024). Matching papers and reviewers at large conferences. Artificial Intelligence, 331. https://www-sciencedirect-com.eserv.uum.edu.my/science/article/pii/S0004370224000559
 
 10. Keyno, P. P., Novikov, A. Y., & Moscow Aviation Institute (National Research University). (2021). ConfLab: Web-based Conference Management System with Full Lifecycle Support [Journal-article]. Abstract, 41–43. https://ceur-ws.org/Vol-2869/PAPER_05.pdf
+    
+11. Listyorini, T., Wibowo, B. C., Dahlan, M., Tauhida, D., & Rahmawati, R. (2024). Web-Based Conference Management pada The International Conference on Computer Science and Technology (WeBEST). Journal of Science and Education (JSE), 5(1), 234–245. https://doi.org/10.58905/jse.v5i1.421
 
+12. Naga Murali Krishna Koneru, N. M. K. K. (2025). Containerization Best Practices- Using Docker and Kubernetes for Enterprise Applications. Journal of Information Systems Engineering and Management, 10(45s), 724–746. https://doi.org/10.52783/jisem.v10i45s.8905
 
-12. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+13. Phat T. Tran-Truong, Minh Q. Pham , Ha X. Son, Dat L.T. Nguyen, Minh B. Nguyen, Khiem L. Tran, Loc C.P. Van, Kiet T. Le , Khanh H. Vo , Ngan N.T. Kim , Triet M. Nguyen, & Anh T. Nguyen. (2025). A systematic review of multi-factor authentication in digital payment systems: NIST standards alignment and industry implementation analysis. Journal of Systems Architecture, 162. https://www-sciencedirect-com.eserv.uum.edu.my/science/article/pii/S1383762125000748
 
-13. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+14. Sangati, N. S. T. R. (2022). Web Application Development using SpringBoot and Angular. INTERANTIONAL JOURNAL of SCIENTIFIC RESEARCH in ENGINEERING and MANAGEMENT, 06(06). https://doi.org/10.55041/ijsrem14292
 
-14. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+15. Snehalatha, Ms. C., & Chitra Nayagam, S. (2025). EVENT MANAGEMENT SYSTEM [Research Article]. Int. J. Eng. Res. & Sci. & Tech. 2025, Vol. 21(Issue 2), 1716–1718. https://www.ijerst.com
 
-15. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+16. Stergiopoulos, V., Vassilakopoulos, M., Tousidou, E., Kavvathas, S., & Corral, A. (2025). Conference management system utilizing an LLM-Based recommendation system for the reviewer assignment problem. Conference Management System Utilizing an LLM-Based Recommendation System for the Reviewer Assignment Problem, 1004–1011. https://doi.org/10.5220/0013482600003929
 
-16. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+17. View of A COMPARATIVE REVIEW OF CONFERENCE MANAGEMENT SYSTEM. (2025). Uum.edu.my. https://e-journal.uum.edu.my/index.php/jtom/article/view/21983/4165
 
-17. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+18. Wahyudi, F. (2020). LeConfe: an innovative academic conference management platform for enhancing scholarly communication and publishing. Journal of Novelty -. https://doi.org/10.1001/leconfe.com
 
-18. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+19. Yadav, Y., & DESAI, C. (2023). ConfSys - An Intelligent Conference Management System. 100, 127–130. https://doi.org/10.1145/3589462.3589463
 
-19. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+20.Zuccon, G. (2025). ReviewHQ: An API-Based System for Reviewer Assignment and Quality Control in Research Conferences. Proceedings of the 48th International ACM SIGIR Conference on Research and Development in Information Retrieval, 4071–4075. https://doi.org/10.1145/3726302.3730139
 
-20. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
-
-21. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
 
 ## Link for the YouTube Presentation
 
