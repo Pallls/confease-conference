@@ -87,7 +87,7 @@ export class LoginPage {
     this.http.get<any[]>('http://localhost:8081/api/user-roles').subscribe({
       next: (roles) => {
         // Admin is defined as role_id 3 in the database
-        const isAdmin = roles.some(r => r.user_id === userId && r.role_id === 3);
+        const isAdmin = roles.some(r => r.user_id === userId && r.role_id === 1);
 
         if (isAdmin) {
           console.log('Admin user detected. Redirecting to Admin View.');

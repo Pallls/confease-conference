@@ -12,7 +12,7 @@
 |  |  |  |  |  |
 | <img src="https://github.com/user-attachments/assets/d07aa1c9-d0a0-4689-b786-3d7a9f735a14" width="120" height="170"> | LEONG JING YUN | 298804 | 0102943918 | Member | 
 |  | NUR ATIRAH BINTI MOHD RIDZUAN  | 300697 | 01164489554 | Member |
-|  |  NURUL AINA AFZA BINTI SOFIAN  | 298928  | 017-5044323 |  Member | 
+|<img src="https://github.com/user-attachments/assets/e5fde15a-82d2-4dc7-ba72-7976d41e4271" width="120" height="170"/>  |  NURUL AINA AFZA BINTI SOFIAN  | 298928  | 017-5044323 |  Member | 
 | ![WhatsApp Image 2025-04-20 at 09 32 12_88da94bb](https://github.com/user-attachments/assets/0aa0ed9f-fada-4cbd-a841-7d0ba2336342)| BEH KAH MENG | 299018 | 011-21483200 | Member |
 |  | TAN HUI MIN |299638  | 011-19794520 |Member|
 | <img src="https://github.com/user-attachments/assets/c9e1dd61-2872-4974-aa96-fae447c13062" width="120" height="170"/> | ALEX WONG YUNG FEI | 298258 | 018-3990717 | Member |
@@ -28,7 +28,8 @@
 | LEONG JING YUN | Webboys | Webboys2 |
 |  |  |  |  
 |TAN HUI MIN  | G1 | G2 |  
-| BEH KAH MENG | Hi5  | itsHi5 |  
+| BEH KAH MENG | Hi5  | itsHi5 |
+|NURUL AINA AFZA BITI SOFIAN | SyntaxErrror | SyntaxError2 | 
 | NUR ATIRAH BINTI MOHD RIDZUAN | WEBCRAFTERS_  | WEBCRAFTERS_  |
 | ALEX WONG YUNG FEI | 404  | 405  |
 | AQILAH NAUFAL IKHSAN | biscuIT  | biscuIT  |
