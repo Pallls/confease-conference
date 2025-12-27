@@ -184,6 +184,7 @@ docker-compose up -d --build
 
 
 ## References (Not less than 20)
+YouTube
   1. Tech With Tim. (2022, June 14). *Build an event management system with Angular and Spring Boot* [Video]. YouTube. [Link](https://www.youtube.com/watch?v=YKa056Bqk_w)
 
 2. Code With Mosh. (2021, May 5). *Angular & Spring Boot full stack tutorial* [Video]. YouTube. [Link](https://www.youtube.com/watch?v=115DTGRaH54)
@@ -196,15 +197,21 @@ docker-compose up -d --build
 
 6. Edureka!. (2025, May 3). *Jenkins Tutorial for Beginners – Full Guide to CI/CD* [Video]. YouTube. [Link](https://www.youtube.com/watch?v=ecTqBWP4k88)
 
-7. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+Article
 
-8. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+1. Bruno Salezze Vieira, Eduardo Machado Silva, & Antônio Augusto Chaves . (2024). Random-key algorithms for optimizing integrated Operating Room Scheduling. Applied Soft Computing, 180. https://www-sciencedirect-com.eserv.uum.edu.my/science/article/pii/S1568494625006799?via%3Dihub
+2. Camilleri, M. A., & Camilleri, A. C. (2021). The Acceptance of Learning Management Systems and Video Conferencing Technologies: Lessons Learned from COVID-19. Technology Knowledge and Learning, 27(4), 1311–1333. https://doi.org/10.1007/s10758-021-09561-y
+3. Chitngam, S., Noichan, W., Yun, L., & Faculty of Humanities and Social Sciences, Suan Sunandha Rajabhat University, Bangkok, Thailand. (2024). Development of the international conference management system. In ICBTS 2024 Vienna, International Academic Multidisciplinary Research Conference Vienna 2024. http://icbtsproceeding.ssru.ac.th/index.php/ICBTSVienna2024/article/view/1439/1411
+4.  Cuong, D. V., Nguyen, D. H., Huynh, S., Huynh, P., Gurrin, C., Dao, M.-S., Dang-Nguyen, D.-T., & Nguyen, B. T. (2020). A Framework for Paper Submission Recommendation System. Proceedings of the 2020 International Conference on Multimedia Retrieval, 393–396. https://doi.org/10.1145/3372278.3391929
+5.  EasyChair Home Page. (n.d.). Easychair.org. Retrieved December 10, 2025, from https://easychair.org/
+6.  Hussain, A., Leong, C. C., Puteh, N., & Zaaba, Z. F. (2019). Requirement Model of Conference Management system: a mobile app for creating and managing conference paper. International Journal of Interactive Mobile Technologies (iJIM), 13(11), 197. https://doi.org/10.3991/ijim.v13i11.11280
+7.  Ishak, W. H. W., Yamin, F. M., Mohamad-Mohsin, M. F. B., & Mansor, M. F. (2023). A Comparative Review of Conference Management Systems. Journal of Technology and Operations Management, 18(2), 87–93. https://doi.org/10.32890/jtom2023.18.2.7
+8. Ismail, N., Syafrinal, N., Salam, A., & Hajriyanti, R. (2022). Event Management system for webinars and survey. International Journal Software Engineering and Computer Science (IJSECS), 2(1), 9–17. https://doi.org/10.35870/ijsecs.v2i1.76
 
-9. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+9. Kevin Leyton-Brown , Mausam, Yatin Nandwani, Hedayat Zarkoob, Chris Cameron , Neil Newman, & Dinesh Raghu. (2024). Matching papers and reviewers at large conferences. Artificial Intelligence, 331. https://www-sciencedirect-com.eserv.uum.edu.my/science/article/pii/S0004370224000559
 
-10. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+10. Keyno, P. P., Novikov, A. Y., & Moscow Aviation Institute (National Research University). (2021). ConfLab: Web-based Conference Management System with Full Lifecycle Support [Journal-article]. Abstract, 41–43. https://ceur-ws.org/Vol-2869/PAPER_05.pdf
 
-11. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
 
 12. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
 
@@ -223,6 +230,8 @@ docker-compose up -d --build
 19. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
 
 20. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
+
+21. [Insert Author]. (Year, Month Day). *Title of the video* [Video]. YouTube. [Link](URL)
 
 ## Link for the YouTube Presentation
 
