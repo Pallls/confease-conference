@@ -1,10 +1,11 @@
 <div class="score-container">
   <!-- Header -->
-  <div class="header">
-    <div>
-      <h2>📋Review Score📊</h2>
-    </div>
-  </div>
+<div class="header">
+  <h2>📋Review Score📊</h2>
+  <button (click)="startAddScore()" class="btn btn-primary" [disabled]="isAdding || isEditing">
+    {{ isAdding ? 'Cancel Add' : '➕ Add New Score' }}
+  </button>
+</div>
 
   <!-- Global Success Message -->
   <div *ngIf="successMessage" class="success-alert">
@@ -23,9 +24,67 @@
     <span>⏱️ Loading.......</span>
   </div>
 
-  <div *ngIf="isSubmitting && isEditing" class="loading">
+  <div *ngIf="(isSubmitting && isEditing) || (isSubmitting && isAdding)" class="loading">
     <div class="spinner"></div>
     <span>⏱️ Loading....... </span>
+  </div>
+
+  <!-- Add Form Row -->
+  <div *ngIf="isAdding" class="add-form-container">
+    <div class="edit-form">
+      <h4>➕ Add New Score</h4>
+
+      <!-- Add Success Message -->
+      <div *ngIf="successMessage && isAdding" class="success-alert">
+        <span>✅ {{ successMessage }}</span>
+        <button class="close-btn" (click)="successMessage = ''">×</button>
+      </div>
+
+      <!-- Add Error Message -->
+      <div *ngIf="errorMessage && isAdding" class="error-alert">
+        <span>❌ {{ errorMessage }}</span>
+        <button class="close-btn" (click)="errorMessage = ''">×</button>
+      </div>
+
+      <form *ngIf="!isSubmitting">
+        <div class="form-row">
+          <!-- Review ID -->
+          <div class="form-group">
+            <label>Review ID:</label>
+            <input type="number" [(ngModel)]="newScore.review_id" name="add_review_id" min="1" required
+              [disabled]="isSubmitting">
+          </div>
+          
+          <!-- Criterion -->
+          <div class="form-group">
+            <label>Criterion:</label>
+            <select [(ngModel)]="newScore.criterion_id" name="add_criterion_id" required
+              [disabled]="isSubmitting">
+              <option value="" disabled selected>Select a criterion</option>
+              <option *ngFor="let criterion of criteria" [value]="criterion.criterion_id">
+                {{ criterion.name }}
+              </option>
+            </select>
+          </div>
+          
+          <!-- Score -->
+          <div class="form-group">
+            <label>Score (0-10):</label>
+            <input type="number" [(ngModel)]="newScore.score" name="add_score" min="0" max="10" step="0.5"
+              required [disabled]="isSubmitting">
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="button" (click)="addScore(newScore)" class="btn btn-success"
+            [disabled]="isSubmitting || !validateScore(newScore)">
+            💾 Add Score
+          </button>
+          <button type="button" (click)="cancelAdd()" class="btn btn-secondary" [disabled]="isSubmitting">
+            ❌ Cancel
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- Statistics -->
@@ -51,7 +110,7 @@
   </div>
 
   <!-- Empty State -->
-  <div *ngIf="!isLoading && scores.length === 0" class="empty-state">
+  <div *ngIf="!isLoading && scores.length === 0 && !isAdding" class="empty-state">
     <p>📭 No scores found.</p>
   </div>
 
@@ -146,10 +205,10 @@
           </span>
         </td>
         <td class="actions">
-          <button (click)="editScore(score)" class="btn-edit" [disabled]="isEditing">
+          <button (click)="editScore(score)" class="btn-edit" [disabled]="isEditing || isAdding">
             ✏️ Edit
           </button>
-          <button (click)="deleteScore(score)" class="btn-delete" [disabled]="isEditing">
+          <button (click)="deleteScore(score)" class="btn-delete" [disabled]="isEditing || isAdding">
             🗑️ Delete
           </button>
         </td>
