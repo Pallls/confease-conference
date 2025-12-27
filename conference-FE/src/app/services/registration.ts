@@ -3,15 +3,16 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
 export interface Registration {
-  id : number;
-  user_id : number;
-  conference_id : number;
-  registration_type : string;
-  early_bird : boolean;
+  registration_id: number;
+  user_id: number;
+  conference_id: number;
+  registration_type: string;
+  early_bird: boolean;
   payment_status: string;
-  registered_at : string;
-  user : { name: string };
-  conference : { title: string };
+  registered_at: string;
+  // Nested objects for table display
+  user?: { first_name: string; last_name: string };
+  conference?: { title: string };
 }
 
 @Injectable({
@@ -26,15 +27,11 @@ export class RegistrationService {
     return this.http.get<Registration[]>(this.apiUrl);
   }
 
-  getById(id: number): Observable<Registration> {
-    return this.http.get<Registration>(`${this.apiUrl}/${id}`);
-  }
-
-  create(registration: Registration): Observable<Registration> {
+  create(registration: any): Observable<Registration> {
     return this.http.post<Registration>(this.apiUrl, registration);
   }
 
-  update(id: number, registration: Registration): Observable<Registration> {
+  update(id: number, registration: any): Observable<Registration> {
     return this.http.put<Registration>(`${this.apiUrl}/${id}`, registration);
   }
 

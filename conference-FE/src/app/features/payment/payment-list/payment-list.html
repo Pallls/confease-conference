@@ -1,74 +1,22 @@
 <div class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-6">
-  <h3 class="text-xl font-bold mb-4 text-red-600">{{ editingPaymentId ? 'Edit' : 'Add' }} Payment</h3>
+  <h3 class="text-xl font-bold mb-4 text-red-600">Add Payment</h3>
   <form [formGroup]="paymentForm" (ngSubmit)="submitPayment()">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div>
-        <label class="block font-semibold mb-1">Registration (User - Conference)</label>
-        <select formControlName="registration_id" class="form-select w-full border rounded px-3 py-2">
-          <option value="" disabled>Select Registration</option>
-          <option *ngFor="let reg of registrations" [value]="reg.id">
-            {{ reg.user?.name || 'User ' + reg.user_id }} - {{ reg.conference?.title || 'Conf ' + reg.conference_id }}
+        <label class="block font-bold">Registration</label>
+        <select formControlName="registration_id" class="w-full border rounded px-3 py-2">
+          <option *ngFor="let reg of registrations" [value]="reg.registration_id">
+            {{ reg.user?.first_name }} {{ reg.user?.last_name }} - {{ reg.conference?.title }}
           </option>
         </select>
       </div>
       <div>
-        <label class="block font-semibold mb-1">Amount</label>
-        <input type="number" formControlName="amount" class="w-full border rounded px-3 py-2" placeholder="0.00" />
-      </div>
-      <div>
-        <label class="block font-semibold mb-1">Currency</label>
-        <select formControlName="currency" class="form-select w-full border rounded px-3 py-2">
-          <option value="USD">USD</option>
-          <option value="MYR">MYR</option>
-          <option value="EUR">EUR</option>
-        </select>
-      </div>
-      <div>
-        <label class="block font-semibold mb-1">Status</label>
-        <div class="px-3 py-2 border rounded bg-gray-100 text-gray-700">
-          {{ paymentForm.get('status')?.value }}
-        </div>
+        <label class="block font-bold">Amount</label>
+        <input type="number" formControlName="amount" class="w-full border rounded px-3 py-2" />
       </div>
     </div>
-    <div class="mt-6">
-      <button type="submit" [disabled]="paymentForm.invalid" class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 disabled:opacity-50">
-        {{ editingPaymentId ? 'Update' : 'Add' }} Payment
-      </button>
-    </div>
+    <button type="submit" [disabled]="paymentForm.invalid" class="mt-4 bg-red-600 text-white px-4 py-2 rounded">
+      Save Payment
+    </button>
   </form>
-</div>
-
-<div class="bg-white shadow-md rounded px-8 pt-6 pb-8">
-  <h3 class="text-xl font-bold mb-4 text-red-600">Payment List</h3>
-  <table class="min-w-full table-auto border border-gray-300">
-    <thead class="bg-gray-100">
-    <tr>
-      <th class="px-4 py-2 border">ID</th>
-      <th class="px-4 py-2 border">Reg ID</th>
-      <th class="px-4 py-2 border">Amount</th>
-      <th class="px-4 py-2 border">Currency</th>
-      <th class="px-4 py-2 border">Status</th>
-      <th class="px-4 py-2 border">Paid At</th>
-      <th class="px-4 py-2 border">Actions</th>
-    </tr>
-    </thead>
-    <tbody>
-    <tr *ngFor="let pay of payments">
-      <td class="px-4 py-2 border">{{ pay.payment_id }}</td>
-      <td class="px-4 py-2 border">{{ pay.registration_id }}</td>
-      <td class="px-4 py-2 border">{{ pay.amount | number:'1.2-2' }}</td>
-      <td class="px-4 py-2 border">{{ pay.currency }}</td>
-      <td class="px-4 py-2 border">
-          <span [class.text-green-600]="pay.status === 'paid'" [class.text-yellow-600]="pay.status === 'PENDING'">
-            {{ pay.status | uppercase }}
-          </span>
-      </td>
-      <td class="px-4 py-2 border">{{ pay.paid_at | date:'short' }}</td>
-      <td class="px-4 py-2 border">
-        <button (click)="editPayment(pay)" class="text-blue-600 hover:underline mr-2">Edit</button>
-        <button (click)="deletePayment(pay.payment_id)" class="text-red-600 hover:underline">Delete</button>
-      </td>
-    </tr>
-    </tbody>
-  </table>
 </div>

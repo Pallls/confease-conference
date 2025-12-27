@@ -8,8 +8,7 @@ import { PaymentService, Payment } from '../../../services/payment';
   selector: 'app-payment-list',
   standalone: true,
   imports: [CommonModule, ReactiveFormsModule],
-  templateUrl: './payment-list.html',
-  styleUrls: ['./payment-list.css']
+  templateUrl: './payment-list.html'
 })
 export class PaymentListComponent implements OnInit {
   payments: Payment[] = [];
@@ -25,8 +24,8 @@ export class PaymentListComponent implements OnInit {
     this.paymentForm = this.fb.group({
       registration_id: ['', Validators.required],
       amount: ['', [Validators.required, Validators.min(1)]],
-      currency: ['USD', Validators.required],
-      status: ['PENDING']
+      currency: ['MYR', Validators.required],
+      status: ['pending']
     });
   }
 
@@ -40,43 +39,25 @@ export class PaymentListComponent implements OnInit {
   }
 
   loadRegistrations(): void {
-    // This fetches registrations which should include user and conference info
-    this.http.get<any[]>('http://localhost:8081/api/registrations').subscribe({
-      next: (data) => {
-        console.log('Registrations for dropdown:', data);
-        this.registrations = data;
-      },
-      error: (err) => console.error('Could not load registrations', err)
-    });
+    this.http.get<any[]>('http://localhost:8081/api/registrations').subscribe(data => this.registrations = data);
   }
 
   submitPayment(): void {
     if (this.editingPaymentId) {
-      this.paymentService.update(this.editingPaymentId, this.paymentForm.value).subscribe(() => {
-        this.resetForm();
-        this.loadPayments();
-      });
+      this.paymentService.update(this.editingPaymentId, this.paymentForm.value).subscribe(() => this.reset());
     } else {
-      this.paymentService.create(this.paymentForm.value).subscribe(() => {
-        this.resetForm();
-        this.loadPayments();
-      });
+      this.paymentService.create(this.paymentForm.value).subscribe(() => this.reset());
     }
+  }
+
+  private reset() {
+    this.editingPaymentId = null;
+    this.paymentForm.reset({ currency: 'MYR', status: 'pending' });
+    this.loadPayments();
   }
 
   editPayment(pay: Payment): void {
     this.editingPaymentId = pay.payment_id;
     this.paymentForm.patchValue(pay);
-  }
-
-  deletePayment(id: number): void {
-    if(confirm('Delete this payment record?')) {
-      this.paymentService.delete(id).subscribe(() => this.loadPayments());
-    }
-  }
-
-  private resetForm(): void {
-    this.editingPaymentId = null;
-    this.paymentForm.reset({ currency: 'USD', status: 'PENDING' });
   }
 }

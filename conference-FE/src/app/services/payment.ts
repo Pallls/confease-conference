@@ -7,7 +7,6 @@ export interface Payment {
   registration_id: number;
   amount: number;
   currency: string;
-  receipt_file?: string;
   status: string;
   paid_at?: string;
 }
@@ -22,10 +21,6 @@ export class PaymentService {
 
   getAll(): Observable<Payment[]> {
     return this.http.get<Payment[]>(this.apiUrl);
-  }
-
-  getById(id: number): Observable<Payment> {
-    return this.http.get<Payment>(`${this.apiUrl}/${id}`);
   }
 
   create(payment: any): Observable<Payment> {

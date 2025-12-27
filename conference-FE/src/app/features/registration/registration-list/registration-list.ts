@@ -28,7 +28,7 @@ export class RegistrationListComponent implements OnInit {
       conference_id: ['', Validators.required],
       registration_type: ['', Validators.required],
       early_bird: [false],
-      payment_status: ['UNPAID']
+      payment_status: ['pending']
     });
   }
 
@@ -43,14 +43,7 @@ export class RegistrationListComponent implements OnInit {
   }
 
   loadUsers(): void {
-    // UPDATED URL HERE
-    this.http.get<any[]>('http://localhost:8081/users').subscribe({
-      next: (data) => {
-        console.log('Users received:', data);
-        this.users = data;
-      },
-      error: (err) => console.error('Error fetching users:', err)
-    });
+    this.http.get<any[]>('http://localhost:8081/users').subscribe(data => this.users = data);
   }
 
   loadConferences(): void {
@@ -59,30 +52,25 @@ export class RegistrationListComponent implements OnInit {
 
   submit(): void {
     if (this.editingId) {
-      this.registrationService.update(this.editingId, this.form.value).subscribe(() => {
-        this.resetForm();
-        this.loadRegistrations();
-      });
+      this.registrationService.update(this.editingId, this.form.value).subscribe(() => this.reset());
     } else {
-      this.registrationService.create(this.form.value).subscribe(() => {
-        this.resetForm();
-        this.loadRegistrations();
-      });
+      this.registrationService.create(this.form.value).subscribe(() => this.reset());
     }
   }
 
-  resetForm(): void {
+  private reset() {
     this.editingId = null;
-    this.form.reset({ payment_status: 'UNPAID', early_bird: false });
+    this.form.reset({ payment_status: 'pending', early_bird: false });
+    this.loadRegistrations();
   }
 
   edit(reg: Registration): void {
-    this.editingId = reg.id!;
+    this.editingId = reg.registration_id;
     this.form.patchValue(reg);
   }
 
   delete(id: number): void {
-    if(confirm('Are you sure?')) {
+    if(confirm('Delete this registration?')) {
       this.registrationService.delete(id).subscribe(() => this.loadRegistrations());
     }
   }
