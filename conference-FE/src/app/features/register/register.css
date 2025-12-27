@@ -6,7 +6,7 @@
 
   .visual-side {
     flex: 1.2;
-    background: #800000;
+    background: #161616;
     padding: 60px;
     display: flex;
     flex-direction: column;
@@ -22,7 +22,7 @@
       gap: 10px;
       font-size: 1.5rem;
       font-weight: 700;
-      color: #ff6e6e;
+      color: #efefef;
     }
 
     .visual-text {
@@ -59,14 +59,14 @@
       .submit-btn {
         width: 100%;
         padding: 24px;
-        background: #800000;
+        background: #161616;
         color: white;
         margin-top: 15px;
       }
       footer {
         margin-top: 25px;
         text-align: center;
-        a { color: #ff6e6e; font-weight: 700; text-decoration: none; cursor: pointer; }
+        a { color: #96a8ff; font-weight: 700; text-decoration: none; cursor: pointer; }
       }
     }
   }
