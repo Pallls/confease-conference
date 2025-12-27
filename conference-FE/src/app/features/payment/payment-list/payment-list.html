@@ -1,46 +1,96 @@
-<div class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-6">
+<div class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-6 border-l-4 border-red-600">
   <h3 class="text-xl font-bold mb-4 text-red-600">{{ editingPaymentId ? 'Edit' : 'Record' }} Payment</h3>
+
   <form [formGroup]="paymentForm" (ngSubmit)="submitPayment()">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
       <div>
-        <label>Registration ID (User Name)</label>
+        <label class="block font-bold mb-1">Registration (User Name)</label>
         <select formControlName="registration_id" class="w-full border rounded px-3 py-2">
+          <option value="" disabled>Select a Registration</option>
           <option *ngFor="let reg of registrations" [value]="reg.registration_id">
             Reg #{{ reg.registration_id }} - {{ reg.user?.first_name }} {{ reg.user?.last_name }}
           </option>
         </select>
       </div>
+
       <div>
-        <label>Amount</label>
-        <input type="number" formControlName="amount" class="w-full border rounded px-3 py-2" />
+        <label class="block font-bold mb-1">Amount</label>
+        <div class="flex">
+          <input type="number" formControlName="amount" class="w-full border rounded-l px-3 py-2" placeholder="0.00" />
+          <select formControlName="currency" class="border-y border-r rounded-r px-2 bg-gray-50">
+            <option value="USD">USD</option>
+            <option value="MYR">MYR</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <label class="block font-bold mb-1">Status</label>
+        <select formControlName="status" class="w-full border rounded px-3 py-2">
+          <option value="paid">Paid</option>
+          <option value="pending">Pending</option>
+          <option value="failed">Failed</option>
+        </select>
       </div>
     </div>
-    <button type="submit" [disabled]="paymentForm.invalid" class="mt-4 bg-red-600 text-white px-4 py-2 rounded">
-      Save Payment
-    </button>
+
+    <div class="mt-6 flex gap-2">
+      <button type="submit" [disabled]="paymentForm.invalid" class="bg-red-600 text-white px-6 py-2 rounded hover:bg-red-700 disabled:bg-gray-400">
+        {{ editingPaymentId ? 'Update Payment' : 'Save Payment' }}
+      </button>
+
+      <button *ngIf="editingPaymentId" type="button" (click)="reset()" class="bg-gray-500 text-white px-6 py-2 rounded hover:bg-gray-600">
+        Cancel
+      </button>
+    </div>
   </form>
 </div>
 
+
 <div class="bg-white shadow-md rounded px-8 pt-6 pb-8">
-  <table class="min-w-full border">
-    <thead>
-    <tr class="bg-gray-100">
+  <h3 class="text-lg font-bold mb-4 border-b pb-2">Payment History</h3>
+  <table class="min-w-full border text-left">
+    <thead class="bg-gray-50">
+    <tr>
       <th class="border px-4 py-2">Payment ID</th>
-      <th class="border px-4 py-2">Reg ID</th>
+      <th class="border px-4 py-2">Reg ID / User</th>
       <th class="border px-4 py-2">Amount</th>
       <th class="border px-4 py-2">Status</th>
-      <th class="border px-4 py-2">Actions</th>
+      <th class="border px-4 py-2 text-center">Actions</th>
     </tr>
     </thead>
     <tbody>
-    <tr *ngFor="let pay of payments">
-      <td class="border px-4 py-2">{{ pay.payment_id }}</td>
-      <td class="border px-4 py-2">{{ pay.registration_id }}</td>
-      <td class="border px-4 py-2">{{ pay.amount }} {{ pay.currency }}</td>
-      <td class="border px-4 py-2">{{ pay.status }}</td>
+    <tr *ngFor="let pay of payments" class="hover:bg-gray-50">
+      <td class="border px-4 py-2 font-mono">#{{ pay.payment_id }}</td>
       <td class="border px-4 py-2">
-        <button (click)="editPayment(pay)" class="text-blue-600 mr-2">Edit</button>
-        <button (click)="deletePayment(pay.payment_id)" class="text-red-600">Delete</button>
+        <div class="font-bold">Reg #{{ pay.registration_id }}</div>
+        <div class="text-xs text-gray-500" *ngIf="pay.registration?.user">
+          {{ pay.registration.user.first_name }} {{ pay.registration.user.last_name }}
+        </div>
+      </td>
+      <td class="border px-4 py-2 font-semibold">
+        {{ pay.amount | number:'1.2-2' }} {{ pay.currency }}
+      </td>
+      <td class="border px-4 py-2">
+          <span class="px-2 py-1 rounded text-xs font-bold uppercase"
+                [ngClass]="{
+              'bg-green-100 text-green-700': pay.status === 'paid',
+              'bg-yellow-100 text-yellow-700': pay.status === 'pending',
+              'bg-red-100 text-red-700': pay.status === 'failed'
+            }">
+            {{ pay.status }}
+          </span>
+      </td>
+      <td class="border px-4 py-2 text-center">
+        <button (click)="editPayment(pay)" class="text-blue-600 hover:text-blue-800 font-medium mr-3">Edit</button>
+        <button (click)="deletePayment(pay.payment_id)" class="text-red-600 hover:text-red-800 font-medium">Delete</button>
+      </td>
+    </tr>
+
+    <tr *ngIf="payments.length === 0">
+      <td colspan="5" class="border px-4 py-10 text-center text-gray-400 italic">
+        No payment records found in the database.
       </td>
     </tr>
     </tbody>

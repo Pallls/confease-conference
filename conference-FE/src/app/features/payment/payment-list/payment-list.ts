@@ -16,26 +16,30 @@ export class PaymentListComponent implements OnInit {
   paymentForm: FormGroup;
   editingPaymentId: number | null = null;
 
-  constructor(private paymentService: PaymentService, private fb: FormBuilder, private http: HttpClient) {
+  constructor(
+    private paymentService: PaymentService,
+    private fb: FormBuilder,
+    private http: HttpClient
+  ) {
     this.paymentForm = this.fb.group({
       registration_id: ['', Validators.required],
       amount: ['', [Validators.required, Validators.min(1)]],
-      currency: ['MYR', Validators.required],
-      status: ['paid'] // Default to paid as you requested for completed payments
+      currency: ['USD', Validators.required],
+      status: ['paid']
     });
   }
 
   ngOnInit(): void {
-    this.loadPayments();
-    this.loadRegistrations();
+    this.loadData();
   }
 
-  loadPayments(): void {
+  loadData(): void {
+    // Load existing payments
     this.paymentService.getAll().subscribe(data => this.payments = data);
-  }
-
-  loadRegistrations(): void {
-    this.http.get<any[]>('http://localhost:8081/api/registrations').subscribe(data => this.registrations = data);
+    // Load registrations for the dropdown (including user details)
+    this.http.get<any[]>('http://localhost:8081/api/registrations').subscribe(data => {
+      this.registrations = data;
+    });
   }
 
   submitPayment(): void {
@@ -46,20 +50,26 @@ export class PaymentListComponent implements OnInit {
     }
   }
 
+  editPayment(pay: any): void {
+    this.editingPaymentId = pay.payment_id;
+    this.paymentForm.patchValue({
+      registration_id: pay.registration_id,
+      amount: pay.amount,
+      currency: pay.currency,
+      status: pay.status
+    });
+  }
+
   deletePayment(id: number): void {
-    if(confirm('Delete this record?')) {
-      this.paymentService.delete(id).subscribe(() => this.loadPayments());
+    if(confirm('Are you sure you want to delete this payment record?')) {
+      this.paymentService.delete(id).subscribe(() => this.loadData());
     }
   }
 
-  editPayment(pay: any): void {
-    this.editingPaymentId = pay.payment_id;
-    this.paymentForm.patchValue(pay);
-  }
-
-  private reset() {
+  // FIXED: Removed 'private' so HTML can access this
+  reset(): void {
     this.editingPaymentId = null;
-    this.paymentForm.reset({ currency: 'MYR', status: 'paid' });
-    this.loadPayments();
+    this.paymentForm.reset({ currency: 'USD', status: 'paid' });
+    this.loadData();
   }
 }
