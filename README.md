@@ -110,55 +110,67 @@ docker-compose up -d --build
 ## List of all the endpoints
 
 ## Admin Routes (`/admin`)
-- [http://localhost:4200/admin/all-paper](http://localhost:4200/admin/all-paper) — `AllPapersPage`
-- [http://localhost:4200/admin/my-paper](http://localhost:4200/admin/my-paper) — `MyPaperPage`
-- [http://localhost:4200/admin/submit-paper](http://localhost:4200/admin/submit-paper) — `SubmitPaperComponent`
-- [http://localhost:4200/admin/review-dashboard](http://localhost:4200/admin/review-dashboard) — `ReviewerDashboardComponent`
-- [http://localhost:4200/admin/my-reviews](http://localhost:4200/admin/my-reviews) — `MyReviewsComponent`
-- [http://localhost:4200/admin/review/:assignmentId](http://localhost:4200/admin/review/:assignmentId) — `ReviewFormComponent`
-- [http://localhost:4200/admin/conferences](http://localhost:4200/admin/conferences) — `Conferences`
-- [http://localhost:4200/admin/events](http://localhost:4200/admin/events) — `EventComponent`
-- [http://localhost:4200/admin/tracks](http://localhost:4200/admin/tracks) — `TrackComponent`
-- [http://localhost:4200/admin/sessions](http://localhost:4200/admin/sessions) — `SessionListComponent`
-- [http://localhost:4200/admin/rooms](http://localhost:4200/admin/rooms) — `RoomListComponent`
-- [http://localhost:4200/admin/schedules](http://localhost:4200/admin/schedules) — `ScheduleListComponent`
-- [http://localhost:4200/admin/scores](http://localhost:4200/admin/scores) — `ScoreComponent`
-- [http://localhost:4200/admin/registration](http://localhost:4200/admin/registration) — `RegistrationListComponent`
-- [http://localhost:4200/admin/payment](http://localhost:4200/admin/payment) — `PaymentListComponent`
+
+| Route | Component |
+|------|----------|
+| [http://localhost:4200/admin/all-paper](http://localhost:4200/admin/all-paper) | `AllPapersPage`|
+| [http://localhost:4200/admin/my-paper](http://localhost:4200/admin/my-paper) | `MyPaperPage`|
+| [http://localhost:4200/admin/submit-paper](http://localhost:4200/admin/submit-paper) | `SubmitPaperComponent`|
+| [http://localhost:4200/admin/review-dashboard](http://localhost:4200/admin/review-dashboard) | `ReviewerDashboardComponent`|
+| [http://localhost:4200/admin/my-reviews](http://localhost:4200/admin/my-reviews) | `MyReviewsComponent`|
+| [http://localhost:4200/admin/review/:assignmentId](http://localhost:4200/admin/review/:assignmentId) | `ReviewFormComponent`|
+| [http://localhost:4200/admin/conferences](http://localhost:4200/admin/conferences) | `Conferences`|
+| [http://localhost:4200/admin/events](http://localhost:4200/admin/events) | `EventComponent`|
+| [http://localhost:4200/admin/tracks](http://localhost:4200/admin/tracks) | `TrackComponent`|
+| [http://localhost:4200/admin/sessions](http://localhost:4200/admin/sessions) | `SessionListComponent`|
+| [http://localhost:4200/admin/rooms](http://localhost:4200/admin/rooms) | `RoomListComponent`|
+| [http://localhost:4200/admin/schedules](http://localhost:4200/admin/schedules) | `ScheduleListComponent`|
+| [http://localhost:4200/admin/scores](http://localhost:4200/admin/scores) | `ScoreComponent`|
+| [http://localhost:4200/admin/registration](http://localhost:4200/admin/registration) | `RegistrationListComponent`|
+| [http://localhost:4200/admin/payment](http://localhost:4200/admin/payment) | `PaymentListComponent`|
 
 ## Chair Routes (`/chair`)
-- [http://localhost:4200/chair/all-paper](http://localhost:4200/chair/all-paper) — `AllPapersPage`
-- [http://localhost:4200/chair/my-paper](http://localhost:4200/chair/my-paper) — `MyPaperPage`
-- [http://localhost:4200/chair/submit-paper](http://localhost:4200/chair/submit-paper) — `SubmitPaperComponent`
-- [http://localhost:4200/chair/review-dashboard](http://localhost:4200/chair/review-dashboard) — `ReviewerDashboardComponent`
-- [http://localhost:4200/chair/my-reviews](http://localhost:4200/chair/my-reviews) — `MyReviewsComponent`
-- [http://localhost:4200/chair/review/:assignmentId](http://localhost:4200/chair/review/:assignmentId) — `ReviewFormComponent`
-- [http://localhost:4200/chair/conferences](http://localhost:4200/chair/conferences) — `Conferences`
-- [http://localhost:4200/chair/events](http://localhost:4200/chair/events) — `EventComponent`
-- [http://localhost:4200/chair/tracks](http://localhost:4200/chair/tracks) — `TrackComponent`
-- [http://localhost:4200/chair/sessions](http://localhost:4200/chair/sessions) — `SessionListComponent`
-- [http://localhost:4200/chair/rooms](http://localhost:4200/chair/rooms) — `RoomListComponent`
-- [http://localhost:4200/chair/schedules](http://localhost:4200/chair/schedules) — `ScheduleListComponent`
-- [http://localhost:4200/chair/scores](http://localhost:4200/chair/scores) — `ScoreComponent`
+
+| Route | Component |
+|------|----------|
+| [http://localhost:4200/chair/all-paper](http://localhost:4200/chair/all-paper) | `AllPapersPage`|
+| [http://localhost:4200/chair/my-paper](http://localhost:4200/chair/my-paper) | `MyPaperPage`|
+| [http://localhost:4200/chair/submit-paper](http://localhost:4200/chair/submit-paper) | `SubmitPaperComponent`|
+| [http://localhost:4200/chair/review-dashboard](http://localhost:4200/chair/review-dashboard) | `ReviewerDashboardComponent`|
+| [http://localhost:4200/chair/my-reviews](http://localhost:4200/chair/my-reviews) | `MyReviewsComponent`|
+| [http://localhost:4200/chair/review/:assignmentId](http://localhost:4200/chair/review/:assignmentId) | `ReviewFormComponent`|
+| [http://localhost:4200/chair/conferences](http://localhost:4200/chair/conferences) | `Conferences`|
+| [http://localhost:4200/chair/events](http://localhost:4200/chair/events) | `EventComponent`|
+| [http://localhost:4200/chair/tracks](http://localhost:4200/chair/tracks) | `TrackComponent`|
+| [http://localhost:4200/chair/sessions](http://localhost:4200/chair/sessions) | `SessionListComponent`|
+| [http://localhost:4200/chair/rooms](http://localhost:4200/chair/rooms) | `RoomListComponent`|
+| [http://localhost:4200/chair/schedules](http://localhost:4200/chair/schedules) | `ScheduleListComponent`|
+| [http://localhost:4200/chair/scores](http://localhost:4200/chair/scores) | `ScoreComponent`|
 
 ## Author Routes (`/author`)
-- [http://localhost:4200/author/my-paper](http://localhost:4200/author/my-paper) — `MyPaperPage`
-- [http://localhost:4200/author/submit-paper](http://localhost:4200/author/submit-paper) — `SubmitPaperComponent`
-- [http://localhost:4200/author/conferences](http://localhost:4200/author/conferences) — `ConferencesView`
-- [http://localhost:4200/author/events](http://localhost:4200/author/events) — `EventView`
-- [http://localhost:4200/author/tracks](http://localhost:4200/author/tracks) — `TrackView`
-- [http://localhost:4200/author/sessions](http://localhost:4200/author/sessions) — `SessionViewOnlyComponent`
-- [http://localhost:4200/author/rooms](http://localhost:4200/author/rooms) — `RoomViewOnlyComponent`
-- [http://localhost:4200/author/schedules](http://localhost:4200/author/schedules) — `ScheduleViewOnlyComponent`
-- [http://localhost:4200/author/scores](http://localhost:4200/author/scores) — `ScoreViewOnlyComponent`
+
+| Route | Component |
+|------|----------|
+| [http://localhost:4200/author/my-paper](http://localhost:4200/author/my-paper) | `MyPaperPage`|
+| [http://localhost:4200/author/submit-paper](http://localhost:4200/author/submit-paper) | `SubmitPaperComponent`|
+| [http://localhost:4200/author/conferences](http://localhost:4200/author/conferences) — `ConferencesView`|
+| [http://localhost:4200/author/events](http://localhost:4200/author/events) | `EventView`|
+| [http://localhost:4200/author/tracks](http://localhost:4200/author/tracks) | `TrackView`|
+| [http://localhost:4200/author/sessions](http://localhost:4200/author/sessions) | `SessionViewOnlyComponent`|
+| [http://localhost:4200/author/rooms](http://localhost:4200/author/rooms) | `RoomViewOnlyComponent`|
+| [http://localhost:4200/author/schedules](http://localhost:4200/author/schedules) | `ScheduleViewOnlyComponent`|
+| [http://localhost:4200/author/scores](http://localhost:4200/author/scores) | `ScoreViewOnlyComponent`|
 
 ## Reviewer Routes (`/reviewer`)
-- [http://localhost:4200/reviewer/dashboard](http://localhost:4200/reviewer/dashboard) — `ReviewerDashboardComponent`
-- [http://localhost:4200/reviewer/my-reviews](http://localhost:4200/reviewer/my-reviews) — `MyReviewsComponent`
-- [http://localhost:4200/reviewer/review/:assignmentId](http://localhost:4200/reviewer/review/:assignmentId) — `ReviewFormComponent`
-- [http://localhost:4200/reviewer/all-paper](http://localhost:4200/reviewer/all-paper) — `AllPapersPage`
-- [http://localhost:4200/reviewer/scores](http://localhost:4200/reviewer/scores) — `ScoreComponent`
-- [http://localhost:4200/reviewer/sessions](http://localhost:4200/reviewer/sessions) — `SessionListComponent`
+
+| Route | Component |
+|------|----------|
+| [http://localhost:4200/reviewer/dashboard](http://localhost:4200/reviewer/dashboard) | `ReviewerDashboardComponent`|
+| [http://localhost:4200/reviewer/my-reviews](http://localhost:4200/reviewer/my-reviews) | `MyReviewsComponent`|
+| [http://localhost:4200/reviewer/review/:assignmentId](http://localhost:4200/reviewer/review/:assignmentId) | `ReviewFormComponent`|
+| [http://localhost:4200/reviewer/all-paper](http://localhost:4200/reviewer/all-paper) | `AllPapersPage`|
+| [http://localhost:4200/reviewer/scores](http://localhost:4200/reviewer/scores) | `ScoreComponent`|
+| [http://localhost:4200/reviewer/sessions](http://localhost:4200/reviewer/sessions) | `SessionListComponent`|
 
 ## Public Routes
 | Route | Component |
