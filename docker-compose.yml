@@ -19,9 +19,7 @@ services:
       retries: 5
 
   backend:
-    build:
-      context: ./Backend
-      dockerfile: Dockerfile
+    image: naufalls/confease-backend:latest  # ✅ Changed from build to image
     container_name: cms-backend
     restart: always
     depends_on:
@@ -33,15 +31,12 @@ services:
       SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/cmsdb
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: rootpassword
-      # ADDED THIS VOLUME:
     volumes:
       - ./uploads:/app/uploads
     working_dir: /app
 
   frontend:
-    build:
-      context: ./Frontend
-      dockerfile: Dockerfile
+    image: naufalls/confease-frontend:latest  # ✅ Changed from build to image
     container_name: cms-frontend
     restart: always
     depends_on:
