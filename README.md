@@ -51,15 +51,11 @@ ConfEase
       
    4. Main objective
       
-  The main objective of this project is to develop a comprehensive web-based Conference Management System that streamlines and automates the entire conference management process. The system aims to provide a single platform that connects authors, reviewers, and administrators to manage conference-related activities efficiently.
-
-•	Specifically, the objectives of the system are:
-
-•	To allow authors to submit and manage their research papers online.
-
-•	To improve communication and coordination among all users involved in the conference process.
-
-•	To reduce manual work, minimize errors, and improve overall efficiency and transparency.
+  		The main objective of this project is to develop a web-based Conference Management System 
+      that automates and streamlines the conference management process. The system provides a centralized 
+      platform for authors, reviewers, and administrators to submit papers, manage reviews, and coordinate 
+      conference activities efficiently, while reducing manual work, minimizing errors, and improving overall
+      transparency and efficiency.
 
 
 
