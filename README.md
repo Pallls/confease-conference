@@ -109,8 +109,8 @@ STEP 5 : Build and run docker compose
 docker-compose up -d --build
 ```
 
-
--FOR LOGIN ADMIN
+## Login Info
+1. FOR LOGIN ADMIN
 ```bash
 admin@cms.com
 ```
@@ -118,7 +118,7 @@ admin@cms.com
 hash_admin
 ```
 
--FOR LOGIN REVIEWER
+2. FOR LOGIN REVIEWER
 ```bash
 reviewer1@cms.com
 ```
@@ -126,7 +126,7 @@ reviewer1@cms.com
 hash_rev1
 ```
 
--FOR LOGIN CHAIR
+3. FOR LOGIN CHAIR
 ```bash
 chair@cms.com
 ```
@@ -134,7 +134,7 @@ chair@cms.com
 hash_chair
 ```
 
--FOR LOGIN AUTHOR
+4. FOR LOGIN AUTHOR
 ```bash
 author1@cms.com
 ```
