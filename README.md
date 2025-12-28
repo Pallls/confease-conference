@@ -95,7 +95,7 @@ ConfEase
 git clone -b main --single-branch https://github.com/STIWK2124-A251/assignment-3-biscuit3.git
 ```
 ```bash
-cd assignment-3-biscuit3/assignment-3-biscuit3
+cd cd assignment-3-biscuit3/Backend
 ```
 ```bash
 mvn clean package -DskipTests
