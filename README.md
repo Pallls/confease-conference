@@ -153,7 +153,7 @@ docker-compose up -d --build
 |------|----------|
 | [http://localhost:4200/author/my-paper](http://localhost:4200/author/my-paper) | `MyPaperPage`|
 | [http://localhost:4200/author/submit-paper](http://localhost:4200/author/submit-paper) | `SubmitPaperComponent`|
-| [http://localhost:4200/author/conferences](http://localhost:4200/author/conferences) — `ConferencesView`|
+| [http://localhost:4200/author/conferences](http://localhost:4200/author/conferences) | `ConferencesView`|
 | [http://localhost:4200/author/events](http://localhost:4200/author/events) | `EventView`|
 | [http://localhost:4200/author/tracks](http://localhost:4200/author/tracks) | `TrackView`|
 | [http://localhost:4200/author/sessions](http://localhost:4200/author/sessions) | `SessionViewOnlyComponent`|
