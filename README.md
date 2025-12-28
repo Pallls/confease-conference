@@ -88,20 +88,57 @@ ConfEase
 ## Link for Docker Image
 
 ## Instructions on how to run Docker.
+STEP 1 : Clone the repo from main branch
 ```bash
 git clone -b main --single-branch https://github.com/STIWK2124-A251/assignment-3-biscuit3.git
 ```
+STEP 2 : Navigate to backend folder
 ```bash
 cd assignment-3-biscuit3/Backend
 ```
+STEP 3 : Cleans the project and builds a packaged JAR file using Maven while skipping all test executions.
 ```bash
 mvn clean package -DskipTests
 ```
+STEP 4 : Back to project root
 ```bash
 cd C:\Users\Asus\assignment-3-biscuit3
 ```
+STEP 4 : Build and run docker compose
 ```bash
 docker-compose up -d --build
+```
+
+FOR LOGIN ADMIN
+```bash
+admin@cms.com
+```
+```bash
+hash_admin
+```
+
+FOR LOGIN REVIEWER
+```bash
+reviewer1@cms.com
+```
+```bash
+hash_rev1
+```
+
+FOR LOGIN CHAIR
+```bash
+chair@cms.com
+```
+```bash
+hash_chair
+```
+
+FOR LOGIN AUTHOR
+```bash
+author1@cms.com
+```
+```bash
+hash_auth1
 ```
 
 ## List of all the endpoints
