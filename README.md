@@ -104,7 +104,7 @@ STEP 4 : Back to project root
 ```bash
 cd C:\Users\Asus\assignment-3-biscuit3
 ```
-STEP 4 : Build and run docker compose
+STEP 5 : Build and run docker compose
 ```bash
 docker-compose up -d --build
 ```
