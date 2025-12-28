@@ -161,8 +161,10 @@ docker-compose up -d --build
 - [http://localhost:4200/reviewer/sessions](http://localhost:4200/reviewer/sessions) — `SessionListComponent`
 
 ## Public Routes
-- [http://localhost:4200/login](http://localhost:4200/login) — `LoginPage`
-- [http://localhost:4200/register](http://localhost:4200/register) — `RegisterPage`
+| Route | Component |
+|------|----------|
+| [http://localhost:4200/login](http://localhost:4200/login) | `LoginPage`|
+| [http://localhost:4200/register](http://localhost:4200/register) | `RegisterPage`|
 
 
 
