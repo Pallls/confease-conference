@@ -37,11 +37,9 @@ ConfEase
 
 ## Abstract (in 300 words)
    1. Background
-      Conferences in academic are a crucial function where researchers, academicians, and professionals exchange knowledge disseminate research findings and expand networks. With an expected rise in the count of       conferences as well as research papers being submitted conference management is increasing in complexity. The increasing count includes conference paper submission,handling conference participants, and     payments.
- 
-      Today, many conferences involve manual, semi-electronic approaches like emails and spreadsheets in order to organize these tasks. These ways can help to inefficiencies errors and the lack of ease in   scaling, particularly when many papers and attendees are being dealt with. There may also be unconnectedness in communications, loss of messages, and un-coordination among the authors and reviewers. 
-
-   For dealing with these issues, an Integrated Conference Management System needs to be implemented at a centralized level. Web-based solutions will be able to provide features like increased transparency in the conference management process and better collaboration between various stakeholders in organizing the conference through the use of web technologies.
+      
+      Conferences in academic are a crucial function where researchers, academicians, and professionals exchange knowledge disseminate research findings and expand networks. With an expected rise in the count of       conferences as well as research papers being submitted conference management is increasing in complexity. The increasing count includes conference paper submission,handling conference participants, and      payments.Today, many conferences involve manual, semi-electronic approaches like emails and spreadsheets in order to organize these tasks. These ways can help to inefficiencies errors and the lack of ease in    scaling, particularly when many papers and attendees are being dealt with. There may also be unconnectedness in communications, loss of messages, and un-coordination among the authors and reviewers. For dealing with these issues, an Integrated Conference Management System needs to be implemented at a centralized level. Web-based solutions will be able to provide features like increased transparency in the conference management process and better collaboration between various stakeholders in organizing the conference through the use of web technologies.
+   
    3. Problem Statement (from article)
    
       Many conference organizers face challenges in handling large volumes of submissions,
@@ -52,15 +50,18 @@ ConfEase
       these issues.
       
    4. Main objective
-      The main objective of this project is to develop a comprehensive web-based Conference Management System that streamlines and automates the entire conference management process. The system aims to provide a single platform that connects authors, reviewers, and administrators to manage conference-related activities efficiently.
+      
+  The main objective of this project is to develop a comprehensive web-based Conference Management System that streamlines and automates the entire conference management process. The system aims to provide a single platform that connects authors, reviewers, and administrators to manage conference-related activities efficiently.
 
-Specifically, the objectives of the system are:
+•	Specifically, the objectives of the system are:
 
-To allow authors to submit and manage their research papers online.
+•	To allow authors to submit and manage their research papers online.
 
-To improve communication and coordination among all users involved in the conference process.
+•	To improve communication and coordination among all users involved in the conference process.
 
-To reduce manual work, minimize errors, and improve overall efficiency and transparency.
+•	To reduce manual work, minimize errors, and improve overall efficiency and transparency.
+
+
 
    6. Methodology
    
